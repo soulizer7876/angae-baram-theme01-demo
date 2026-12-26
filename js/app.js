@@ -1,6 +1,7 @@
 /* 「안개바람」 01 대항해시대 독립판 — 데이터 기반 D&D/게임북 엔진
    구조: 표지 → 모험 지도 → 관문 게임북(가변 7비트) → 엔딩 카드 → 여정 기록 / 거점 의뢰소 「고래등 해도소」
-   · 원문 문장은 무수정, 규칙 층(배지·확률·효과)만 이 엔진이 덧붙인다. */
+   · 항해 이야기 원문 문장은 무수정, 규칙 층(배지·확률·효과)만 이 엔진이 덧붙인다.
+   · 문항은 ‘교양·문화·상식’ 고정 — 객관식 70% · OX 30% 은행(FACT_BANK)과 마음 거울(V5_BANK). */
 (function () {
   'use strict';
 
@@ -54,7 +55,6 @@
     return out.replace(/\n/g, '<br>');
   }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function sgn(v) { return (v >= 0 ? '+ ' : '− ') + Math.abs(v); }
   function reduceMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function shuffle(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
   function todayKey() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
@@ -66,7 +66,7 @@
   function lsGet(k) { try { var v = localStorage.getItem(k); return v == null ? (k in memStore ? memStore[k] : null) : v; } catch (e) { return (k in memStore) ? memStore[k] : null; } }
   function lsSet(k, v) { memStore[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) { } }
 
-  var G = window.THEME01, IT = window.ITEMS, GR = window.GRAPH, QUIZ = window.QUIZ_BANK, V5 = window.V5_BANK, FACT = window.FACT_BANK;
+  var G = window.THEME01, IT = window.ITEMS, GR = window.GRAPH, V5 = window.V5_BANK, FACT = window.FACT_BANK;
 
   function blankDex() { return { endingsSeen: [], v5Seen: [], runs: 0, answered: 0, correct: 0 }; }
   function blankSheet() { return { lantern: R.start.lantern, hp: R.start.hp, trust: 0, wounds: [], clues: [], companions: [], items: [], flags: [] }; }
@@ -75,7 +75,7 @@
   }
   function blankState(keepDex) {
     var s = {
-      v: 1, grade: 3, mode: 'all', sound: true,
+      v: 1, sound: true,
       sheet: blankSheet(), gate: 1,
       cleared: [false, false, false, false, false, false, false, false, false, false],
       results: {}, run: null, asked: [], wrong: [],
@@ -111,6 +111,32 @@
       if (!AC) AC = new C();
       if (AC.state === 'suspended') AC.resume();
       var now = AC.currentTime;
+      if (kind === 'roll') {
+        /* 주사위가 데구르르 — 짧은 딸깎·두드림 8연타 (0KB WebAudio) */
+        var tr = now;
+        for (var i = 0; i < 8; i++) {
+          var ro = AC.createOscillator(), rg = AC.createGain();
+          ro.type = (i % 2) ? 'square' : 'triangle';
+          ro.frequency.value = 190 + Math.random() * 300;
+          var rd = 0.04 + Math.random() * 0.02;
+          rg.gain.setValueAtTime(0.0001, tr); rg.gain.exponentialRampToValueAtTime(0.05, tr + 0.006); rg.gain.exponentialRampToValueAtTime(0.0001, tr + rd);
+          ro.connect(rg); rg.connect(AC.destination); ro.start(tr); ro.stop(tr + rd + 0.01);
+          tr += 0.075 + Math.random() * 0.03;
+        }
+        return;
+      }
+      if (kind === 'land') {
+        /* 착지 — 낮게 울리는 쿵 + 딸깎 */
+        var lo = AC.createOscillator(), lg = AC.createGain();
+        lo.type = 'sine'; lo.frequency.setValueAtTime(150, now); lo.frequency.exponentialRampToValueAtTime(70, now + 0.12);
+        lg.gain.setValueAtTime(0.0001, now); lg.gain.exponentialRampToValueAtTime(0.15, now + 0.01); lg.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+        lo.connect(lg); lg.connect(AC.destination); lo.start(now); lo.stop(now + 0.2);
+        var co = AC.createOscillator(), cg = AC.createGain();
+        co.type = 'square'; co.frequency.setValueAtTime(880, now);
+        cg.gain.setValueAtTime(0.0001, now); cg.gain.exponentialRampToValueAtTime(0.045, now + 0.004); cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+        co.connect(cg); cg.connect(AC.destination); co.start(now); co.stop(now + 0.04);
+        return;
+      }
       var seq = { click: [[520, 0.04]], ok: [[660, 0.07], [880, 0.09]], no: [[260, 0.12], [200, 0.14]], dice: [[300, 0.05], [420, 0.06], [560, 0.08]], win: [[523, 0.09], [659, 0.1], [784, 0.14]], clue: [[740, 0.08], [990, 0.08]] }[kind] || [[440, 0.05]];
       var t = now;
       seq.forEach(function (p) {
@@ -198,17 +224,31 @@
   function woundName(k) { var w = IT.wounds.filter(function (x) { return x.key === k; })[0]; return w ? w.name : k; }
   function companionName(no) { var c = IT.companions.filter(function (x) { return x.no === no; })[0]; return c ? c.name : ''; }
 
-  /* ────────────────────────────── 확률 ────────────────────────────── */
+  /* ────────────────────────────── 확률 · 성공 가능성 ────────────────────────────── */
   function pSuccess(target, bonus) {
     var n = 0;
-    for (var d = 2; d <= 6; d++) if (d + bonus >= target) n++; /* 자연 1은 무조건 실패(풍덩) */
+    for (var d = 2; d <= 6; d++) if (d + bonus >= target) n++; /* 1은 무조건 실패(풍덩) */
     return Math.round((n / 6) * 100);
   }
-  function minRollText(target, bonus) {
-    var need = Math.max(2, target - bonus);
-    if (need > 6) return '불가능';
-    return need + ' 이상';
+  function pLabel(p) {
+    if (p >= 100) return '딱 맞으면 성공';
+    if (p >= 80) return '매우 높음';
+    if (p >= 60) return '높음';
+    if (p >= 40) return '반반';
+    if (p >= 20) return '낮음';
+    if (p > 0) return '매우 낮음';
+    return '아직 불가능';
   }
+  function pTone(p) { return p >= 80 ? 'great' : (p >= 50 ? 'good' : (p >= 30 ? 'low' : 'bad')); }
+  /* 성공 가능성 게이지(수식 대신 직관 막대 + %) */
+  function chanceHtml(target, bonus) {
+    var p = pSuccess(target, bonus);
+    return '<div class="chance ' + pTone(p) + '" role="img" aria-label="성공 가능성 ' + p + '%">' +
+      '<div class="chance-head"><span class="ch-lbl">성공 가능성</span><b class="ch-val">' + pLabel(p) + ' <em>' + p + '%</em></b></div>' +
+      '<div class="chance-bar"><i style="width:' + p + '%"></i></div></div>';
+  }
+  function isNarrow() { return !!(window.matchMedia && window.matchMedia('(max-width: 959px)').matches); }
+  function rollMs() { return reduceMotion() ? 60 : 800 + Math.floor(Math.random() * 140); } /* 0.80~0.94초 */
 
   /* ────────────────────────────── 화면 라우터 ────────────────────────────── */
   var curScreen = 'cover';
@@ -239,12 +279,6 @@
   $('#btn-settings').addEventListener('click', openSettings);
 
   /* ────────────────────────────── 표지 ────────────────────────────── */
-  var MODES = [
-    { key: 'all', label: '전과목', note: '수학·영어·과학·사회 (기본)' },
-    { key: 'sci_soc', label: '사회·과학 중심', note: '바다·하늘·땅 결' },
-    { key: 'math', label: '수학 집중', note: '수학 문항만' },
-    { key: 'canon', label: '비교과 상식', note: '상식 OX + 마음 거울' }
-  ];
   function renderCover() {
     var el = $('#scr-cover');
     var hasRun = !!S.run || clearedCount() > 0;
@@ -257,12 +291,8 @@
     html += '<div class="cover-kicker"><span class="chip gold">안개바람</span><span class="chip">' + esc(m.arc) + '</span><span class="chip">01 대항해시대</span></div>';
     html += '<h1 class="cover-title">별빛 우편선과<br>소리를 삼킨 유리병</h1>';
     html += '<div class="cover-chapter">10관문 · 관문 결말 40 · 대결말 4 · 거점 의뢰소 「고래등 해도소」</div>';
-    html += '<p class="cover-hook">' + storyHtml(m.hook) + '</p>';
-    html += '<div class="cover-setup">';
-    html += '<div class="setup-row"><div class="setup-label"><span>학년</span><span class="setup-note">문항 난이도와 교과 범위</span></div><div class="seg" id="seg-grade">' +
-      [3, 4, 5, 6].map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (S.grade === g) + '">' + g + '학년</button>'; }).join('') + '</div></div>';
-    html += '<div class="setup-row"><div class="setup-label"><span>과목 모드</span><span class="setup-note">' + esc((MODES.filter(function (x) { return x.key === S.mode; })[0] || MODES[0]).note) + '</span></div><div class="seg" id="seg-mode">' +
-      MODES.map(function (md) { return '<button type="button" data-m="' + md.key + '" aria-pressed="' + (S.mode === md.key) + '">' + esc(md.label) + '</button>'; }).join('') + '</div></div>';
+    html += '<p class="cover-hook"><span class="hook-full">' + storyHtml(m.hook) + '</span><span class="hook-short">' + storyHtml(m.hook51 || m.hook) + '</span></p>';
+    html += '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치를 주제로 한 객관식·OX 문항으로 겨뤄요</span></div>';
     html += '<div class="cover-actions">';
     html += '<button type="button" class="btn primary" id="btn-start">' + esc(startLabel) + ' →</button>';
     if (hasRun) html += '<button type="button" class="btn" id="btn-fresh">처음부터 새 항해</button>';
@@ -273,16 +303,14 @@
     html += '<span class="chip">결말 도감 ' + seen + ' / 40</span>';
     html += '<span class="chip">기념품 ' + S.sheet.items.length + ' / 10</span>';
     html += '<span class="chip">동료 ' + S.sheet.companions.length + ' / 9</span>';
-    html += '<span class="chip gold">문항 ' + QUIZ.meta.total + ' · 마음 거울 ' + V5.meta.total + '</span>';
+    html += '<span class="chip gold">교양 문항 ' + FACT.meta.total.toLocaleString('ko-KR') + ' · 마음 거울 ' + V5.meta.total + '</span>';
     html += '</div></div></div></div>';
 
     /* 안내 카드 */
-    html += '<div class="card soft"><div class="card-title">이 독립판은 이렇게 달려요</div><div class="card-sub">여행자 시트(등불·체력·신뢰·상처·단서·동료)는 관문이 바뀌어도 이어지고, 첫 선택 → 주사위 판정 → 회피 불가 학습 결투 → 반전 → 갈림 판정 → 마음 거울 → 엔딩 카드의 7비트로 관문을 지납니다.</div>' +
+    html += '<div class="card soft"><div class="card-title">이 독립판은 이렇게 달려요</div><div class="card-sub">여행자 시트(등불·체력·신뢰·상처·단서·동료)는 관문이 바뀌어도 이어지고, 첫 선택 → 주사위 판정 → 교양 상식 결투 → 반전 → 갈림 판정 → 마음 거울 → 엔딩 카드의 7비트로 관문을 지납니다.</div>' +
       '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" id="btn-go-record">여정 기록 보기</button><button type="button" class="btn small" id="btn-go-mapshop">고래등 해도소 ' + (S.themeCleared ? '열기' : '미리 보기') + '</button></div></div>';
     el.innerHTML = html;
 
-    $$('#seg-grade button', el).forEach(function (b) { b.addEventListener('click', function () { S.grade = +b.dataset.g; save(); renderCover(); audioPlay('click'); }); });
-    $$('#seg-mode button', el).forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.m; save(); renderCover(); audioPlay('click'); }); });
     $('#btn-start', el).addEventListener('click', function () { audioPlay('click'); continueVoyage(); });
     var fb = $('#btn-fresh', el); if (fb) fb.addEventListener('click', function () { confirmFresh(); });
     var rb = $('#btn-revoyage', el); if (rb) rb.addEventListener('click', function () { confirmRevoyage(); });
@@ -300,8 +328,8 @@
       '<p class="narr">지금 항해(등불·체력·단서·동료·관문 진행)를 새로 시작할 거예요. <b>여정 기록(결말 도감)은 그대로 남아요.</b></p>' +
       '<div class="btn-row"><button class="btn primary" id="m-yes">새 항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m) {
         $('#m-yes', m).addEventListener('click', function () {
-          var dex = S.dex, grade = S.grade, mode = S.mode, sound = S.sound, ms = S.mapshop;
-          S = blankState(dex); S.grade = grade; S.mode = mode; S.sound = sound; S.mapshop = ms;
+          var dex = S.dex, sound = S.sound, ms = S.mapshop;
+          S = blankState(dex); S.sound = sound; S.mapshop = ms;
           save(); closeModal(); show('cover'); toast('새 항해를 준비했어요');
         });
       });
@@ -311,8 +339,8 @@
       '<p class="narr">대륙 열쇠 <b>별빛 소리병</b>을 품고 바다를 다시 걷습니다. 등불·체력·신뢰·단서·동료·기념품과 관문 진행은 새로 시작하고, <b>01-01의 잠긴 기억의 문</b>이 이번에는 대륙 열쇠로 열려요. 여정 기록과 의뢰소는 그대로 남습니다.</p>' +
       '<div class="btn-row"><button class="btn primary" id="m-yes">재항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m) {
         $('#m-yes', m).addEventListener('click', function () {
-          var dex = S.dex, grade = S.grade, mode = S.mode, sound = S.sound, ms = S.mapshop;
-          S = blankState(dex); S.grade = grade; S.mode = mode; S.sound = sound; S.mapshop = ms;
+          var dex = S.dex, sound = S.sound, ms = S.mapshop;
+          S = blankState(dex); S.sound = sound; S.mapshop = ms;
           S.themeCleared = true; S.revoyage = true; S.sheet.flags.push('arc1_key_sound_bottle');
           save(); closeModal(); show('map'); toast('재항해 — 별빛 소리병을 품고 다시 출항!');
         });
@@ -322,16 +350,11 @@
   /* ────────────────────────────── 설정 ────────────────────────────── */
   function openSettings() {
     openModal('<div class="modal-h"><h3>설정</h3><button class="btn small" data-close="1">닫기</button></div>' +
-      '<div class="setup-row"><div class="setup-label"><span>학년</span></div><div class="seg" id="set-grade">' +
-      [3, 4, 5, 6].map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (S.grade === g) + '">' + g + '학년</button>'; }).join('') + '</div></div>' +
-      '<div class="setup-row"><div class="setup-label"><span>과목 모드</span></div><div class="seg" id="set-mode">' +
-      MODES.map(function (md) { return '<button type="button" data-m="' + md.key + '" aria-pressed="' + (S.mode === md.key) + '">' + esc(md.label) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치 문항을 섞어 풀어요.</span></div>' +
       '<div class="setup-row"><div class="setup-label"><span>소리</span></div><div class="seg" id="set-sound"><button type="button" data-v="1" aria-pressed="' + (!!S.sound) + '">켜기</button><button type="button" data-v="0" aria-pressed="' + (!S.sound) + '">끄기</button></div></div>' +
       '<div class="btn-row"><button type="button" class="btn" id="set-fresh">처음부터 다시 항해</button>' +
       (S.themeCleared ? '<button type="button" class="btn" id="set-revoyage">재항해</button>' : '') + '</div>' +
       '<p class="card-sub">독립 시연본 — 저장은 이 브라우저에만 남아요. 다른 화면과 분리된 단독 체험이에요.</p>', function (m) {
-        $$('#set-grade button', m).forEach(function (b) { b.addEventListener('click', function () { S.grade = +b.dataset.g; save(); $$('#set-grade button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
-        $$('#set-mode button', m).forEach(function (b) { b.addEventListener('click', function () { S.mode = b.dataset.m; save(); $$('#set-mode button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
         $$('#set-sound button', m).forEach(function (b) { b.addEventListener('click', function () { S.sound = b.dataset.v === '1'; save(); $$('#set-sound button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
         $('#set-fresh', m).addEventListener('click', function () { closeModal(); confirmFresh(); });
         var rv = $('#set-revoyage', m); if (rv) rv.addEventListener('click', function () { closeModal(); confirmRevoyage(); });
@@ -499,8 +522,8 @@
         var b = bonusOf(), tgt = br.target;
         if (br.costLantern && !state.paid) { addLantern(-br.costLantern); state.paid = true; save(); }
         html += '<div class="bubble">' + esc(br.intro) + '</div>';
-        html += '<div class="dice-box"><div class="dice-row"><div class="die" id="br-die" aria-hidden="true"></div><div><div class="dice-math">d6 ' + sgn(b) + ' ≥ 목표 ' + tgt + '</div><div class="dice-sub">d6에서 <b>' + minRollText(tgt, b) + '</b> · 성공 확률 <b>' + pSuccess(tgt, b) + '%</b> · 자연 1은 풍덩, 자연 6은 별빛 한 점</div></div></div>' +
-          '<div class="dice-mods"><div class="mod-row"><span>거점 보정' + (br.bonusFrom ? ' (' + esc(br.bonusFrom) + ')' : '') + '</span><b class="' + (b >= 0 ? 'pos' : 'neg') + '">' + (b >= 0 ? '+' : '') + b + '</b></div></div>' +
+        html += '<div class="dice-box"><div class="dice-row"><div class="die" id="br-die" aria-hidden="true">' + dieFace(6) + '</div><div class="dice-side">' + chanceHtml(tgt, b) + '<div class="dice-tags" id="br-tags">' + branchTagsHtml(br, state, b) + '</div></div></div>' +
+          '<div class="dice-sub dice-rule">6이 나오면 별빛 보너스 · 1이 나오면 풍덩!</div>' +
           '<div class="btn-row"><button class="btn primary" id="br-roll">주사위 굴리기</button><button class="btn" data-close="1">나중에</button></div></div>';
       } else {
         html += renderBranchResult(br, state.roll);
@@ -524,17 +547,34 @@
     for (var i = 0; i < 9; i++) out += dots.indexOf(i) >= 0 ? '<i></i>' : '<span></span>';
     return out;
   }
+  function branchTagsHtml(br, state, b) {
+    var out = [];
+    var base = (br.bonus || 0) + ((state.pick && state.pick.bonus) || 0);
+    if (base !== 0) out.push({ k: base > 0 ? 'up' : 'down', t: '거점의 도움 ' + (base > 0 ? '↑' : '↓') });
+    if (companionBonus() > 0) out.push({ k: 'up', t: '동료 도움 ↑' });
+    if (woundPenalty() > 0) out.push({ k: 'down', t: '상처 주의 ↓' });
+    if (!out.length) return '<span class="mtag neutral">보너스 없음</span>';
+    return out.map(function (x) { return '<span class="mtag ' + x.k + '">' + esc(x.t) + '</span>'; }).join('');
+  }
   function doBranchRoll(br, state, bonus, rerender) {
-    var die = $('#br-die'); if (die) { die.classList.add('rolling'); die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); }
-    audioPlay('dice');
+    var die = $('#br-die');
+    var dur = rollMs();
+    var timer = null;
+    if (die && !reduceMotion()) {
+      die.classList.add('rolling');
+      timer = setInterval(function () { die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); }, 70);
+    }
+    audioPlay('roll');
     setTimeout(function () {
+      if (timer) clearInterval(timer);
+      if (die) die.classList.remove('rolling');
       var d = 1 + Math.floor(Math.random() * 6);
       var total = d + bonus, fumble = d === 1, crit = d === 6, success = !fumble && total >= br.target;
-      var roll = { d: d, bonus: bonus, total: total, success: success, fumble: fumble, crit: crit };
+      var roll = { d: d, bonus: bonus, total: total, success: success, fumble: fumble, crit: crit, fresh: true };
       applyBranchEffects(br, roll);
       state.roll = roll; state.step = 1;
-      rerender();
-    }, reduceMotion() ? 30 : 520);
+      audioPlay('land'); rerender(); audioPlay(success ? 'ok' : 'no');
+    }, dur);
   }
   function applyBranchEffects(br, roll) {
     var ok = roll.success;
@@ -575,8 +615,8 @@
       if (br.fail.hp) effs += '<span class="eff loss">체력 ' + br.fail.hp + '</span>';
       if (roll.fumble) effs += '<span class="eff loss">풍덩! 상처 +1칸</span>';
     }
-    return '<div class="roll-result ' + (ok ? 'great' : 'mishap') + '"><div class="dice-row"><div class="die" aria-hidden="true">' + dieFace(roll.d) + '</div><div><div class="dice-math">d6=' + roll.d + ' ' + sgn(roll.bonus) + ' = ' + roll.total + (ok ? ' ≥ ' + br.target : ' < ' + br.target) + ' · ' + (ok ? '성공!' : (roll.fumble ? '풍덩!' : '실패')) + '</div>' +
-      (roll.crit ? '<div class="dice-sub"><span class="badge crit">자연 6 · 별빛 한 점</span></div>' : '') + (roll.fumble ? '<div class="dice-sub"><span class="badge fumble">자연 1 · 풍덩!</span></div>' : '') + '</div></div>' +
+    return '<div class="roll-result ' + (ok ? 'great' : 'mishap') + (roll.fresh ? (' fx-' + (ok ? (roll.crit ? 'crit' : 'ok') : (roll.fumble ? 'fumble' : 'no'))) : '') + '"><div class="dice-row"><div class="die' + (roll.fresh ? ' landed' : '') + '" aria-hidden="true">' + dieFace(roll.d) + '</div><div><div class="out-main ' + (ok ? 'ok' : 'no') + '">' + (ok ? (roll.crit ? '별빛이 번뜩! 성공!' : '성공!') : (roll.fumble ? '풍덩! 상처 1칸' : '아쉬워요')) + '</div><div class="dice-sub">주사위 ' + roll.d + '</div>' +
+      (roll.crit ? '<span class="badge crit">6 · 별빛 한 점</span>' : '') + (roll.fumble ? '<span class="badge fumble">1 · 풍덩!</span>' : '') + '</div></div>' +
       '<div class="narr">' + storyHtml(txt) + '</div><div class="effects">' + effs + '</div></div>' +
       '<div class="btn-row"><button class="btn primary" id="br-done">돌아가기</button></div>';
   }
@@ -594,7 +634,7 @@
   function enterGate(no, replay) {
     var g = gate(no);
     S.run = {
-      gateNo: no, step: 0, replay: !!replay, choiceKey: null, first: null, firstMod: 0,
+      gateNo: no, step: 0, replay: !!replay, choiceKey: null, first: null, firstMod: 0, b1Page: 0, b6Page: 0,
       duel: null, duelBonus: 0, factPass: false, lanternBurn: false, lanternUsed: false,
       fork: null, mirror: null, memoryGate: false, bias: null, ending: null, bad: null, rewardsApplied: false
     };
@@ -615,9 +655,26 @@
     h += '<span class="hud-stat" title="상처"><span class="lbl">상처</span>' + pips(sh.wounds.length, R.start.wounds, 'wound') + '<b>' + sh.wounds.length + '</b></span>';
     h += '<button type="button" class="hud-badge" id="hud-clues" title="단서 목록"><span>단서</span><b>' + sh.clues.length + '</b></button>';
     h += '<button type="button" class="hud-badge" id="hud-comp" title="동료 목록"><span>동료</span><b>' + sh.companions.length + '</b></button>';
-    h += '<button type="button" class="hud-badge" id="hud-back" title="지도로">지도</button>';
     h += '</div>';
     return h;
+  }
+
+  function actionHint(g, ph, r) {
+    if (r.bad || ph === 'B7' || ph === 'DONE') return '';
+    if (ph === 'B1') return '선택지를 탭해 주세요';
+    if (ph === 'B3') return (r.duel && r.duel.done) ? '' : '정답을 골라 주세요';
+    if (ph === 'B5') return '어느 길로 갈까요?';
+    if (ph === 'B6') return '마음에 드는 답을 골라 주세요';
+    return '';
+  }
+  /* 주 액션(주사위 굴리기·계속·다음 문항 등)을 뷰포트 하단 고정 액션 바(#story-actionbar)로 옮긴다 */
+  function mountActionBar(el, hint) {
+    var bar = $('#story-actionbar', el); if (!bar) return;
+    $$('#story-scroll .btn.primary', el).forEach(function (b) { b.classList.add('block'); bar.appendChild(b); });
+    if (!bar.children.length) {
+      bar.classList.add('hint');
+      bar.innerHTML = '<span class="actionbar-hint">' + esc(hint || '') + '</span>';
+    }
   }
 
   function renderStory() {
@@ -630,18 +687,23 @@
     var html = '<div class="stage">';
     html += '<div class="stage-art" style="background-size:' + (view[2] * 100) + '% auto;background-position:' + view[0] + '% ' + view[1] + '%"></div>';
     html += '<div class="stage-top"><div class="stage-toprow"><div class="gate-tag">' + pad2(g.no) + ' · ' + esc(g.place) + '<small>《' + esc(g.title) + '》</small></div>' +
-      '<button type="button" class="mini-chip" id="story-sheetmap">항해도</button></div>' + hudHtml(g) + '</div>';
-    html += '<div class="keeper"><span class="keeper-box imgbox-host">' + imgBox(g.keeper.img, 'keeper-box', g.keeper.short) + '</span><span class="keeper-name">' + esc(g.keeper.name) + '</span></div>';
-    html += '<div class="stage-gap"></div>';
+      '<button type="button" class="mini-chip" id="story-sheetmap">항해도</button>' +
+      '<button type="button" class="mini-chip" id="hud-back" title="모험 지도로">지도</button></div>' + hudHtml(g) + '</div>';
+    html += '<div class="stage-show"><div class="keeper"><span class="keeper-box imgbox-host">' + imgBox(g.keeper.img, 'keeper-box', g.keeper.short) + '</span><span class="keeper-name">' + esc(g.keeper.name) + '</span></div></div>';
     html += '<div class="panel" id="story-panel"><div class="panel-scroll" id="story-scroll">' + beatHtml(g, ph) + '</div></div>';
+    html += '<div class="actionbar" id="story-actionbar"></div>';
     html += '</div>';
     el.innerHTML = html;
+    mountActionBar(el, actionHint(g, ph, r));
 
     var sm = $('#story-sheetmap', el); if (sm) sm.addEventListener('click', openSheetMap);
     var hb = $('#hud-back', el); if (hb) hb.addEventListener('click', function () { show('map'); });
     var hc = $('#hud-clues', el); if (hc) hc.addEventListener('click', openCluesModal);
     var hp = $('#hud-comp', el); if (hp) hp.addEventListener('click', openCompanionsModal);
     bindBeat(el, g, ph);
+    if (ph === 'B3' && r.duel && r.duel.answered && !r.duel.done) {
+      var sc = $('#story-scroll', el); if (sc) sc.scrollTop = sc.scrollHeight;
+    }
   }
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -687,25 +749,45 @@
 
   function choiceBadges(g, c) {
     var r = S.run, out = '';
-    if (c.key === 'A') { out += '<span class="badge safe">안전 · 자동</span><span class="badge">단서 +1</span><span class="badge">다음 주사위 +1</span>'; }
-    if (c.key === 'B') { out += '<span class="badge safe">안전 · 자동</span><span class="badge">신뢰 +1</span><span class="badge">단서 +1</span><span class="badge mem">마음 거울 힌트</span>'; }
+    var narrow = isNarrow();
+    if (c.key === 'A') {
+      out += narrow ? '<span class="badge safe">안전</span><span class="badge">단서 +1 · 다음 주사위 +1</span>'
+        : '<span class="badge safe">안전 · 자동</span><span class="badge">단서 +1</span><span class="badge">다음 주사위 +1</span>';
+    }
+    if (c.key === 'B') {
+      out += narrow ? '<span class="badge safe">안전</span><span class="badge">신뢰 +1 · 단서 +1</span><span class="badge mem">거울 힌트</span>'
+        : '<span class="badge safe">안전 · 자동</span><span class="badge">신뢰 +1</span><span class="badge">단서 +1</span><span class="badge mem">마음 거울 힌트</span>';
+    }
     if (c.key === 'C') {
       var bonus = 1 + companionBonus() + (g.rhythm.indexOf('B3') < g.rhythm.indexOf('B2') ? (r.duelBonus || 0) : 0) - woundPenalty() + 0;
       var tgt = g.b5Target;
-      out += '<span class="badge dice">내기 · d6 ' + sgn(bonus) + ' ≥ ' + tgt + ' (' + pSuccess(tgt, bonus) + '%)</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +2 · 등불 +1</span>';
+      out += narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +2 · 등불 +1</span>'
+        : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +2 · 등불 +1</span>';
     }
     if (c.key === 'D') {
-      if (S.sheet.clues.length > 0) out += '<span class="badge safe">기지 · 자동</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 신뢰 +1 · 다음 주사위 +1</span>';
+      if (S.sheet.clues.length > 0) out += narrow ? '<span class="badge safe">기지</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 신뢰 +1 · 주사위 +1</span>'
+        : '<span class="badge safe">기지 · 자동</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 신뢰 +1 · 다음 주사위 +1</span>';
       else out += '<span class="badge lock">단서가 없어 꺼내 볼 수 없어요</span>';
     }
     return out;
   }
 
+  function keeperLineHtml(g) {
+    return '<div class="line"><span class="who">' + esc(g.keeperLine.speaker) + (g.keeperLine.note ? ' <span class="note">· ' + esc(g.keeperLine.note) + '</span>' : '') + '</span>' + storyHtml(g.keeperLine.text) + '</div>';
+  }
   function b1Html(g) {
     var r = S.run, h = '';
+    var narrow = isNarrow();
+    var page = narrow ? clamp(r.b1Page || 0, 0, 2) : 2;
     h += beatTag('B1 · 현장');
-    h += '<p class="narr">' + storyHtml(g.narration) + '</p>';
-    h += '<div class="line"><span class="who">' + esc(g.keeperLine.speaker) + (g.keeperLine.note ? ' <span class="note">· ' + esc(g.keeperLine.note) + '</span>' : '') + '</span>' + storyHtml(g.keeperLine.text) + '</div>';
+    /* 모바일: 긴 대사를 3장(현장 설명 → 문지기 대사 → 선택지)으로 나눠 스크롤 없이 한 장씩 */
+    if (!narrow || page === 0) h += '<p class="narr">' + storyHtml(g.narration) + '</p>';
+    if (!narrow || page === 1) h += keeperLineHtml(g);
+    if (narrow && page < 2) {
+      h += '<div class="pager"><span class="pager-dots"><i class="on"></i><i class="' + (page === 1 ? 'on' : '') + '"></i></span><span class="pager-n">' + (page === 0 ? '첫 장면' : '문지기의 말') + ' · ' + (page + 1) + ' / 3</span></div>';
+      h += '<div class="btn-row"><button type="button" class="btn primary" id="b1-more">계속 ▸</button></div>';
+      return h;
+    }
     h += '<div class="choices">';
     g.choices.forEach(function (c) {
       var dis = (c.key === 'D' && S.sheet.clues.length === 0);
@@ -713,9 +795,15 @@
         '<span class="key">' + c.key + '</span><span><span class="ctext">' + storyHtml(c.label) + '</span><span class="cbadges">' + choiceBadges(g, c) + '</span></span></button>';
     });
     var ms = memoryGateState(g);
-    h += '<button type="button" class="choice memory ' + (ms.open ? '' : 'locked') + '" data-choice="M" ' + (ms.open ? '' : 'disabled') + '>' +
-      '<span class="key">✦</span><span><span class="ctext">기억의 문 — ' + storyHtml(g.memory.text) + '</span><span class="cbadges">' +
-      (ms.open ? '<span class="badge mem">기억의 문 열림 · 자동 성공</span><span class="badge">단서 +1 · 신뢰 +1 · 특별 결말 직결</span>' : '<span class="badge lock">잠긴 문 — ' + esc(ms.why) + '</span>') + '</span></span></button>';
+    if (narrow && !ms.open) {
+      var shortWhy = ms.why.lastIndexOf('— ') >= 0 ? ms.why.slice(ms.why.lastIndexOf('— ') + 2) : ms.why;
+      h += '<button type="button" class="choice memory locked" data-choice="M" disabled>' +
+        '<span class="key">✦</span><span><span class="ctext">기억의 문 · 잠김<span class="lock-why">' + esc(shortWhy) + '</span></span></span></button>';
+    } else {
+      h += '<button type="button" class="choice memory ' + (ms.open ? '' : 'locked') + '" data-choice="M" ' + (ms.open ? '' : 'disabled') + '>' +
+        '<span class="key">✦</span><span><span class="ctext">기억의 문 — ' + storyHtml(g.memory.text) + '</span><span class="cbadges">' +
+        (ms.open ? '<span class="badge mem">기억의 문 열림 · 자동 성공</span><span class="badge">단서 +1 · 신뢰 +1 · 특별 결말 직결</span>' : '<span class="badge lock">잠긴 문 — ' + esc(ms.why) + '</span>') + '</span></span></button>';
+    }
     h += '</div>';
     return h;
   }
@@ -729,54 +817,57 @@
       var h = beatTag('B2 · 첫 판정') + '<p class="narr"><strong>' + esc(r.choiceKey) + '</strong> · ' + storyHtml(c.label) + '</p>';
       if (r.choiceKey === 'C') {
         var bonus = 1 + companionBonus() + (r.duelBonus || 0) + (r.lanternBurn ? 1 : 0) - woundPenalty();
-        h += diceBoxHtml({ target: g.b5Target, bonus: bonus, rows: diceRows(g, 'first'), idPrefix: 'first' });
+        h += diceBoxHtml({ target: g.b5Target, bonus: bonus, where: 'first', idPrefix: 'first' });
         return h;
       }
       var effs = r.choiceKey === 'A' ? [eff('clue', '단서 · ' + g.clues.A), eff('gain', '다음 주사위 +1')]
         : r.choiceKey === 'B' ? [eff('trust', '신뢰 +1'), eff('clue', '단서 · ' + g.clues.B), eff('gain', '마음 거울 힌트')]
           : [eff('clue', '단서 · ' + g.clues.D), eff('trust', '신뢰 +1'), eff('gain', '다음 주사위 +1')];
-      h += '<div class="dice-box"><div class="dice-math">' + (r.choiceKey === 'D' ? '기지 · 단서 1 소비 → 확정 성공' : '확정 성공') + '</div><div class="dice-sub">주사위 없이 이어집니다.</div>' + effHtml(effs) + '<div class="btn-row"><button class="btn primary" id="b2-auto">결과 보기</button></div></div>';
+      h += '<div class="dice-box"><div class="auto-out">' + (r.choiceKey === 'D' ? '기지 · 단서 1 소비 → 바로 성공' : '주사위 없이 바로 이어져요') + '</div>' + effHtml(effs) + '<div class="btn-row"><button class="btn primary" id="b2-auto">결과 보기</button></div></div>';
       return h;
     }
     var f = r.first;
-    return beatTag('B2 · 첫 판정 결과') + storyHtml(f.text) + effHtml(f.effs) +
-      (f.note ? '<div class="dice-sub">' + esc(f.note) + '</div>' : '') + '<div class="btn-row"><button class="btn primary" id="b2-next">계속 →</button></div>';
-  }
-  function diceRows(g, where) {
-    var r = S.run, rows = [];
-    if (where === 'first') {
-      rows.push({ label: '첫 선택 (행동 내기)', v: 1 });
-    } else {
-      rows.push({ label: '첫 선택 보정', v: r.firstMod || 0 });
-      rows.push({ label: '학습 결투', v: r.duelBonus || 0 });
+    var fx = (r.fx && r.fx.where === 'first') ? (' fx-' + (f.ok ? (f.crit ? 'crit' : 'ok') : (f.fumble ? 'fumble' : 'no'))) : '';
+    var out = beatTag('B2 · 첫 판정 결과');
+    if (f.d) {
+      out += '<div class="dice-box result-dice' + fx + '"><div class="dice-row"><div class="die landed" aria-hidden="true">' + dieFace(f.d) + '</div><div><div class="out-main ' + (f.ok ? 'ok' : 'no') + '">' + (f.ok ? (f.crit ? '별빛이 번뜩! 성공!' : '성공!') : (f.fumble ? '풍덩! 상처 1칸' : '아쉬워요 — 다음엔 돼요')) + '</div><div class="dice-sub">주사위 ' + f.d + '</div>' +
+        (f.crit ? '<span class="badge crit">6 · 별빛 한 점</span>' : '') + (f.fumble ? '<span class="badge fumble">1 · 풍덩!</span>' : '') + '</div></div>' + fxHtml(f.ok, f.crit) + '</div>';
     }
-    rows.push({ label: '동료 ' + S.sheet.companions.length + '명 (최대 +2)', v: companionBonus() });
-    rows.push({ label: '상처 ' + S.sheet.wounds.length + '칸 (칸당 −1)', v: -woundPenalty() });
-    return rows;
+    out += '<p class="narr result-text">' + storyHtml(f.text) + '</p>' + effHtml(f.effs) +
+      '<div class="btn-row"><button class="btn primary" id="b2-next">계속 →</button></div>';
+    return out;
+  }
+  /* 주사위 보정 내역 → 쉬운 태그(동료 도움 ↑ · 등불 보너스 ↑ · 상처 주의 ↓ 등) */
+  function diceTagsHtml(where) {
+    var r = S.run, out = [];
+    if (where === 'first') out.push({ k: 'up', t: '첫 행동 도전 ↑' });
+    else if ((r.firstMod || 0) > 0) out.push({ k: 'up', t: '첫 선택 ↑' });
+    if ((r.duelBonus || 0) > 0) out.push({ k: 'up', t: '결투 ↑' });
+    if (companionBonus() > 0) out.push({ k: 'up', t: '동료 도움 ↑' });
+    if (r.lanternBurn) out.push({ k: 'up', t: '등불 보너스 ↑' });
+    if (woundPenalty() > 0) out.push({ k: 'down', t: '상처 주의 ↓' });
+    if (!out.length) return '<span class="mtag neutral">보너스 없음</span>';
+    return out.map(function (x) { return '<span class="mtag ' + x.k + '">' + esc(x.t) + '</span>'; }).join('');
+  }
+  function fxHtml(ok, crit) {
+    if (!ok) return '';
+    var stars = '';
+    for (var i = 0; i < 8; i++) stars += '<i style="--a:' + (i * 45) + 'deg;--d:' + (i % 2 ? 30 : 46) + 'px"></i>';
+    return '<div class="dice-fx' + (crit ? ' crit' : '') + '" aria-hidden="true">' + stars + '</div>';
   }
   function diceBoxHtml(opt) {
-    var rows = opt.rows || [];
     var burnRow = '';
     if (!S.run.lanternUsed) {
-      burnRow = '<button type="button" class="hud-btn" id="' + opt.idPrefix + '-burn" aria-pressed="' + (!!S.run.lanternBurn) + '" ' + (S.sheet.lantern <= 0 ? 'disabled' : '') + '>등불 태우기 (+1) — 등불 1 (관문당 1회)</button>';
+      burnRow = '<button type="button" class="hud-btn burn" id="' + opt.idPrefix + '-burn" aria-pressed="' + (!!S.run.lanternBurn) + '" ' + (S.sheet.lantern <= 0 ? 'disabled' : '') + '>등불 태우기 · 성공 확률 UP' + (S.run.lanternBurn ? ' ✓' : '') + '</button>';
     } else {
       burnRow = '<span class="badge lock">이번 관문에서 등불을 이미 태웠어요</span>';
     }
-    var html = '<div class="dice-box"><div class="dice-row"><div class="die" id="' + opt.idPrefix + '-die" aria-hidden="true">' + dieFace(6) + '</div>';
-    html += '<div style="flex:1 1 160px;min-width:0"><div class="dice-math" id="' + opt.idPrefix + '-math">d6 ' + sgn(opt.bonus) + ' ≥ 목표 ' + opt.target + '</div>';
-    html += '<div class="dice-sub" id="' + opt.idPrefix + '-sub">d6에서 <b>' + minRollText(opt.target, opt.bonus) + '</b> · 성공 확률 <b>' + pSuccess(opt.target, opt.bonus) + '%</b></div>';
-    html += '<div class="dice-sub">자연 6 = 별빛 한 점(보너스) · 자연 1 = 풍덩!(상처 1칸)</div></div></div>';
-    html += '<div class="dice-mods" id="' + opt.idPrefix + '-mods">' + modRowsHtml(opt) + '</div>';
-    html += '<div class="btn-row">' + burnRow + '<button type="button" class="btn primary" id="' + opt.idPrefix + '-roll">주사위 굴리기</button></div></div>';
+    var html = '<div class="dice-box" id="' + opt.idPrefix + '-box"><div class="dice-row"><div class="die" id="' + opt.idPrefix + '-die" aria-hidden="true">' + dieFace(6) + '</div>';
+    html += '<div class="dice-side">' + chanceHtml(opt.target, opt.bonus) + '<div class="dice-tags" id="' + opt.idPrefix + '-tags">' + diceTagsHtml(opt.where) + '</div></div></div>';
+    html += '<div class="dice-sub dice-rule">6이 나오면 별빛 보너스 · 1이 나오면 풍덩! (상처 1칸)</div>';
+    html += '<div class="btn-row dice-tools">' + burnRow + '</div>';
+    html += '<div class="btn-row"><button type="button" class="btn primary" id="' + opt.idPrefix + '-roll">주사위 굴리기</button></div></div>';
     return html;
-  }
-  function modRowsHtml(opt) {
-    var rows = (opt.rows || []).slice();
-    if (S.run.lanternBurn) rows.push({ label: '등불 태우기', v: 1 });
-    return rows.map(function (r) {
-      if (!r.v && r.label.indexOf('첫 선택') !== 0 && r.label.indexOf('학습 결투') !== 0) return '<div class="mod-row"><span>' + esc(r.label) + '</span><b>' + r.v + '</b></div>';
-      return '<div class="mod-row ' + (r.v > 0 ? 'pos' : (r.v < 0 ? 'neg' : '')) + '"><span>' + esc(r.label) + '</span><b>' + (r.v >= 0 ? '+' : '') + r.v + '</b></div>';
-    }).join('');
   }
 
   /* B2 자동/주사위 해결 */
@@ -817,13 +908,13 @@
     if (success) {
       addClue('g' + g.no + '_C', g.clues.C); addTrust(2); addLantern(1); r.firstMod = 1;
       effs.push(eff('clue', '단서 · ' + g.clues.C), eff('trust', '신뢰 +2'), eff('gain', '등불 +1'), eff('gain', '다음 주사위 +1'));
-      if (crit) { if (S.sheet.trust < 5) { addTrust(1); effs.push(eff('trust', '자연 6 · 별빛 한 점 — 신뢰 +1')); } else { addClue('starlight_dot_first_' + g.no, '별빛 한 점'); effs.push(eff('clue', '자연 6 · 별빛 한 점 — 보너스 단서')); } }
+      if (crit) { if (S.sheet.trust < 5) { addTrust(1); effs.push(eff('trust', '주사위 6 · 별빛 한 점 — 신뢰 +1')); } else { addClue('starlight_dot_first_' + g.no, '별빛 한 점'); effs.push(eff('clue', '주사위 6 · 별빛 한 점 — 보너스 단서')); } }
     } else {
       addHp(-1); addClue('g' + g.no + '_F', g.clues.F);
       effs.push(eff('loss', '체력 −1'), eff('clue', '엉뚱한 단서 · ' + g.clues.F));
-      if (fumble) { var w = addWound(); effs.push(eff('loss', '자연 1 · 풍덩! ' + (w ? '상처 「' + woundName(w) + '」' : '상처가 가득 차 체력 −1'))); }
+      if (fumble) { var w = addWound(); effs.push(eff('loss', '주사위 1 · 풍덩! ' + (w ? '상처 「' + woundName(w) + '」' : '상처가 가득 차 체력 −1'))); }
     }
-    note = 'd6=' + d + ' ' + sgn(bonus) + ' = ' + total + (success ? ' ≥ ' + g.b5Target + ' · 성공!' : ' < ' + g.b5Target + ' · ' + (fumble ? '풍덩!' : '실패'));
+    note = '주사위 ' + d + ' — ' + (success ? (crit ? '별빛이 번뜩! 성공!' : '성공!') : (fumble ? '풍덩! 상처 1칸' : '아쉬워요 — 다음엔 돼요'));
     r.first = { resolved: true, key: 'C', ok: success, text: c.result, effs: effs, note: note, d: d, crit: crit, fumble: fumble };
     afterEffectCheck();
     save();
@@ -834,31 +925,28 @@
     else if (S.sheet.hp <= 0) r.bad = 'hp';
   }
 
-  /* ── B3 학습 결투 ── */
-  function subjectLabel(s) { return QUIZ.meta.subjectLabels[s] || (s === '상식' ? '비교과 상식' : s); }
+  /* ── B3 교양 상식 결투 ── */
+  function subjectLabel(s) { return s || '교양 상식'; }
   function pickDuelQuestions(g, n) {
-    if (S.mode === 'canon') {
-      var band = S.grade <= 4 ? '3-4' : '5-6';
-      var poolF = FACT.q.filter(function (q) { return q.vb === band; });
-      var freshF = poolF.filter(function (q) { return S.asked.indexOf(q.i) < 0; });
-      if (freshF.length < n) { S.asked = S.asked.filter(function (id) { return !poolF.some(function (q) { return q.i === id; }); }); freshF = poolF.slice(); }
-      shuffle(freshF);
-      return freshF.slice(0, n).map(function (q) {
-        var isTrue = Math.random() < 0.5;
-        S.asked.push(q.i);
-        return { bank: 'fact', i: q.i, s: '상식', ut: q.sub, d: q.d, t: 'OX', q: isTrue ? q.f : q.x, a: isTrue ? 'O' : 'X', e: q.e, src: q.i, std: '비교과 상식' };
-      });
+    function takeFrom(pool, k) {
+      if (k <= 0) return [];
+      var fresh = pool.filter(function (q) { return S.asked.indexOf(q.i) < 0; });
+      if (fresh.length < k) fresh = pool.slice();
+      shuffle(fresh);
+      return fresh.slice(0, k);
     }
-    var pool = QUIZ.q.filter(function (q) { return q.g === S.grade && q.gate === g.no; });
-    if (S.mode === 'sci_soc') { var p1 = pool.filter(function (q) { return q.s === 'sci' || q.s === 'soc'; }); if (p1.length >= n) pool = p1; }
-    if (S.mode === 'math') { var p2 = pool.filter(function (q) { return q.s === 'math'; }); if (p2.length >= n) pool = p2; else { var allM = QUIZ.q.filter(function (q) { return q.g === S.grade && q.s === 'math'; }); pool = allM; } }
-    var fresh = pool.filter(function (q) { return S.asked.indexOf(q.i) < 0; });
-    if (fresh.length < n) { S.asked = S.asked.filter(function (id) { return !pool.some(function (q) { return q.i === id; }); }); fresh = pool.slice(); }
-    shuffle(fresh);
-    return fresh.slice(0, n).map(function (q) {
+    var mcPool = FACT.q.filter(function (q) { return q.t === 'MC'; });
+    var oxPool = FACT.q.filter(function (q) { return q.t === 'OX'; });
+    /* 한 결투의 OX 수: 기대값 = n × 0.30 (객관식 70% · OX 30%) · 최소 1문항은 객관식 */
+    var oxCount = Math.floor(n * 0.30 + Math.random());
+    oxCount = Math.min(oxCount, n - 1, oxPool.length);
+    oxCount = Math.max(0, oxCount);
+    var picks = takeFrom(oxPool, oxCount).concat(takeFrom(mcPool, n - oxCount));
+    shuffle(picks);
+    return picks.map(function (q) {
       S.asked.push(q.i);
-      if (S.asked.length > 80) S.asked = S.asked.slice(-80);
-      var rec = { bank: 'quiz', i: q.i, s: q.s, ut: q.ut, d: q.d, t: q.t, q: q.q, a: q.a, e: q.e, src: q.src, std: q.std };
+      if (S.asked.length > 200) S.asked = S.asked.slice(-200);
+      var rec = { bank: 'fact', i: q.i, s: q.s, ut: q.ut, d: q.d, vb: q.vb, t: q.t, q: q.q, a: q.a, e: q.e, src: q.s };
       if (q.t === 'MC') rec.o = q.o.slice();
       return rec;
     });
@@ -874,17 +962,17 @@
   }
   function b3Html(g) {
     var r = S.run, du = ensureDuel(g);
-    var h = beatTag('B3 · 회피 불가 학습 결투 — ' + (g.boss ? '보스 ' : '') + du.qs.length + '문항');
+    var h = beatTag('B3 · 교양 상식 결투 — ' + (g.boss ? '보스 ' : '') + du.qs.length + '문항');
     if (!du.done) {
       var q = du.qs[du.idx];
-      h += '<p class="narr">' + storyHtml(g.crisis.text) + '</p>';
+      if (du.idx === 0 && !du.answered) h += '<p class="narr crisis">' + storyHtml(g.crisis.text) + '</p>';
       h += '<div class="duel-head"><span class="dots">' + du.qs.map(function (_, i) {
         var cls = 'dot'; if (i < du.idx) cls += du.results[i] ? ' ok' : ' no'; else if (i === du.idx) cls += ' cur';
         return '<span class="' + cls + '"></span>';
       }).join('') + '</span><span class="chip sm">' + (du.idx + 1) + ' / ' + du.qs.length + '</span>' +
         '<span class="chip sm gold">' + esc(subjectLabel(q.s)) + '</span>' +
-        '<span class="chip sm">' + esc(q.ut || '') + '</span>' +
-        '<span class="chip sm">' + S.grade + '학년 · ' + esc(q.d || '') + (q.t === 'OX' ? ' · OX' : ' · 객관식') + '</span></div>';
+        '<span class="chip sm sub">' + esc(q.ut || '') + '</span>' +
+        '<span class="chip sm">' + esc(q.d || '') + (q.t === 'OX' ? ' · O/X' : ' · 객관식') + '</span></div>';
       h += '<div class="qcard"><div class="qtext">' + fmtMathHtml(q.q) + '</div>';
       if (q.t === 'MC') {
         h += '<div class="qopts">' + q.o.map(function (o, i) {
@@ -901,7 +989,7 @@
         var ok = du.results[du.idx];
         h += '<div class="verdict ' + (ok ? 'ok' : 'no') + '"><div class="vh">' + (ok ? '정답이에요!' : '아쉬워요 — 해설을 보고 넘어가요') + '</div>' +
           '<div class="exp">' + fmtMathHtml(q.e) + '</div>' +
-          '<div class="src">출처 · ' + esc(q.src) + (q.ut ? ' · ' + esc(q.ut) : '') + ' · 2022 개정' + (q.std ? ' · ' + esc(q.std) : '') + '</div></div>';
+          '<div class="src">출처 · ' + esc(q.src) + (q.ut ? ' · ' + esc(q.ut) : '') + '</div></div>';
         h += '<div class="btn-row"><button type="button" class="btn primary" id="q-next">' + (du.idx + 1 < du.qs.length ? '다음 문항 →' : '결투 결과 보기 →') + '</button></div>';
       }
       h += '</div>';
@@ -910,7 +998,7 @@
     /* 결투 종료 */
     var n = du.qs.length, c = du.correct, perfect = c === n, pass = c >= n - 1;
     var effs = [];
-    if (perfect) { effs.push(eff('gain', '주사위 보정 +2'), eff('clue', '단서 · 결투에서 얻은 통찰'), eff('trust', '신뢰 +1')); }
+    if (perfect) { effs.push(eff('gain', '다음 주사위 든든 ↑↑'), eff('clue', '단서 · 결투에서 얻은 통찰'), eff('trust', '신뢰 +1')); }
     else if (pass) { effs.push(eff('', '통과 — 보너스 없음')); }
     else { effs.push(eff('loss', '등불 −1'), eff('', '우회 전개 (Fail-Forward)')); }
     h += '<div class="qcard"><div class="qmeta"><span class="chip gold">' + c + ' / ' + n + ' 정답</span>' + (perfect ? '<span class="chip teal">완벽한 결투!</span>' : (pass ? '<span class="chip">아슬아슬 통과</span>' : '<span class="chip red">우회 전개</span>')) + '</div>';
@@ -961,15 +1049,16 @@
   }
   function b5Html(g) {
     var r = S.run;
-    var h = beatTag('B5 · 갈림 판정 — 목표 ' + g.b5Target);
+    var narrow = isNarrow();
+    var h = beatTag('B5 · 갈림 판정');
     if (!r.fork) {
       var bonus = forkBonus(g);
-      h += '<div class="qmeta"><span class="chip gold">주사위 목표 ' + g.b5Target + '</span><span class="chip">지금 보정 +' + bonus + '</span>' +
-        (!r.lanternUsed ? '<button type="button" class="hud-btn" id="fork-burn" aria-pressed="' + (!!r.lanternBurn) + '" ' + (S.sheet.lantern <= 0 ? 'disabled' : '') + '>등불 태우기 (+1) — 등불 1</button>' : '<span class="badge lock">등불 태우기 사용함</span>') + '</div>';
+      h += '<div class="fork-head">' + chanceHtml(g.b5Target, bonus) + '<div class="dice-tags">' + diceTagsHtml('fork') + '</div>' +
+        (!r.lanternUsed ? '<button type="button" class="hud-btn burn" id="fork-burn" aria-pressed="' + (!!r.lanternBurn) + '" ' + (S.sheet.lantern <= 0 ? 'disabled' : '') + '>등불 태우기 · 성공 확률 UP' + (r.lanternBurn ? ' ✓' : '') + '</button>' : '<span class="badge lock">등불 태우기 사용함</span>') + '</div>';
       h += '<div class="choices">';
       g.fork.forEach(function (f, i) {
         var badges = '';
-        if (f.dice) badges = '<span class="badge dice">주사위 · d6 ' + sgn(bonus) + ' ≥ ' + g.b5Target + ' (' + pSuccess(g.b5Target, bonus) + '%)</span><span class="badge risk">실패 상처 · 성공 신뢰 +1</span>';
+        if (f.dice) badges = (narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(g.b5Target, bonus) + '%</span>' : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(g.b5Target, bonus) + '%</span>') + '<span class="badge risk">실패 상처 · 성공 신뢰 +1</span>';
         else badges = '<span class="badge safe">안전 · 자동</span>' + (forkSafeEffect(f) === 'trust' ? '<span class="badge">신뢰 +1</span>' : '<span class="badge">단서 +1</span>');
         h += '<button type="button" class="choice" data-fork="' + i + '"><span class="key">' + (i + 1) + '</span><span><span class="ctext">' + storyHtml(f.label) + '</span><span class="cbadges">' + badges + '</span></span></button>';
       });
@@ -980,41 +1069,65 @@
     var f = g.fork[r.fork.idx];
     if (r.fork.dice && !r.fork.rolled) {
       h += '<p class="narr"><strong>' + (r.fork.idx + 1) + '</strong> · ' + storyHtml(f.label) + '</p>';
-      h += diceBoxHtml({ target: g.b5Target, bonus: forkBonus(g), rows: diceRows(g, 'fork'), idPrefix: 'fork' });
+      h += diceBoxHtml({ target: g.b5Target, bonus: forkBonus(g), where: 'fork', idPrefix: 'fork' });
       return h;
     }
     var effs = [];
     if (r.fork.dice) {
-      if (r.fork.success) { effs.push(eff('trust', '신뢰 +1')); if (r.fork.crit) effs.push(eff('clue', '자연 6 · 별빛 한 점 — 보너스 단서')); }
-      else { effs.push(eff('loss', r.fork.fumble ? '자연 1 · 풍덩! 상처 1칸' : '실패 — 상처 1칸')); }
+      if (r.fork.success) { effs.push(eff('trust', '신뢰 +1')); if (r.fork.crit) effs.push(eff('clue', '주사위 6 · 별빛 한 점 — 보너스 단서')); }
+      else { effs.push(eff('loss', r.fork.fumble ? '주사위 1 · 풍덩! 상처 1칸' : '실패 — 상처 1칸')); }
     } else {
       effs.push(r.fork.effKind === 'trust' ? eff('trust', '신뢰 +1') : eff('clue', '단서 · 항해 메모 (' + f.mark + ')'));
     }
-    h += '<div class="dice-box">' + (r.fork.dice ? '<div class="dice-row"><div class="die" aria-hidden="true">' + dieFace(r.fork.d) + '</div><div><div class="dice-math">d6=' + r.fork.d + ' ' + sgn(r.fork.bonus) + ' = ' + r.fork.total + (r.fork.success ? ' ≥ ' + g.b5Target + ' · 성공!' : ' < ' + g.b5Target + ' · ' + (r.fork.fumble ? '풍덩!' : '실패')) + '</div>' +
-      (r.fork.crit ? '<div class="dice-sub"><span class="badge crit">자연 6 · 별빛 한 점</span></div>' : '') + '</div></div>' : '') +
+    var fxLive = !!(r.fx && r.fx.where === 'fork');
+    var fxCls = fxLive ? (' result-dice fx-' + (r.fork.success ? (r.fork.crit ? 'crit' : 'ok') : (r.fork.fumble ? 'fumble' : 'no'))) : '';
+    h += '<div class="dice-box' + fxCls + '">' + (r.fork.dice ? '<div class="dice-row"><div class="die landed" aria-hidden="true">' + dieFace(r.fork.d) + '</div><div><div class="out-main ' + (r.fork.success ? 'ok' : 'no') + '">' + (r.fork.success ? (r.fork.crit ? '별빛이 번뜩! 성공!' : '성공!') : (r.fork.fumble ? '풍덩! 상처 1칸' : '아쉬워요 — 상처 1칸')) + '</div><div class="dice-sub">주사위 ' + r.fork.d + '</div>' +
+      (r.fork.crit ? '<span class="badge crit">6 · 별빛 한 점</span>' : '') + (r.fork.fumble ? '<span class="badge fumble">1 · 풍덩!</span>' : '') + '</div></div>' + (fxLive ? fxHtml(r.fork.success, r.fork.crit) : '') : '') +
       '<p class="narr">' + storyHtml(r.fork.text) + '</p>' + effHtml(effs) +
       '<div class="btn-row"><button type="button" class="btn primary" id="b5-next">계속 →</button></div></div>';
     return h;
   }
+  function startDieRoll(die) {
+    if (!die || reduceMotion()) return null;
+    die.classList.add('rolling');
+    return setInterval(function () { die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); }, 70);
+  }
+  function stopDieRoll(die, timer) {
+    if (timer) clearInterval(timer);
+    if (die) die.classList.remove('rolling');
+  }
+  function clearFxSoon(r) {
+    setTimeout(function () { if (S.run === r && r.fx) { delete r.fx; save(); } }, 1300);
+  }
   function doForkRoll(g) {
     var r = S.run;
+    if (r.rolling) return;
+    var btn = $('#fork-roll'); if (btn) { btn.disabled = true; btn.textContent = '주사위가 데구르르…'; }
     var bonus = forkBonus(g);
     if (r.lanternBurn && !r.lanternUsed) { addLantern(-1); r.lanternUsed = true; }
-    var die = $('#fork-die'); if (die) { die.classList.add('rolling'); die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); }
-    audioPlay('dice');
+    var die = $('#fork-die');
+    var dur = rollMs();
+    var timer = startDieRoll(die);
+    audioPlay('roll');
+    r.rolling = true;
     setTimeout(function () {
+      r.rolling = false;
+      stopDieRoll(die, timer);
       var d = 1 + Math.floor(Math.random() * 6);
       var total = d + bonus, fumble = d === 1, crit = d === 6, success = !fumble && total >= g.b5Target;
       var f = g.fork[r.fork.idx];
-      var effs = [];
       if (success) { addTrust(1); if (crit) { if (S.sheet.trust < 5) addTrust(1); else addClue('starlight_dot_fork_' + g.no, '별빛 한 점'); } }
       else { var w = addWound(); if (fumble) w = addWound() || w; r.forkWound = w; }
       r.fork.rolled = true; r.fork.d = d; r.fork.bonus = bonus; r.fork.total = total; r.fork.success = success; r.fork.fumble = fumble; r.fork.crit = crit;
       r.fork.text = success ? f.success : f.fail; r.fork.route = success ? 'high' : 'low';
       if (success) { r.firstMod = 0; r.duelBonus = 0; r.lanternBurn = false; }
-      afterEffectCheck(); save(); audioPlay(success ? 'ok' : 'no');
+      r.fx = { where: 'fork', ok: success, crit: crit, fumble: fumble };
+      afterEffectCheck(); save();
+      audioPlay('land');
       renderStory();
-    }, reduceMotion() ? 30 : 560);
+      audioPlay(success ? 'ok' : 'no');
+      clearFxSoon(r);
+    }, dur);
   }
   function chooseFork(g, idx) {
     var r = S.run, f = g.fork[idx];
@@ -1028,9 +1141,8 @@
 
   /* ── B6 마음 거울 ── */
   function pickV5(g) {
-    var band = S.grade <= 4 ? '3-4' : '5-6';
     var tags = g.mirror.hiddenTags.concat(g.mirror.specialTags);
-    var pool = V5.q.filter(function (q) { return q.gb === band && q.tg.some(function (t) { return tags.indexOf(t) >= 0; }); });
+    var pool = V5.q.filter(function (q) { return q.tg.some(function (t) { return tags.indexOf(t) >= 0; }); });
     var fresh = pool.filter(function (q) { return S.asked.indexOf('v5:' + q.i) < 0; });
     if (fresh.length === 0) { fresh = pool; }
     shuffle(fresh);
@@ -1040,22 +1152,35 @@
     var r = S.run;
     if (!r.mirror) { r.mirror = { q: pickV5(g), picked: null, tag: null, bias: null }; save(); }
     var m = r.mirror, q = m.q;
+    var narrow = isNarrow();
     var h = beatTag('B6 · 마음 거울');
-    h += '<p class="narr">' + storyHtml(g.mirror.situation) + '</p>';
-    h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
-    h += '<div class="line"><span class="who">마음 거울 문항 · ' + esc(q.sub) + ' · ' + esc(q.gb) + '학년군</span><span class="v5q">' + fmtMathHtml(q.q) + '</span></div>';
-    h += '<div class="v5opts">' + q.o.map(function (o, i) {
-      var cls = 'v5opt' + (m.picked === i ? ' picked' : '');
-      return '<button type="button" class="' + cls + '" data-v5="' + i + '" ' + (m.picked !== null ? 'disabled' : '') + '><span class="n">' + (i + 1) + '</span><span>' + fmtMathHtml(o) + '</span></button>';
-    }).join('') + '</div>';
     if (m.picked !== null) {
       var reply = g.mirror.replies[m.bias] || '';
       var biasLabel = { hidden: '숨은 마음 (히든 성향)', special: '뜨거운 마음 (특별 성향)', normal: '차분한 마음 (일반 성향)' }[m.bias];
+      h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
+      h += '<div class="v5opt picked v5-chosen"><span class="n">' + (m.picked + 1) + '</span><span>' + fmtMathHtml(q.o[m.picked]) + '</span></div>';
       h += '<div class="verdict ok"><div class="vh">고른 마음의 결 · ' + esc(m.tag) + ' — ' + esc(biasLabel) + '</div>' +
         '<div class="exp">' + storyHtml(q.e) + '</div>' +
         '<div class="quote">' + storyHtml(g.keeperLine.speaker + ': ' + reply) + '</div></div>';
       h += '<div class="btn-row"><button type="button" class="btn primary" id="b6-next">마음 거울 닫기 →</button></div>';
+      return h;
     }
+    /* 모바일: 상황 → 문제+선택지 2장으로 나눠 한 화면에 */
+    var page = narrow ? (r.b6Page || 0) : 1;
+    if (page === 0) {
+      h += '<p class="narr">' + storyHtml(g.mirror.situation) + '</p>';
+      h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
+      h += '<div class="pager"><span class="pager-dots"><i class="on"></i><i></i></span><span class="pager-n">마음 거울 · 1 / 2</span></div>';
+      h += '<div class="btn-row"><button type="button" class="btn primary" id="b6-more">계속 ▸</button></div>';
+      return h;
+    }
+    if (narrow) h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
+    else h += '<p class="narr">' + storyHtml(g.mirror.situation) + '</p><div class="mirror-q">' + esc(g.mirror.question) + '</div>';
+    h += '<div class="line"><span class="who">마음 거울 문항</span><span class="v5q">' + fmtMathHtml(q.q) + '</span></div>';
+    h += '<div class="v5opts">' + q.o.map(function (o, i) {
+      var cls = 'v5opt' + (m.picked === i ? ' picked' : '');
+      return '<button type="button" class="' + cls + '" data-v5="' + i + '" ' + (m.picked !== null ? 'disabled' : '') + '><span class="n">' + (i + 1) + '</span><span>' + fmtMathHtml(o) + '</span></button>';
+    }).join('') + '</div>';
     return h;
   }
   function chooseV5(g, idx) {
@@ -1198,6 +1323,9 @@
       return;
     }
     if (ph === 'B1') {
+      var b1more = $('#b1-more', el); if (b1more) b1more.addEventListener('click', function () {
+        r.b1Page = Math.min(2, (r.b1Page || 0) + 1); save(); audioPlay('click'); renderStory();
+      });
       $$('[data-choice]', el).forEach(function (b) {
         b.addEventListener('click', function () {
           var k = b.dataset.choice;
@@ -1251,6 +1379,7 @@
       return;
     }
     if (ph === 'B6') {
+      var b6more = $('#b6-more', el); if (b6more) b6more.addEventListener('click', function () { r.b6Page = 1; save(); audioPlay('click'); renderStory(); });
       $$('[data-v5]', el).forEach(function (b) { b.addEventListener('click', function () { chooseV5(g, +b.dataset.v5); }); });
       var b6n = $('#b6-next', el); if (b6n) b6n.addEventListener('click', function () { r.step++; save(); renderStory(); });
       return;
@@ -1258,12 +1387,24 @@
   }
   function doFirstRoll(g) {
     var r = S.run;
-    var die = $('#first-die'); if (die) { die.classList.add('rolling'); die.innerHTML = dieFace(1 + Math.floor(Math.random() * 6)); }
-    audioPlay('dice');
+    if (r.rolling) return;
+    var btn = $('#first-roll'); if (btn) { btn.disabled = true; btn.textContent = '주사위가 데구르르…'; }
+    var die = $('#first-die');
+    var dur = rollMs();
+    var timer = startDieRoll(die);
+    audioPlay('roll');
+    r.rolling = true;
     setTimeout(function () {
+      r.rolling = false;
+      stopDieRoll(die, timer);
       var d = 1 + Math.floor(Math.random() * 6);
-      resolveFirstDice(g, d); audioPlay(r.first.ok ? 'ok' : 'no'); renderStory();
-    }, reduceMotion() ? 30 : 560);
+      resolveFirstDice(g, d);
+      r.fx = { where: 'first', ok: !!r.first.ok, crit: !!r.first.crit, fumble: !!r.first.fumble };
+      audioPlay('land');
+      renderStory();
+      audioPlay(r.first.ok ? 'ok' : 'no');
+      clearFxSoon(r);
+    }, dur);
   }
 
   /* HUD 모달 */
@@ -1276,7 +1417,7 @@
       var got = hasCompanion(c.no);
       return '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + imgBox(c.img, 'ico', c.name) + '</span><span><span class="nm">' + (got ? esc(c.name) : '???') + '</span><span class="meta" style="display:block">' + (got ? esc(c.full) + ' · ' + esc(c.line) : '신뢰 3↑ 또는 특별 결말로 합류') + '</span></span></div>';
     }).join('');
-    openModal('<div class="modal-h"><h3>동료 (' + S.sheet.companions.length + ' / 9)</h3><button class="btn small" data-close="1">닫기</button></div><div class="dex-grid">' + list + '</div><p class="card-sub">동료 1명마다 주사위 보정 +1 (최대 +2). 01-10 히든 대결말은 동료 4명 이상 · 위험 거점 성공 2회 이상 · 마음 거울 숨은 성향이 조건이에요.</p>');
+    openModal('<div class="modal-h"><h3>동료 (' + S.sheet.companions.length + ' / 9)</h3><button class="btn small" data-close="1">닫기</button></div><div class="dex-grid">' + list + '</div><p class="card-sub">동료가 함께할수록 주사위 성공 가능성이 높아져요 (최대 2명). 01-10 히든 대결말은 동료 4명 이상 · 위험 거점 성공 2회 이상 · 마음 거울 숨은 성향이 조건이에요.</p>');
   }
 
   /* 별빛 항해도 시트 모달 */
@@ -1544,6 +1685,8 @@
   window.ANGAE_APP = {
     state: function () { return S; },
     pSuccess: pSuccess,
-    fmtMathHtml: fmtMathHtml
+    fmtMathHtml: fmtMathHtml,
+    /* 검증용: 결투가 뽑을 문항 유형만 미리 보기(건수 n) — 상태에는 S.asked 만 쌓인다 */
+    duelPreview: function (n) { return pickDuelQuestions(null, n).map(function (q) { return { t: q.t, s: q.s, d: q.d }; }); }
   };
 })();
