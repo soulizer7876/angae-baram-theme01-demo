@@ -631,12 +631,9 @@
     html += '<span class="chip">결말 도감 ' + seen + ' / ' + IT.endings.length + '</span>';
     html += '<span class="chip">기념품 ' + S.sheet.items.length + ' / ' + IT.souvenirs.length + '</span>';
     html += '<span class="chip">동료 ' + S.sheet.companions.length + ' / ' + IT.companions.length + '</span>';
-    html += '<span class="chip gold">교양 문항 ' + (FACT.meta.total.toLocaleString('ko-KR')) + ' · 마음 거울 ' + V5.meta.total + '</span>';
-    html += '</div></div></div></div>';
-
-    /* 안내 카드 */
-    html += '<div class="card soft"><div class="card-title">이 독립판은 이렇게 달려요</div><div class="card-sub">여행자 시트(등불·체력·신뢰·상처·단서·동료)는 관문이 바뀌어도 이어지고, 첫 선택 → 주사위 판정 → 교양 상식 결투 → 반전 → 갈림 판정 → 마음 거울 → 엔딩 카드의 7비트로 관문을 지납니다.</div>' +
-      '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" id="btn-go-record">여정 기록 보기</button>' + (ms ? '<button type="button" class="btn small" id="btn-go-mapshop">' + esc(ms.name) + ' ' + (S.themeCleared ? '열기' : '미리 보기') + '</button>' : '') + '<button type="button" class="btn small" id="btn-go-lobby">테마 목록</button></div></div>';
+    html += '</div>';
+    html += '<div class="cover-links"><button type="button" class="btn small cover-link" id="btn-go-record">여정 기록</button>' + (ms ? '<button type="button" class="btn small cover-link" id="btn-go-mapshop">' + esc(ms.name) + ' ' + (S.themeCleared ? '열기' : '미리 보기') + '</button>' : '') + '<button type="button" class="btn small cover-link" id="btn-go-lobby">테마 목록</button></div>';
+    html += '</div></div>';
     el.innerHTML = html;
 
     $('#btn-start', el).addEventListener('click', function () { audioPlay('click'); continueVoyage(); });
@@ -778,9 +775,8 @@
         '<div class="btn-row" style="margin-top:8px"><button class="btn primary" type="button" id="map-resume">이어서 하기 →</button><button class="btn" type="button" id="map-restart-gate">처음부터 다시</button></div></div>';
     }
     html += '<div class="card"><div class="section-h"><h3>별빛 항해도</h3><span class="n">관문 ' + clearedCount() + ' / 10 완주</span></div>';
-    html += '<div class="card-sub" style="margin-bottom:8px">관문을 마칠 때마다 선택한 길이 금빛 선으로 남고, 위험·비밀 거점은 앞 관문을 지나면 안개가 걷혀요.</div>';
     html += mapMarkup({ big: true });
-    html += '<div class="map-legend" style="margin-top:8px"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길(점선)</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험 거점(!)</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀 거점(?)</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>';
+    html += '<div class="map-legend" role="note" aria-label="지도 표시"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>';
     html += '<div class="btn-row" style="margin-top:8px"><button class="btn small" type="button" id="map-btn-record">여정 기록</button>' + (GR.mapshop ? '<button class="btn small" type="button" id="map-btn-mapshop">' + esc(GR.mapshop.name) + '</button>' : '') + '<button class="btn small" type="button" id="map-btn-cover">표지</button></div>';
     html += '</div>';
 
@@ -797,11 +793,16 @@
       var avail = (no === ng);
       var inRun = active && S.run.gateNo === no;
       var cls = 'gate-row ' + (done ? 'done' : (avail ? 'avail' : 'locked')) + (inRun ? ' inprog' : '');
+      /* 결말 점 — 이 관문에서 실제로 본 결말(id가 결말 도감에 남은 tier)만 켠다 (없으면 마지막 결과 tier 하나만) */
       var tierHtml = '';
-      if (done && res) {
-        tierHtml = '<span class="tierdots">' + ['normal', 'hidden', 'quirky', 'special'].map(function (t) { return '<i class="tierdot on ' + t + '" title="' + t + '"></i>'; }).join('') + '</span>';
-      } else if (!done) {
-        tierHtml = '<span class="tierdots">' + ['normal', 'hidden', 'quirky', 'special'].map(function (t) { return '<i class="tierdot ' + t + '"></i>'; }).join('') + '</span>';
+      var TIERS = ['normal', 'hidden', 'quirky', 'special'];
+      if (done) {
+        var earned = {};
+        (g.endings || []).forEach(function (e) { if (e && e.tier && S.dex.endingsSeen.indexOf(e.id) >= 0) earned[e.tier] = true; });
+        if (!Object.keys(earned).length && res && res.tier) earned[res.tier] = true;
+        tierHtml = '<span class="tierdots">' + TIERS.map(function (t) { return '<i class="tierdot ' + (earned[t] ? 'on ' : '') + t + '" title="' + tierLabel(t) + (earned[t] ? ' · 달성' : ' · 아직') + '"></i>'; }).join('') + '</span>';
+      } else {
+        tierHtml = '<span class="tierdots">' + TIERS.map(function (t) { return '<i class="tierdot ' + t + '" title="' + tierLabel(t) + ' · 아직"></i>'; }).join('') + '</span>';
       }
       var subState = done ? (res ? '완료 — ' + esc(endingTitlePlain(res.title)) : '완료') : (inRun ? '진행 중 — ' + esc(runPh) + ' ' + Math.min(S.run.step + 1, g.rhythm.length) + '/' + g.rhythm.length : (avail ? '도전 가능' : '앞 관문을 지나야 열려요'));
       html += '<button type="button" class="' + cls + '" data-gate="' + no + '" ' + ((!done && !avail) ? 'disabled' : '') + '>' +
@@ -2211,7 +2212,7 @@
   /* 별빛 항해도 시트 모달 */
   function openSheetMap() {
     openModal('<div class="modal-h"><h3>별빛 항해도</h3><button class="btn small" data-close="1">닫기</button></div>' + mapMarkup({ big: false }) +
-      '<div class="map-legend-bar"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험(!)</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀(?)</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>' +
+      '<div class="map-legend-bar"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>' +
       '<div id="sheetmap-info" class="card-sub">핀을 눌러 그 관문의 기록을 보세요.</div>', function (m) {
         bindMapPins(m, function (no) {
           var res = S.results[no];
