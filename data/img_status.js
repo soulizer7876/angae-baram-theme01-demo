@@ -1,2 +1,0 @@
-/* 이미지 슬롯 현황 */
-window.IMG_STATUS = {"have": ["keeper_kkiruk.webp", "isle_cliff.webp", "item_01_coral_stamp.webp", "item_02_mist_bell.webp", "item_03_feather_mailbag.webp", "item_04_glass_wave_mirror.webp", "item_05_pirate_gold_tooth.webp", "item_06_three_beat_lamp.webp", "item_07_ice_note_earmuffs.webp", "item_08_whale_back_medal.webp", "item_09_petal_teacup.webp", "item_10_mail_cloak.webp", "climax_01_10.webp", "bg_mapshop_01.webp"], "missing": ["npc_jinam.webp", "chart_piece_a.webp", "chart_piece_b.webp", "chart_piece_c.webp"], "haveCount": 14};

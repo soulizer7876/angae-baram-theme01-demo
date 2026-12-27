@@ -1,6 +1,8 @@
-/* 「안개바람」 01 대항해시대 독립판 — 데이터 기반 D&D/게임북 엔진
-   구조: 표지 → 모험 지도 → 관문 게임북(가변 7비트) → 엔딩 카드 → 여정 기록 / 거점 의뢰소 「고래등 해도소」
-   · 항해 이야기 원문 문장은 무수정, 규칙 층(배지·확률·효과)만 이 엔진이 덧붙인다.
+/* 「안개바람」 고정 엔진 (테마 중립) — 데이터 기반 D&D/게임북 엔진
+   구조: 테마 선택 → 표지 → 모험 지도 → 관문 게임북(가변 7비트) → 엔딩 카드 → 여정 기록 / 거점 의뢰소
+   · 테마 데이터는 window.ANGAE_THEMES[slot] (angae.theme-pack/v1)에서 Lazy-Load된다. 이 파일은 특정 테마를 모른다.
+   · mount(pack)이 G=pack · IT=pack.items · GR=pack.graph · IMG=pack.images를 바인딩한다.
+   · 이야기 원문 문장은 무수정, 규칙 층(배지·확률·효과)만 이 엔진이 덧붙인다.
    · 문항은 ‘교양·문화·상식’ 고정 — 객관식 70% · OX 30% 은행(FACT_BANK)과 마음 거울(V5_BANK). */
 (function () {
   'use strict';
@@ -19,7 +21,7 @@
     s = s.replace(/`([^`]+)`/g, '<span class="tick">$1</span>');
     return s.replace(/\n/g, '<br>');
   }
-  /* 세로 분수 렌더러 (HTML escape 후 치환, XSS 안전) */
+  /* 세로 분수 렌더러 — 별빛 우편선 v2.3 fmtMathHtml 계승 (HTML escape 후 치환, XSS 안전) */
   function fracHtml(num, den) {
     return '<span class="frac"><span class="num">' + esc(num) + '</span><span class="den">' + esc(den) + '</span></span>';
   }
@@ -60,13 +62,11 @@
   function todayKey() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function dayIndex() { var d = new Date(); return Math.floor(d.getTime() / 86400000); }
 
-  /* 저장 */
-  var R = GRAPH.rules;
-  var memStore = {};
-  function lsGet(k) { try { var v = localStorage.getItem(k); return v == null ? (k in memStore ? memStore[k] : null) : v; } catch (e) { return (k in memStore) ? memStore[k] : null; } }
-  function lsSet(k, v) { memStore[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) { } }
-
-  var G = window.THEME01, IT = window.ITEMS, GR = window.GRAPH, V5 = window.V5_BANK, FACT = window.FACT_BANK;
+  /* 저장 — 테마별 진행은 ANGAE.adapter.loadTheme/saveTheme (meta.saveKey) · 성좌 공용은 registry PROFILE */
+  var V5 = window.V5_BANK, FACT = window.FACT_BANK;
+  var G = null, IT = null, GR = null, IMG = null, IMG_ST = null, R = null, S = null;
+  var SAVE_KEY = '', SLOT = '', PROFILE = null;
+  var RARE_CLUES = [], WOUND_KEYS = [];
 
   function blankDex() { return { endingsSeen: [], v5Seen: [], runs: 0, answered: 0, correct: 0 }; }
   function blankSheet() { return { lantern: R.start.lantern, hp: R.start.hp, trust: 0, wounds: [], clues: [], companions: [], items: [], flags: [] }; }
@@ -87,11 +87,10 @@
     return s;
   }
   function loadState() {
-    var raw = lsGet(R.saveKey);
-    if (!raw) return blankState();
+    var s = (window.ANGAE && ANGAE.adapter) ? ANGAE.adapter.loadTheme(SLOT, SAVE_KEY) : null;
+    if (!s) return blankState();
     try {
-      var s = JSON.parse(raw);
-      if (!s || !s.sheet) return blankState();
+      if (!s.sheet) return blankState();
       var d = blankState();
       for (var k in d) if (!(k in s)) s[k] = d[k];
       if (!s.dex) s.dex = blankDex();
@@ -99,8 +98,9 @@
       return s;
     } catch (e) { return blankState(); }
   }
-  var S = loadState();
-  function save() { try { lsSet(R.saveKey, JSON.stringify(S)); } catch (e) { } }
+  function save() {
+    try { if (S && window.ANGAE && ANGAE.adapter) ANGAE.adapter.saveTheme(SLOT, SAVE_KEY, S); } catch (e) { }
+  }
 
   /* ────────────────────────────── 오디오 (0KB WebAudio) ────────────────────────────── */
   var AC = null;
@@ -170,21 +170,12 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalOpen) closeModal(); });
 
   /* ────────────────────────────── 이미지 ────────────────────────────── */
-  var NEW_FILES = GR.imageSlots.new.concat(GR.imageSlots.optional).map(function (x) { return x.file; });
-  function slotSrc(name) {
-    if (!name) return '';
-    if (NEW_FILES.indexOf(name) >= 0) return 'img/new/' + name;
-    if (name.indexOf('npc_') === 0 || name.indexOf('chart_') === 0 || name.indexOf('climax_') === 0 || name.indexOf('bg_mapshop') === 0) return 'img/new/' + name;
-    return 'img/reuse/' + name;
-  }
-  var IMG_ST = window.IMG_STATUS || null;
+  /* 이미지 경로 단일 규칙: pack.images.base + file · 팩 로드 시 빌드 스캔한 have로 폴백 판정 */
+  function slotSrc(name) { return name ? ((IMG && IMG.base) || '') + name : ''; }
   function slotReady(name) {
     if (!name) return false;
-    if (NEW_FILES.indexOf(name) >= 0 || name.indexOf('npc_') === 0 || name.indexOf('chart_') === 0) {
-      if (!IMG_ST || !IMG_ST.have) return true; /* 현황 파일이 없으면 그대로 시도 */
-      return IMG_ST.have.indexOf(name) >= 0;
-    }
-    return true;
+    if (!IMG_ST || !IMG_ST.have) return true; /* 현황이 없으면 그대로 시도 */
+    return IMG_ST.have.indexOf(name) >= 0;
   }
   function imgBox(name, cls, fb) {
     if (!slotReady(name)) return '<span class="imgbox broken ' + (cls || '') + '"><span class="imgph">' + esc(fb || '') + '</span></span>';
@@ -205,7 +196,6 @@
     S.sheet.clues.push({ id: id, label: label }); return true;
   }
   function hasClue(id) { return S.sheet.clues.some(function (c) { return c.id === id; }); }
-  var RARE_CLUES = ['two_guests', 'orig_light', 'gear_beat', 'ice_song', 'golden_bottle'];
   function rareClueCount() { return RARE_CLUES.filter(hasClue).length; }
   function hasCompanion(no) { return S.sheet.companions.indexOf(no) >= 0; }
   function companionBonus() { return Math.min(R.start.companionBonusMax, S.sheet.companions.length); }
@@ -213,7 +203,6 @@
   function addTrust(n) { S.sheet.trust = clamp(S.sheet.trust + n, 0, 5); }
   function addLantern(n) { S.sheet.lantern = clamp(S.sheet.lantern + n, 0, R.start.lanternMax); }
   function addHp(n) { S.sheet.hp = clamp(S.sheet.hp + n, 0, R.start.hpMax); }
-  var WOUND_KEYS = ['wet_cloak', 'broken_oar', 'cotton_hat'];
   function addWound() {
     if (S.sheet.wounds.length < R.start.wounds) {
       var w = WOUND_KEYS.filter(function (k) { return S.sheet.wounds.indexOf(k) < 0; })[0] || WOUND_KEYS[0];
@@ -251,13 +240,16 @@
   function rollMs() { return reduceMotion() ? 60 : 800 + Math.floor(Math.random() * 140); } /* 0.80~0.94초 */
 
   /* ────────────────────────────── 화면 라우터 ────────────────────────────── */
-  var curScreen = 'cover';
+  var curScreen = 'lobby';
   function show(name) {
+    if (!G && name !== 'lobby') name = 'lobby';
     curScreen = name;
-    ['cover', 'map', 'story', 'record', 'mapshop'].forEach(function (n) {
+    ['lobby', 'cover', 'map', 'story', 'record', 'mapshop'].forEach(function (n) {
       var el = $('#scr-' + n); if (el) el.hidden = n !== name;
     });
     document.body.dataset.screen = name;
+    document.body.dataset.mounted = (name === 'lobby') ? '0' : '1';
+    if (name === 'lobby') renderLobby();
     if (name === 'cover') renderCover();
     if (name === 'map') renderMap();
     if (name === 'story') renderStory();
@@ -268,6 +260,7 @@
   $$('.tabbar .tab').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.getAttribute('aria-disabled') === 'true') { toast('이 독립 시연본은 모험 탭만 열려 있어요'); return; }
+      if (!G) { show('lobby'); return; }
       if (S.run && S.run.phase !== 'done' && !S.run.bad && S.run.step < 99) {
         /* 진행 중인 관문이 있으면 게임북으로 */
         show('story'); return;
@@ -275,47 +268,95 @@
       show('map');
     });
   });
-  $('#btn-sheetmap').addEventListener('click', openSheetMap);
-  $('#btn-settings').addEventListener('click', openSettings);
+  $('#btn-sheetmap').addEventListener('click', function () { if (G) openSheetMap(); });
+  $('#btn-settings').addEventListener('click', function () { if (G) openSettings(); });
+
+  /* ────────────────────────────── 테마 선택(로비 · 성좌 1) ────────────────────────────── */
+  function renderLobby() {
+    var el = $('#scr-lobby'); if (!el) return;
+    var A = window.ANGAE || {};
+    var cons = (A.constellations ? A.constellations() : []) || [];
+    var list = (A.index ? A.index() : []) || [];
+    var P = (A.profile ? A.profile() : null);
+    var h = '';
+    if (!cons.length) cons = [{ id: null, order: 1, name: '테마', state: 'open' }];
+    cons.forEach(function (c) {
+      var items = list.filter(function (t) { return c.id == null || t.constellation === c.id; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      if (!items.length) return;
+      var openN = items.filter(function (t) { return t.enabled !== false; }).length;
+      h += '<div class="card"><div class="section-h"><h3>' + esc(c.name) + '</h3><span class="n">' + (c.state === 'open' ? '열린 테마 ' + openN + ' / ' + items.length : '준비 중') + '</span></div>';
+      h += '<div class="lobby-grid">';
+      items.forEach(function (t) {
+        var enabled = t.enabled !== false;
+        var ts = P && P.themes && P.themes[String(t.slot)];
+        var cleared = !!(ts && ts.cleared);
+        h += '<button type="button" class="theme-card ' + (enabled ? 'open' : 'soon') + '" data-slot="' + esc(t.slot) + '" ' + (enabled ? '' : 'disabled') + '>' +
+          '<span class="tc-slot">' + esc(t.slot) + '</span>' +
+          '<span class="tc-body"><span class="tc-no">테마 ' + esc(t.no) + ' · ' + esc(t.label) + '</span>' +
+          '<span class="tc-title">' + (enabled ? '《' + esc(t.chapterTitle) + '》' : '???') + '</span>' +
+          '<span class="tc-state">' + (enabled ? (cleared ? '완주 · 다시 보기' : '열림 · 바로 시작') : '준비 중 — 다음에 열려요') + '</span></span>' +
+          (enabled ? '<span class="tc-go" aria-hidden="true">→</span>' : '<span class="tc-lock" aria-hidden="true">✦</span>') + '</button>';
+      });
+      h += '</div></div>';
+    });
+    var openAll = list.filter(function (t) { return t.enabled !== false; }).length;
+    var soonAll = list.length - openAll;
+    h += '<div class="card soft"><div class="card-title">안개바람 · 성좌의 항로</div><div class="card-sub">테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 프로필에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
+    el.innerHTML = h;
+    $$('.theme-card.open', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var slot = b.dataset.slot; if (!slot || b.disabled) return;
+        b.disabled = true;
+        if (window.ANGAE && ANGAE.enter) {
+          ANGAE.enter(slot).then(function () { audioPlay('click'); }).catch(function (err) {
+            b.disabled = false; toast((err && err.message) || '테마를 열지 못했어요');
+          });
+        }
+      });
+    });
+  }
 
   /* ────────────────────────────── 표지 ────────────────────────────── */
   function renderCover() {
     var el = $('#scr-cover');
     var hasRun = !!S.run || clearedCount() > 0;
-    var m = G.meta;
+    var m = G.meta, cp = m.copy || {};
+    var ms = GR.mapshop;
     var ng = nextGateNo();
     var startLabel = hasRun ? ('이어서 항해하기' + (S.run ? ' — ' + gate(S.run.gateNo).place : (ng ? ' — ' + gate(ng).place : ' — 완주'))) : '항해를 시작한다';
     var seen = S.dex.endingsSeen.length;
+    var coverLine = G.gates.length + '관문 · 관문 결말 ' + IT.endings.length + ' · 대결말 ' + IT.themeEndings.length + (ms ? ' · 거점 의뢰소 「' + ms.name + '」' : '');
     var html = '';
     html += '<div class="cover"><div class="cover-art"></div><div class="cover-inner">';
-    html += '<div class="cover-kicker"><span class="chip gold">안개바람</span><span class="chip">' + esc(m.arc) + '</span><span class="chip">01 대항해시대</span></div>';
-    html += '<h1 class="cover-title">별빛 우편선과<br>소리를 삼킨 유리병</h1>';
-    html += '<div class="cover-chapter">10관문 · 관문 결말 40 · 대결말 4 · 거점 의뢰소 「고래등 해도소」</div>';
+    html += '<div class="cover-kicker"><span class="chip gold">안개바람</span><span class="chip">' + esc(m.constellationName || m.arc || '') + '</span><span class="chip">' + esc(m.themeNo + ' ' + m.label) + '</span></div>';
+    html += '<h1 class="cover-title">' + (cp.coverTitleHtml || esc(m.chapterTitle)) + '</h1>';
+    html += '<div class="cover-chapter">' + esc(coverLine) + '</div>';
     html += '<p class="cover-hook"><span class="hook-full">' + storyHtml(m.hook) + '</span><span class="hook-short">' + storyHtml(m.hook51 || m.hook) + '</span></p>';
     html += '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치를 주제로 한 객관식·OX 문항으로 겨뤄요</span></div>';
     html += '<div class="cover-actions">';
     html += '<button type="button" class="btn primary" id="btn-start">' + esc(startLabel) + ' →</button>';
     if (hasRun) html += '<button type="button" class="btn" id="btn-fresh">처음부터 새 항해</button>';
-    if (S.themeCleared) html += '<button type="button" class="btn" id="btn-revoyage">재항해 (바다를 다시 걷기)</button>';
+    if (S.themeCleared) html += '<button type="button" class="btn" id="btn-revoyage">' + esc(cp.revoyageLabel || '재항해 (다시 걷기)') + '</button>';
     html += '</div>';
     html += '<div class="cover-stats">';
     html += '<span class="chip teal">관문 ' + clearedCount() + ' / 10</span>';
-    html += '<span class="chip">결말 도감 ' + seen + ' / 40</span>';
-    html += '<span class="chip">기념품 ' + S.sheet.items.length + ' / 10</span>';
-    html += '<span class="chip">동료 ' + S.sheet.companions.length + ' / 9</span>';
-    html += '<span class="chip gold">교양 문항 ' + FACT.meta.total.toLocaleString('ko-KR') + ' · 마음 거울 ' + V5.meta.total + '</span>';
+    html += '<span class="chip">결말 도감 ' + seen + ' / ' + IT.endings.length + '</span>';
+    html += '<span class="chip">기념품 ' + S.sheet.items.length + ' / ' + IT.souvenirs.length + '</span>';
+    html += '<span class="chip">동료 ' + S.sheet.companions.length + ' / ' + IT.companions.length + '</span>';
+    html += '<span class="chip gold">교양 문항 ' + (FACT.meta.total.toLocaleString('ko-KR')) + ' · 마음 거울 ' + V5.meta.total + '</span>';
     html += '</div></div></div></div>';
 
     /* 안내 카드 */
     html += '<div class="card soft"><div class="card-title">이 독립판은 이렇게 달려요</div><div class="card-sub">여행자 시트(등불·체력·신뢰·상처·단서·동료)는 관문이 바뀌어도 이어지고, 첫 선택 → 주사위 판정 → 교양 상식 결투 → 반전 → 갈림 판정 → 마음 거울 → 엔딩 카드의 7비트로 관문을 지납니다.</div>' +
-      '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" id="btn-go-record">여정 기록 보기</button><button type="button" class="btn small" id="btn-go-mapshop">고래등 해도소 ' + (S.themeCleared ? '열기' : '미리 보기') + '</button></div></div>';
+      '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" id="btn-go-record">여정 기록 보기</button>' + (ms ? '<button type="button" class="btn small" id="btn-go-mapshop">' + esc(ms.name) + ' ' + (S.themeCleared ? '열기' : '미리 보기') + '</button>' : '') + '<button type="button" class="btn small" id="btn-go-lobby">테마 목록</button></div></div>';
     el.innerHTML = html;
 
     $('#btn-start', el).addEventListener('click', function () { audioPlay('click'); continueVoyage(); });
     var fb = $('#btn-fresh', el); if (fb) fb.addEventListener('click', function () { confirmFresh(); });
     var rb = $('#btn-revoyage', el); if (rb) rb.addEventListener('click', function () { confirmRevoyage(); });
     $('#btn-go-record', el).addEventListener('click', function () { show('record'); });
-    $('#btn-go-mapshop', el).addEventListener('click', function () { show('mapshop'); });
+    var gm = $('#btn-go-mapshop', el); if (gm) gm.addEventListener('click', function () { show('mapshop'); });
+    $('#btn-go-lobby', el).addEventListener('click', function () { show('lobby'); });
   }
   function continueVoyage() {
     if (S.run) { show('story'); return; }
@@ -335,14 +376,18 @@
       });
   }
   function confirmRevoyage() {
-    openModal('<div class="modal-h"><h3>재항해 — 바다를 다시 걷기</h3><button class="btn small" data-close="1">닫기</button></div>' +
-      '<p class="narr">대륙 열쇠 <b>별빛 소리병</b>을 품고 바다를 다시 걷습니다. 등불·체력·신뢰·단서·동료·기념품과 관문 진행은 새로 시작하고, <b>01-01의 잠긴 기억의 문</b>이 이번에는 대륙 열쇠로 열려요. 여정 기록과 의뢰소는 그대로 남습니다.</p>' +
-      '<div class="btn-row"><button class="btn primary" id="m-yes">재항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m) {
-        $('#m-yes', m).addEventListener('click', function () {
+    var m = G.meta;
+    var wkn = m.worldKeyName || m.worldKey || '대륙 열쇠';
+    openModal('<div class="modal-h"><h3>재항해 — ' + esc(m.label) + ' 다시 걷기</h3><button class="btn small" data-close="1">닫기</button></div>' +
+      '<p class="narr">대륙 열쇠 <b>' + esc(wkn) + '</b>을 품고 ' + esc(m.label) + '을 다시 걷습니다. 등불·체력·신뢰·단서·동료·기념품과 관문 진행은 새로 시작하고, <b>' + esc(G.meta.themeNo) + '-01의 잠긴 기억의 문</b>이 이번에는 대륙 열쇠로 열려요. 여정 기록' + (GR.mapshop ? '과 의뢰소' : '') + '는 그대로 남습니다.</p>' +
+      '<div class="btn-row"><button class="btn primary" id="m-yes">재항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m2) {
+        $('#m-yes', m2).addEventListener('click', function () {
           var dex = S.dex, sound = S.sound, ms = S.mapshop;
           S = blankState(dex); S.sound = sound; S.mapshop = ms;
-          S.themeCleared = true; S.revoyage = true; S.sheet.flags.push('arc1_key_sound_bottle');
-          save(); closeModal(); show('map'); toast('재항해 — 별빛 소리병을 품고 다시 출항!');
+          S.themeCleared = true; S.revoyage = true;
+          if (m.worldKey) { S.sheet.flags.push(m.worldKey); if (PROFILE) ANGAE.pushUnique(PROFILE.worldFlags, m.worldKey); }
+          if (PROFILE && ANGAE.saveProfile) ANGAE.saveProfile();
+          save(); closeModal(); show('map'); toast('재항해 — ' + wkn + '을 품고 다시 출발!');
         });
       });
   }
@@ -353,11 +398,12 @@
       '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치 문항을 섞어 풀어요.</span></div>' +
       '<div class="setup-row"><div class="setup-label"><span>소리</span></div><div class="seg" id="set-sound"><button type="button" data-v="1" aria-pressed="' + (!!S.sound) + '">켜기</button><button type="button" data-v="0" aria-pressed="' + (!S.sound) + '">끄기</button></div></div>' +
       '<div class="btn-row"><button type="button" class="btn" id="set-fresh">처음부터 다시 항해</button>' +
-      (S.themeCleared ? '<button type="button" class="btn" id="set-revoyage">재항해</button>' : '') + '</div>' +
+      (S.themeCleared ? '<button type="button" class="btn" id="set-revoyage">재항해</button>' : '') + '<button type="button" class="btn" id="set-lobby">테마 목록으로</button></div>' +
       '<p class="card-sub">독립 시연본 — 저장은 이 브라우저에만 남아요. 다른 화면과 분리된 단독 체험이에요.</p>', function (m) {
         $$('#set-sound button', m).forEach(function (b) { b.addEventListener('click', function () { S.sound = b.dataset.v === '1'; save(); $$('#set-sound button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
         $('#set-fresh', m).addEventListener('click', function () { closeModal(); confirmFresh(); });
         var rv = $('#set-revoyage', m); if (rv) rv.addEventListener('click', function () { closeModal(); confirmRevoyage(); });
+        var lb = $('#set-lobby', m); if (lb) lb.addEventListener('click', function () { closeModal(); show('lobby'); });
       });
   }
 
@@ -383,9 +429,13 @@
         svg += '<path d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '" stroke="' + (st && st.ok ? '#8fe0b4' : '#ffd58f') + '" stroke-width="3" stroke-dasharray="' + (st && st.ok ? '0' : '5 7') + '" opacity=".8"/>';
       }
     });
-    /* 의뢰소 연결 */
-    var hb = gate(10).map;
-    svg += '<path d="M' + hb[0] + ' ' + hb[1] + ' L1442 344" stroke="' + (S.themeCleared ? '#b9a8ff' : '#8fa6b8') + '" stroke-width="3" stroke-dasharray="' + (S.themeCleared ? '0' : '5 7') + '" opacity=".85"/>';
+    /* 의뢰소 연결 (mapshop === null 이면 탭·핀·연결선 모두 숨김) */
+    var MS = GR.mapshop;
+    var msp = MS ? (MS.pin || [1442, 344]) : null;
+    if (MS) {
+      var hb = gate(10).map;
+      svg += '<path d="M' + hb[0] + ' ' + hb[1] + ' L' + msp[0] + ' ' + msp[1] + '" stroke="' + (S.themeCleared ? '#b9a8ff' : '#8fa6b8') + '" stroke-width="3" stroke-dasharray="' + (S.themeCleared ? '0' : '5 7') + '" opacity=".85"/>';
+    }
     svg += '<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>';
 
     var pins = '';
@@ -406,11 +456,14 @@
       pins += '<button type="button" class="' + cls + '" data-branch="' + br.id + '" style="left:' + (br.x / w * 100).toFixed(2) + '%;top:' + (br.y / h * 100).toFixed(2) + '%" aria-label="' + esc(br.name) + '">' +
         '<span class="pico">' + ic + '</span><span class="plabel">' + esc(br.name) + '</span></button>';
     });
-    /* 거점 의뢰소 핀 */
-    pins += '<button type="button" class="pin branch ' + (S.themeCleared ? 'avail' : 'locked') + '" data-mapshop="1" style="left:' + (1442 / w * 100).toFixed(2) + '%;top:' + (344 / h * 100).toFixed(2) + '%" aria-label="고래등 해도소">' +
-      '<span class="pico">' + (S.themeCleared ? '店' : '?') + '</span><span class="plabel">고래등 해도소</span></button>';
+    /* 거점 의뢰소 핀 (없는 테마는 mapshop === null → 숨김) */
+    if (MS) {
+      pins += '<button type="button" class="pin branch ' + (S.themeCleared ? 'avail' : 'locked') + '" data-mapshop="1" style="left:' + (msp[0] / w * 100).toFixed(2) + '%;top:' + (msp[1] / h * 100).toFixed(2) + '%" aria-label="' + esc(MS.name) + '">' +
+        '<span class="pico">' + (S.themeCleared ? '店' : '?') + '</span><span class="plabel">' + esc(MS.name) + '</span></button>';
+    }
 
-    return '<div class="' + (big ? 'mapwrap' : 'sheetmap-wrap') + '"><img class="mapbg" src="img/reuse/cover.webp" alt="별빛 항해도"><span class="mapfallback" hidden></span>' + svg + pins + '</div>';
+    var coverFile = (IMG && IMG.slots && IMG.slots.cover) || 'cover.webp';
+    return '<div class="' + (big ? 'mapwrap' : 'sheetmap-wrap') + '"><img class="mapbg" src="' + esc(slotSrc(coverFile)) + '" alt="별빛 항해도"><span class="mapfallback" hidden></span>' + svg + pins + '</div>';
   }
   function bindMapPins(root, onInfo) {
     $$('[data-gate]', root).forEach(function (b) { b.addEventListener('click', function () { onGatePin(+b.dataset.gate); }); });
@@ -427,12 +480,12 @@
     html += '<div class="card-sub" style="margin-bottom:8px">관문을 마칠 때마다 선택한 길이 금빛 선으로 남고, 위험·비밀 거점은 앞 관문을 지나면 안개가 걷혀요.</div>';
     html += mapMarkup({ big: true });
     html += '<div class="map-legend" style="margin-top:8px"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길(점선)</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험 거점(!)</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀 거점(?)</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>';
-    html += '<div class="btn-row" style="margin-top:8px"><button class="btn small" type="button" id="map-btn-record">여정 기록</button><button class="btn small" type="button" id="map-btn-mapshop">고래등 해도소</button><button class="btn small" type="button" id="map-btn-cover">표지</button></div>';
+    html += '<div class="btn-row" style="margin-top:8px"><button class="btn small" type="button" id="map-btn-record">여정 기록</button>' + (GR.mapshop ? '<button class="btn small" type="button" id="map-btn-mapshop">' + esc(GR.mapshop.name) + '</button>' : '') + '<button class="btn small" type="button" id="map-btn-cover">표지</button></div>';
     html += '</div>';
 
     if (S.themeCleared && S.themeEnding) {
-      html += '<div class="card soft"><div class="card-title">제1장 대결말 — ' + esc(S.themeEnding.title) + '</div><div class="card-sub">' + esc(S.themeEnding.summary) + '</div>' +
-        '<div class="btn-row" style="margin-top:10px"><button class="btn primary" type="button" id="map-goto-mapshop">고래등 해도소 열기 →</button>' +
+      html += '<div class="card soft"><div class="card-title">' + esc(G.meta.chapterLabel + ' 대결말') + ' — ' + esc(S.themeEnding.title) + '</div><div class="card-sub">' + esc(S.themeEnding.summary) + '</div>' +
+        '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button class="btn primary" type="button" id="map-goto-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') +
         '<button class="btn" type="button" id="map-goto-revoyage">재항해</button><button class="btn" type="button" id="map-goto-record">여정 기록</button></div></div>';
     }
 
@@ -460,7 +513,7 @@
     bindMapPins(el, function (no) { onGatePin(no); });
     $$('.gate-row[data-gate]', el).forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) onGatePin(+b.dataset.gate); }); });
     $('#map-btn-record', el).addEventListener('click', function () { show('record'); });
-    $('#map-btn-mapshop', el).addEventListener('click', function () { show('mapshop'); });
+    var mbm = $('#map-btn-mapshop', el); if (mbm) mbm.addEventListener('click', function () { show('mapshop'); });
     $('#map-btn-cover', el).addEventListener('click', function () { show('cover'); });
     var mm = $('#map-goto-mapshop', el); if (mm) mm.addEventListener('click', function () { show('mapshop'); });
     var mr = $('#map-goto-revoyage', el); if (mr) mr.addEventListener('click', confirmRevoyage);
@@ -485,19 +538,27 @@
     enterGate(no);
   }
 
+  /* 분기 거점 조건 DSL: branch.need = {item?, companion?, lantern?} 또는 {any:[…], all:[…]} + why */
+  function branchNeedOk(br) {
+    var need = br.need || {};
+    function test(n) {
+      if (!n || typeof n !== 'object') return true;
+      if (Array.isArray(n.any)) return n.any.some(test);
+      if (Array.isArray(n.all)) return n.all.every(test);
+      if (n.not) return !test(n.not);
+      if (n.item && !hasItem(n.item)) return false;
+      if (n.companion != null && !hasCompanion(n.companion)) return false;
+      if (n.lantern != null && S.sheet.lantern < n.lantern) return false;
+      return true;
+    }
+    return test(need);
+  }
   function onBranchPin(id) {
     var br = GR.branches.filter(function (b) { return b.id === id; })[0]; if (!br) return;
     var st = S.branches[id];
     if (st) { toast(st.ok ? '이미 성공한 거점이에요 — ' + br.name : '이번 항해에서는 이미 지나간 거점이에요'); return; }
-    /* 조건 확인 */
-    var ok = true, why = '';
-    if (id === 'b1') { ok = hasItem('adv_01_02_mist_bell') || S.sheet.lantern >= 1; why = '안개 구멍 종 또는 등불 1이 필요해요'; }
-    if (id === 'b2') { ok = hasCompanion(4); why = '동료 은결과 함께해야 열려요 (01-04에서 신뢰 3↑ 또는 특별 엔딩)'; }
-    if (id === 'b3') { ok = S.sheet.lantern >= 1; why = '등불 1을 태워 입장해요'; }
-    if (id === 'b4') { ok = hasItem('adv_01_07_ice_note_earmuffs'); why = '얼음 음표 귀마개가 필요해요'; }
-    if (id === 'b5') { ok = hasCompanion(8); why = '동료 금돌과 함께해야 열려요 (01-08에서 신뢰 3↑ 또는 특별 엔딩)'; }
-    if (id === 'b6') ok = true;
-    if (!ok) { toast(why); return; }
+    /* 조건 확인 (팩 데이터 branch.need) */
+    if (!branchNeedOk(br)) { toast((br.need && br.need.why) || br.needText || '아직 조건이 맞지 않아요'); return; }
     openBranch(br);
   }
 
@@ -506,14 +567,14 @@
     var state = { step: 0, pick: null, roll: null };
     function bonusOf() {
       var b = br.bonus || 0;
-      if (br.id === 'b1' && hasItem('adv_01_02_mist_bell')) b = 1; /* 종 보유 시 +1 */
+      if (br.bonusIf && hasItem(br.bonusIf.item)) b = br.bonusIf.bonus; /* 팩 데이터 bonusIf (01 b1: 종 보유 시 +1) */
       if (state.pick && state.pick.bonus) b += state.pick.bonus;
       return b + companionBonus() - woundPenalty();
     }
     function renderBranch() {
       var html = '<div class="modal-h"><h3>' + esc(br.name) + '</h3><button class="btn small" data-close="1">닫기</button></div>';
       if (br.kind === 'rest' && state.step === 0) {
-        html += '<div class="bubble">' + esc(br.intro) + '</div><div class="btn-row"><button class="btn primary" id="br-rest">꽃잎 차 마시기 (등불 +1 · 체력 +1)</button><button class="btn" data-close="1">나중에</button></div>';
+        html += '<div class="bubble">' + esc(br.intro) + '</div><div class="btn-row"><button class="btn primary" id="br-rest">' + esc((br.rest && br.rest.label) || '쉼터에서 쉬기') + '</button><button class="btn" data-close="1">나중에</button></div>';
       } else if (br.pick && state.pick === null && state.step === 0) {
         html += '<div class="bubble">' + esc(br.intro) + '</div><div class="job-choices">' + br.pick.map(function (p, i) {
           return '<button type="button" class="job-choice" data-pick="' + i + '"><span class="pc-ico">瓶</span><span><span class="jl">' + esc(p.label) + '</span><span class="jd">' + esc(p.hint) + '</span></span></button>';
@@ -530,7 +591,7 @@
       }
       openModal(html, function (m) {
         var rest = $('#br-rest', m); if (rest) rest.addEventListener('click', function () {
-          addLantern(br.rest.lantern); addHp(br.rest.hp); S.branches[br.id] = { ok: true, rest: true };
+          var rs = br.rest || {}; addLantern(rs.lantern || 0); addHp(rs.hp || 0); if (rs.clearWounds) S.sheet.wounds = []; S.branches[br.id] = { ok: true, rest: true };
           save(); audioPlay('ok'); state.step = 1; state.roll = { rest: true }; renderBranch();
         });
         $$('[data-pick]', m).forEach(function (b2) { b2.addEventListener('click', function () { state.pick = br.pick[+b2.dataset.pick]; state.step = 0; renderBranch(); }); });
@@ -598,7 +659,11 @@
   }
   function renderBranchResult(br, roll) {
     if (roll.rest) {
-      return '<div class="roll-result ok"><div class="ending-tier tier-hidden">쉼터</div><div class="narr">' + esc(br.rest.text) + '</div><div class="effects"><span class="eff gain">등불 +1</span><span class="eff gain">체력 +1</span></div></div><div class="btn-row"><button class="btn primary" id="br-done">돌아가기</button></div>';
+      var re = '';
+      if (br.rest && br.rest.lantern) re += '<span class="eff gain">등불 +' + br.rest.lantern + '</span>';
+      if (br.rest && br.rest.hp) re += '<span class="eff gain">체력 +' + br.rest.hp + '</span>';
+      if (br.rest && br.rest.clearWounds) re += '<span class="eff gain">상처 치료</span>';
+      return '<div class="roll-result ok"><div class="ending-tier tier-hidden">쉼터</div><div class="narr">' + esc(br.rest ? br.rest.text : '') + '</div><div class="effects">' + re + '</div></div><div class="btn-row"><button class="btn primary" id="br-done">돌아가기</button></div>';
     }
     var ok = roll.success;
     var txt = ok ? br.success.text : br.fail.text;
@@ -728,23 +793,44 @@
     return '';
   }
 
-  /* 기억의 문 잠금/개방 */
-  function memoryGateState(g) {
-    var n = g.no;
-    if (n === 1) {
-      if (S.themeCleared && S.revoyage && hasFlag('arc1_key_sound_bottle')) return { open: true, why: '대륙 열쇠 별빛 소리병으로 열린 문 (재항해)' };
-      return { open: false, why: '제1부 바람의 왕국(38-10)에서 열리는 문 — 테마 완주 뒤 재항해에서 대륙 열쇠로 열려요' };
+  /* 기억의 문 잠금/개방 — 팩 데이터 g.memory.open 조건 DSL 평가기 (엔진은 테마를 모른다)
+     · has.scope: souvenir = 현재 테마 기념품 ∪ PROFILE.souvenirs · theme = 현재 테마 S.sheet.flags
+                  world = PROFILE.worldFlags(∪ 재항해 플래그) · clue = 현재 테마 단서
+     · minFlags · rareClues · branchSuccess · companions · worldKeysAtLeast · themeCleared · revoyage · cleared(n)
+     · any / all / not 중첩 가능 · 잠김 문구는 open.why(없으면 memory.cond) */
+  function worldKeyCount() {
+    var w = (PROFILE && PROFILE.worldFlags) || [];
+    return w.filter(function (f) { return String(f).indexOf('arc1_key_') === 0; }).length;
+  }
+  function evalOpenNode(node) {
+    if (node == null || typeof node !== 'object') return false;
+    if (Array.isArray(node.any)) return node.any.some(evalOpenNode);
+    if (Array.isArray(node.all)) return node.all.every(evalOpenNode);
+    if ('not' in node) return !evalOpenNode(node.not);
+    var hit = true;
+    if (node.has) {
+      var h = node.has, id = h.id;
+      if (h.scope === 'souvenir') hit = hit && (hasItem(id) || !!(PROFILE && PROFILE.souvenirs.indexOf(id) >= 0));
+      else if (h.scope === 'theme') hit = hit && hasFlag(id);
+      else if (h.scope === 'world') hit = hit && ((PROFILE && PROFILE.worldFlags.indexOf(id) >= 0) || hasFlag(id));
+      else if (h.scope === 'clue') hit = hit && hasClue(id);
+      else hit = false;
     }
-    if (n === 2) return { open: hasFlag('v01_three_beat_song'), why: '01-01 숨은·특별 결말의 「세 박자 합창」 필요' };
-    if (n === 3) return { open: hasFlag('v01_ghost_hold') || hasFlag('v01_bell_owner'), why: '01-02 숨은·특별 결말의 비밀 선창 열쇠 필요' };
-    if (n === 4) return { open: hasFlag('v01_yesterday_truth') || hasFlag('v01_sky_post_chief'), why: '01-03 숨은·특별 결말의 우편대장 표식 필요' };
-    if (n === 5) return { open: hasFlag('v01_other_me') || hasFlag('v01_two_memory_route'), why: '01-04 숨은·특별 결말의 거울 기억 필요' };
-    if (n === 6) return { open: hasFlag('v01_restored_laugh') || hasFlag('v01_deputy_captain') || hasFlag('v01_three_beat_song') || hasClue('orig_light'), why: '01-05 숨은·특별 결말, 01-01 세 박자 합창, 또는 비밀 거점 「원래 불빛의 색」 필요' };
-    if (n === 7) return { open: hasFlag('v01_window_reply') || hasFlag('v01_light_symphony') || hasClue('gear_beat'), why: '01-06 숨은·특별 결말 또는 위험 거점 「세 박자 톱니」 필요' };
-    if (n === 8) return { open: hasFlag('v01_rest_box') || hasFlag('v01_aurora_bridge') || hasClue('ice_song'), why: '01-07 숨은·특별 결말 또는 위험 거점 「얼음 속 노래」 필요' };
-    if (n === 9) return { open: rareClueCount() >= 2 || S.branchSuccess >= 2, why: '위험·비밀 거점에서 얻는 희귀 단서 2종 이상, 또는 위험·비밀 거점 성공 2회 이상' };
-    if (n === 10) return { open: S.sheet.companions.length >= 4 || rareClueCount() >= 2, why: '동료 4명 이상 또는 희귀 단서 2종 이상' };
-    return { open: false, why: '' };
+    if (node.minFlags != null) hit = hit && S.sheet.flags.length >= node.minFlags;
+    if (node.rareClues != null) hit = hit && rareClueCount() >= node.rareClues;
+    if (node.branchSuccess != null) hit = hit && S.branchSuccess >= node.branchSuccess;
+    if (node.companions != null) hit = hit && S.sheet.companions.length >= node.companions;
+    if (node.worldKeysAtLeast != null) hit = hit && worldKeyCount() >= node.worldKeysAtLeast;
+    if (node.themeCleared) hit = hit && !!S.themeCleared;
+    if (node.revoyage) hit = hit && !!S.revoyage;
+    if (node.cleared != null) hit = hit && !!S.cleared[(node.cleared | 0) - 1];
+    return !!hit;
+  }
+  function evalOpen(open) { return open ? evalOpenNode(open) : false; }
+  function memoryGateState(g) {
+    var open = g.memory && g.memory.open;
+    if (!open) return { open: false, why: (g.memory && g.memory.cond) || '' };
+    return { open: evalOpenNode(open), why: open.why || (g.memory && g.memory.cond) || '' };
   }
 
   function choiceBadges(g, c) {
@@ -1077,7 +1163,7 @@
       if (r.fork.success) { effs.push(eff('trust', '신뢰 +1')); if (r.fork.crit) effs.push(eff('clue', '주사위 6 · 별빛 한 점 — 보너스 단서')); }
       else { effs.push(eff('loss', r.fork.fumble ? '주사위 1 · 풍덩! 상처 1칸' : '실패 — 상처 1칸')); }
     } else {
-      effs.push(r.fork.effKind === 'trust' ? eff('trust', '신뢰 +1') : eff('clue', '단서 · 항해 메모 (' + f.mark + ')'));
+      effs.push(r.fork.effKind === 'trust' ? eff('trust', '신뢰 +1') : eff('clue', '단서 · ' + (R.memoLabel || '메모') + ' (' + f.mark + ')'));
     }
     var fxLive = !!(r.fx && r.fx.where === 'fork');
     var fxCls = fxLive ? (' result-dice fx-' + (r.fork.success ? (r.fork.crit ? 'crit' : 'ok') : (r.fork.fumble ? 'fumble' : 'no'))) : '';
@@ -1133,13 +1219,13 @@
     var r = S.run, f = g.fork[idx];
     if (f.dice) { r.fork = { idx: idx, dice: true, rolled: false, success: false }; save(); renderStory(); return; }
     var kind = forkSafeEffect(f);
-    if (kind === 'trust') addTrust(1); else addClue('g' + g.no + '_fork' + idx, '항해 메모 (' + f.mark + ')');
+    if (kind === 'trust') addTrust(1); else addClue('g' + g.no + '_fork' + idx, (R.memoLabel || '메모') + ' (' + f.mark + ')');
     r.fork = { idx: idx, dice: false, rolled: true, success: true, effKind: kind, text: f.label, route: f.route || 'safe' };
     r.firstMod = 0; r.duelBonus = 0; r.lanternBurn = false;
     save(); audioPlay('click'); renderStory();
   }
 
-  /* ── B6 마음 거울 ── */
+  /* ── B6 마음 거울 (V5) ── */
   function pickV5(g) {
     var tags = g.mirror.hiddenTags.concat(g.mirror.specialTags);
     var pool = V5.q.filter(function (q) { return q.tg.some(function (t) { return tags.indexOf(t) >= 0; }); });
@@ -1228,16 +1314,24 @@
       if (g.no <= 9 && (e.tier === 'special' || S.sheet.trust >= 3)) {
         if (S.sheet.companions.indexOf(g.no) < 0) S.sheet.companions.push(g.no);
       }
-      if (g.no === 6) addLantern(1); /* 등대 불빛 */
-      if (g.no === 9) { addLantern(2); addHp(2); S.sheet.wounds = []; } /* 01-09 쉼터 회복 */
+      if (g.gift) applyGift(g.gift);           /* 팩 데이터 g.gift (01-06: 등대 불빛 · 등불 +1) */
+      if (g.rest) applyRest(g.rest);           /* 팩 데이터 g.rest (01-09: 쉼터 회복) */
+      if (PROFILE && ANGAE.pushUnique) ANGAE.pushUnique(PROFILE.souvenirs, g.souvenir.id); /* 성좌 공용 기념품 누적 */
       if (g.no === 10) {
-        S.themeCleared = true; addFlag('arc1_key_sound_bottle');
+        S.themeCleared = true;
+        if (G.meta.worldKey) addFlag(G.meta.worldKey);
         S.themeEnding = { tier: e.tier, title: e.title.replace(/^\[2장 연결\]\s*/, ''), summary: e.summary, bookLine: e.bookLine, endingId: e.id };
         S.titles = IT.titles.filter(function (t) { return titleEarned(t.key); }).map(function (t) { return t.key; });
         S.mainTitle = (GR.titleRules.filter(function (t) { return titleEarned(t.key); })[0] || GR.titleRules[GR.titleRules.length - 1]).key;
         S.dex.runs = (S.dex.runs || 0) + 1;
+        syncProfileClear();
       }
       if (!S.cleared[g.no - 1]) S.cleared[g.no - 1] = true;
+      if (g.no !== 10 && PROFILE && ANGAE.saveProfile) {
+        var ts = PROFILE.themes[SLOT] || (PROFILE.themes[SLOT] = {});
+        ts.clearedCount = clearedCount(); ts.themeNo = G.meta.themeNo; ts.label = G.meta.label; ts.chapterTitle = G.meta.chapterTitle;
+        ANGAE.saveProfile();
+      }
       S.results[g.no] = { tier: e.tier, endingId: e.id, title: e.title, route: r.fork ? r.fork.route : '', bias: c.bias, factPass: c.factPass, mem: c.mem, diceSuccess: c.diceSuccess };
       if (S.dex.endingsSeen.indexOf(e.id) < 0) S.dex.endingsSeen.push(e.id);
       S.history.push({ gate: g.no, tier: e.tier, title: e.title });
@@ -1246,12 +1340,60 @@
     }
     save();
   }
+  function applyGift(gt) {
+    if (!gt) return;
+    if (gt.lantern) addLantern(gt.lantern);
+    if (gt.hp) addHp(gt.hp);
+    if (gt.trust) addTrust(gt.trust);
+  }
+  function applyRest(rs) {
+    if (!rs) return;
+    if (rs.lantern) addLantern(rs.lantern);
+    if (rs.hp) addHp(rs.hp);
+    if (rs.clearWounds) S.sheet.wounds = [];
+  }
+  function giftChip(gt) {
+    var parts = [];
+    if (gt.lantern) parts.push('등불 +' + gt.lantern);
+    if (gt.hp) parts.push('체력 +' + gt.hp);
+    if (gt.trust) parts.push('신뢰 +' + gt.trust);
+    return (gt.label ? gt.label + ' · ' : '') + parts.join(' · ');
+  }
+  function restChip(rs) {
+    /* v0.2 문구 순서 유지: 쉼터 회복 · 체력 +2 · 등불 +2 · 상처 치료 */
+    var parts = [];
+    if (rs.hp) parts.push('체력 +' + rs.hp);
+    if (rs.lantern) parts.push('등불 +' + rs.lantern);
+    if (rs.clearWounds) parts.push('상처 치료');
+    return (rs.label ? rs.label + ' · ' : '') + parts.join(' · ');
+  }
+  /* 테마 완주 → 성좌 공용 PROFILE에 대륙 열쇠 · 파생 열쇠 · 성좌 점등 · 테마 요약 기록 */
+  function syncProfileClear() {
+    if (!PROFILE) return;
+    var m = G.meta, P = PROFILE;
+    if (m.worldKey && ANGAE.pushUnique) ANGAE.pushUnique(P.worldFlags, m.worldKey);
+    if (m.derivedWorldKey) { addFlag(m.derivedWorldKey); if (ANGAE.pushUnique) ANGAE.pushUnique(P.worldFlags, m.derivedWorldKey); }
+    if (m.constellationOnClear && ANGAE.pushUnique) ANGAE.pushUnique(P.constellations, m.constellationOnClear);
+    P.themes[SLOT] = {
+      cleared: true, themeNo: m.themeNo, label: m.label, chapterTitle: m.chapterTitle,
+      endedTier: S.themeEnding ? S.themeEnding.tier : null, titleKey: S.mainTitle || null, clearedCount: 10
+    };
+    if (ANGAE.saveProfile) ANGAE.saveProfile();
+  }
+  /* 칭호 자동 판정 — 팩 데이터 GR.titleRules의 check 조건을 그대로 평가 */
   function titleEarned(key) {
-    if (key === 'storm') return S.branchSuccess >= 4;
-    if (key === 'starlight') return S.sheet.trust >= 4 && S.branchSuccess >= 2;
-    if (key === 'warm') return IT.endings.filter(function (e) { return e.tier === 'quirky' && S.dex.endingsSeen.indexOf(e.id) >= 0; }).length >= 3;
-    if (key === 'first') return S.themeCleared;
-    return false;
+    var r = GR.titleRules.filter(function (t) { return t.key === key; })[0];
+    if (!r) return false;
+    var c = r.check || {};
+    if (c.branchSuccess != null && S.branchSuccess < c.branchSuccess) return false;
+    if (c.trust != null && S.sheet.trust < c.trust) return false;
+    if (c.quirkyEndings != null) {
+      var qn = IT.endings.filter(function (e) { return e.tier === 'quirky' && S.dex.endingsSeen.indexOf(e.id) >= 0; }).length;
+      if (qn < c.quirkyEndings) return false;
+    }
+    if (c.clearedCount != null && clearedCount() < c.clearedCount) return false;
+    if (!Object.keys(c).length) return !!S.themeCleared;
+    return true;
   }
   var TIER_LABEL = { normal: '일반 결말', hidden: '숨은 결말', quirky: '엉뚱 결말', special: '특별 결말' };
   function tierLabel(t) { return TIER_LABEL[t] || t; }
@@ -1259,33 +1401,40 @@
     var r = S.run, e = r.ending;
     if (!e) { finalizeEnding(g); e = r.ending; }
     var h = beatTag('B7 · 엔딩 카드 — ' + pad2(g.no) + ' ' + g.place);
-    if (g.no === 10 && S.themeEnding) {
-      h += '<div class="climax-art">' + imgBox('climax_01_10.webp', 'climax-art', '01-10 클라이맥스') + '</div>';
+    var cpx = G.meta.copy || {};
+    var cliff = (IMG && IMG.slots && IMG.slots.climax) || '';
+    if (g.no === 10 && S.themeEnding && cliff) {
+      h += '<div class="climax-art">' + imgBox(cliff, 'climax-art', G.meta.themeNo + '-10 클라이맥스') + '</div>';
     }
     h += '<div class="ending-card ' + esc(e.tier) + '">';
-    h += '<span class="ending-tier tier-' + esc(e.tier) + '">' + tierLabel(e.tier) + (g.no === 10 ? ' · 제1장 대결말' : '') + '</span>';
+    h += '<span class="ending-tier tier-' + esc(e.tier) + '">' + tierLabel(e.tier) + (g.no === 10 ? ' · ' + esc(G.meta.chapterLabel) + ' 대결말' : '') + '</span>';
     h += '<div class="ending-title">' + esc(g.no === 10 ? e.title.replace(/^\[2장 연결\]\s*/, '') : e.title) + '</div>';
     h += '<div class="ending-sum">' + storyHtml(e.summary) + '</div>';
     if (e.bookLine) h += '<div class="ending-book">항해일지 · ' + storyHtml(e.bookLine) + '</div>';
     h += '<div class="ending-rewards"><span class="reward-item"><span class="ri">' + imgBox(g.souvenir.img, 'ri', g.souvenir.name.slice(0, 2)) + '</span>기념품 · ' + esc(g.souvenir.name) + '</span>';
     if (e.tier === 'special') h += '<span class="chip violet">신뢰 +1</span>';
     if (g.no <= 9 && hasCompanion(g.no)) h += '<span class="chip teal">동료 합류 · ' + esc(g.keeper.short) + '</span>';
-    if (g.no === 6) h += '<span class="chip amber">등대 불빛 · 등불 +1</span>';
-    if (g.no === 9) h += '<span class="chip teal">쉼터 회복 · 체력 +2 · 등불 +2 · 상처 치료</span>';
+    if (g.gift) h += '<span class="chip amber">' + esc(giftChip(g.gift)) + '</span>';
+    if (g.rest) h += '<span class="chip teal">' + esc(restChip(g.rest)) + '</span>';
     h += '</div>';
-    h += '<div class="map-note">별빛 항해도에 길이 그어졌다 — ' + esc(g.place) + (g.no < 10 ? ' → ' + esc(gate(g.no + 1).place) : ' → 별 모양 창문') + '</div>';
+    h += '<div class="map-note">별빛 항해도에 길이 그어졌다 — ' + esc(g.place) + (g.no < G.gates.length ? ' → ' + esc(gate(g.no + 1).place) : ' → ' + esc(cpx.finalPlace || '끝')) + '</div>';
     h += '</div>';
 
     if (g.no === 10) {
       var te = S.themeEnding || e;
-      h += '<div class="ending-card ' + esc(te.tier) + '"><span class="ending-tier tier-' + esc(te.tier) + '">제1장 대결말 · ' + esc((IT.themeEndings.filter(function (x) { return x.tier === te.tier; })[0] || {}).label || '') + '</span>';
+      h += '<div class="ending-card ' + esc(te.tier) + '"><span class="ending-tier tier-' + esc(te.tier) + '">' + esc(G.meta.chapterLabel) + ' 대결말 · ' + esc((IT.themeEndings.filter(function (x) { return x.tier === te.tier; })[0] || {}).label || '') + '</span>';
       h += '<div class="ending-title">' + esc(te.title) + '</div><div class="ending-sum">' + storyHtml(te.summary) + '</div></div>';
       if (S.mainTitle) {
         var mt = IT.titles.filter(function (t) { return t.key === S.mainTitle; })[0];
-        h += '<div class="card soft"><div class="card-title">항해사 칭호 · ' + esc(mt.label) + '</div><div class="card-sub">' + esc(mt.line) + '</div></div>';
+        h += '<div class="card soft"><div class="card-title">' + esc(cpx.titleWord || '칭호') + ' · ' + esc(mt.label) + '</div><div class="card-sub">' + esc(mt.line) + '</div></div>';
       }
-      h += '<div class="card soft"><div class="card-title">다음 항로 — 12 심해 탐험 《바다 밑에서 울린 초인종》</div><div class="card-sub">되살아난 파도 소리의 가장 깊은 울림이 바닷속으로 가라앉고, 깊은 해저에서 「딩동!」 초인종이 울린다. 그리고 — 전설의 보물항 부두, 고래등 해도소의 문이 열렸다!</div>' +
-        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn primary" id="end-mapshop">고래등 해도소 열기 →</button><button type="button" class="btn" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">항해도</button></div></div>';
+      var nx = G.meta.next;
+      if (nx) {
+        h += '<div class="card soft"><div class="card-title">다음 항로 — ' + esc(nx.themeNo + ' ' + nx.label + ' 《' + nx.chapterTitle + '》') + '</div><div class="card-sub">' + storyHtml(nx.teaser || '') + '</div>' +
+          '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button type="button" class="btn primary" id="end-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') + '<button type="button" class="btn" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">항해도</button></div></div>';
+      } else {
+        h += '<div class="btn-row"><button type="button" class="btn primary" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">항해도</button></div>';
+      }
     } else {
       var nx = g.no + 1;
       h += '<div class="btn-row"><button type="button" class="btn primary" id="end-next">다음 관문 — ' + pad2(nx) + ' ' + esc(gate(nx).place) + ' →</button><button type="button" class="btn" id="end-map">항해도로</button></div>';
@@ -1297,7 +1446,8 @@
     return h;
   }
   function badHtml(kind) {
-    var title = kind === 'lantern' ? '안개에 삼켜진 등불' : '지친 항해사';
+    var bt = (G.meta.copy && G.meta.copy.badTitles) || {};
+    var title = kind === 'lantern' ? (bt.lantern || '안개에 삼켜진 등불') : (bt.hp || '지친 항해사');
     var txt = kind === 'lantern'
       ? '등불이 모두 꺼지자 하얀 안개가 사방을 덮쳤다. 앞이 보이지 않는다… 잠시 숨을 고르고 다시 불을 붙여야 한다.'
       : '체력이 바닥나 무릎이 꺾였다. 파도 소리마저 멀게 들린다… 잠시 숨을 고르고 다시 일어서야 한다.';
@@ -1417,7 +1567,7 @@
       var got = hasCompanion(c.no);
       return '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + imgBox(c.img, 'ico', c.name) + '</span><span><span class="nm">' + (got ? esc(c.name) : '???') + '</span><span class="meta" style="display:block">' + (got ? esc(c.full) + ' · ' + esc(c.line) : '신뢰 3↑ 또는 특별 결말로 합류') + '</span></span></div>';
     }).join('');
-    openModal('<div class="modal-h"><h3>동료 (' + S.sheet.companions.length + ' / 9)</h3><button class="btn small" data-close="1">닫기</button></div><div class="dex-grid">' + list + '</div><p class="card-sub">동료가 함께할수록 주사위 성공 가능성이 높아져요 (최대 2명). 01-10 히든 대결말은 동료 4명 이상 · 위험 거점 성공 2회 이상 · 마음 거울 숨은 성향이 조건이에요.</p>');
+    openModal('<div class="modal-h"><h3>동료 (' + S.sheet.companions.length + ' / ' + IT.companions.length + ')</h3><button class="btn small" data-close="1">닫기</button></div><div class="dex-grid">' + list + '</div><p class="card-sub">' + esc((G.meta.copy && G.meta.copy.companionHint) || ('동료가 함께할수록 주사위 성공 가능성이 높아져요 (최대 ' + (R.start.companionBonusMax || 2) + '명).')) + '</p>');
   }
 
   /* 별빛 항해도 시트 모달 */
@@ -1430,7 +1580,7 @@
           var info = $('#sheetmap-info', m);
           info.innerHTML = '<b>' + pad2(no) + ' ' + esc(gate(no).place) + '</b> — ' + (S.cleared[no - 1] ? ('완료 · ' + tierLabel(res ? res.tier : 'normal') + ' · ' + esc(res ? res.title : '')) : (no === nextGateNo() ? '도전 가능' : '아직 닫혀 있어요'));
         });
-        $$('[data-mapshop]', m).forEach(function (b) { b.addEventListener('click', function () { $('#sheetmap-info', m).innerHTML = S.themeCleared ? '<b>고래등 해도소</b> — 보물항 부두의 해도 가게가 열려 있어요.' : '<b>보물항 부두 어딘가</b> — 01-10을 지나면 문이 열려요.'; }); });
+        $$('[data-mapshop]', m).forEach(function (b) { b.addEventListener('click', function () { var MS = GR.mapshop; if (!MS) return; var lk = MS.locked || {}; $('#sheetmap-info', m).innerHTML = S.themeCleared ? '<b>' + esc(MS.name) + '</b> — ' + esc(lk.openLine || '문이 열려 있어요.') : '<b>' + esc(lk.lockedName || MS.name) + '</b> — ' + esc(G.meta.themeNo + '-' + pad2(MS.openAfterGate || 10)) + '을 지나면 문이 열려요.'; }); });
       });
   }
 
@@ -1438,22 +1588,23 @@
   function renderRecord() {
     var el = $('#scr-record');
     var h = '';
+    var cp = G.meta.copy || {};
     var mt = IT.titles.filter(function (t) { return t.key === S.mainTitle; })[0];
-    h += '<div class="card"><div class="section-h"><h3>여정 기록</h3><span class="n">관문 ' + clearedCount() + ' / 10 · 결말 ' + S.dex.endingsSeen.length + ' / 40</span></div>';
-    h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/10</span><span class="chip">동료 ' + S.sheet.companions.length + '/9</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">학습 정답 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">항해 ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
+    h += '<div class="card"><div class="section-h"><h3>여정 기록</h3><span class="n">관문 ' + clearedCount() + ' / 10 · 결말 ' + S.dex.endingsSeen.length + ' / ' + IT.endings.length + '</span></div>';
+    h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/' + IT.souvenirs.length + '</span><span class="chip">동료 ' + S.sheet.companions.length + '/' + IT.companions.length + '</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">학습 정답 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">' + esc(cp.voyageWord || '여정') + ' ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
 
-    h += '<div class="section-h"><h3>기념품 10</h3><span class="n">' + S.sheet.items.length + ' / 10</span></div><div class="dex-grid">';
+    h += '<div class="section-h"><h3>기념품 ' + IT.souvenirs.length + '</h3><span class="n">' + S.sheet.items.length + ' / ' + IT.souvenirs.length + '</span></div><div class="dex-grid">';
     IT.souvenirs.forEach(function (s) {
       var got = hasItem(s.id);
       h += '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + (got ? imgBox(s.img, 'ico', s.name.slice(0, 2)) : '') + '</span><span><span class="nm">' + (got ? esc(s.name) : '???') + '</span><span class="meta" style="display:block">' + pad2(s.no) + ' ' + esc(gate(s.no).place) + '</span></span></div>';
     });
     h += '</div>';
 
-    h += '<div class="section-h"><h3>관문 결말 도감 40</h3><span class="n">' + S.dex.endingsSeen.length + ' / 40</span></div>';
+    h += '<div class="section-h"><h3>관문 결말 도감 ' + IT.endings.length + '</h3><span class="n">' + S.dex.endingsSeen.length + ' / ' + IT.endings.length + '</span></div>';
     h += '<div class="card">';
     G.gates.forEach(function (g) {
       h += '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--shell-line)">';
-      h += '<div style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;overflow:hidden;border:1px solid var(--shell-line)">' + imgBox(g.isle, '', g.place) + '</div>';
+      h += '<div style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;overflow:hidden;border:1px solid var(--shell-line)">' + imgBox(g.marker, '', g.place) + '</div>';
       h += '<div style="flex:1 1 auto;min-width:0"><div style="font-weight:800;font-size:14px">' + pad2(g.no) + ' ' + esc(g.place) + '</div><div class="dex-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px;gap:6px">';
       g.endings.forEach(function (e) {
         var seen = S.dex.endingsSeen.indexOf(e.id) >= 0;
@@ -1463,21 +1614,21 @@
     });
     h += '</div>';
 
-    h += '<div class="section-h"><h3>제1장 대결말 4</h3><span class="n">' + (S.themeCleared ? '열림' : '01-10에서 확정') + '</span></div><div class="dex-grid">';
+    h += '<div class="section-h"><h3>' + esc(G.meta.chapterLabel) + ' 대결말 ' + IT.themeEndings.length + '</h3><span class="n">' + (S.themeCleared ? '열림' : esc(G.meta.themeNo + '-' + pad2(10)) + '에서 확정') + '</span></div><div class="dex-grid">';
     IT.themeEndings.forEach(function (e) {
       var seen = S.dex.endingsSeen.indexOf(e.id) >= 0;
       h += '<div class="dex-cell ' + (seen ? 'got' : 'locked') + '"><span><span class="tier-tag tier-' + e.tier + '">' + tierLabel(e.tier) + '</span><span class="nm" style="display:block">' + (seen ? esc(e.title) : '???') + '</span><span class="meta" style="display:block">' + (seen ? esc(e.bookLine || '') : '조건을 쌓아 열어요') + '</span></span></div>';
     });
     h += '</div>';
 
-    h += '<div class="section-h"><h3>동료 9</h3><span class="n">' + S.sheet.companions.length + ' / 9</span></div><div class="dex-grid">';
+    h += '<div class="section-h"><h3>동료 ' + IT.companions.length + '</h3><span class="n">' + S.sheet.companions.length + ' / ' + IT.companions.length + '</span></div><div class="dex-grid">';
     IT.companions.forEach(function (c) {
       var got = hasCompanion(c.no);
       h += '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + (got ? imgBox(c.img, 'ico', c.name) : '') + '</span><span><span class="nm">' + (got ? esc(c.name) : '???') + '</span><span class="meta" style="display:block">' + (got ? esc(c.full) : pad2(c.no) + ' ' + esc(c.line)) + '</span></span></div>';
     });
     h += '</div>';
 
-    h += '<div class="section-h"><h3>항해사 칭호 4</h3><span class="n">자동 판정</span></div><div class="dex-grid">';
+    h += '<div class="section-h"><h3>' + esc(cp.titleWord || '칭호') + ' ' + IT.titles.length + '</h3><span class="n">자동 판정</span></div><div class="dex-grid">';
     IT.titles.forEach(function (t) {
       var got = (S.mainTitle === t.key) || (S.titles || []).indexOf(t.key) >= 0;
       h += '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span><span class="nm">' + (got ? esc(t.label) : '???') + (S.mainTitle === t.key ? ' <span class="chip gold sm">대표 칭호</span>' : '') + '</span><span class="meta" style="display:block">' + esc(t.cond || '') + '</span></span></div>';
@@ -1495,9 +1646,17 @@
     el.innerHTML = h;
   }
 
-  /* ────────────────────────────── 거점 의뢰소 01 「고래등 해도소」 ────────────────────────────── */
+  /* ────────────────────────────── 거점 의뢰소 (팩 데이터 GR.mapshop · null이면 없음) ────────────────────────────── */
   var msView = { mode: 'board', job: null, step: 0, choice: null, result: null, picked: false };
-  function msRank() { var rank = 0; if (S.mapshop.success >= 8 && clearedCount() >= 4) rank = 2; else if (S.mapshop.success >= 3) rank = 1; return rank; }
+  function msRank() {
+    var rk = (GR && GR.mapshop && GR.mapshop.ranks) || [];
+    var rank = 0;
+    if (rk[2] && S.mapshop.success >= (rk[2].needSuccess || 0) && clearedCount() >= (rk[2].needGates || 0)) rank = 2;
+    else if (rk[1] && S.mapshop.success >= (rk[1].needSuccess || 0)) rank = 1;
+    return rank;
+  }
+  function npcTitle(n) { return (n.role || '').replace(/\s*\(.*\)\s*$/, '') + ' ' + n.name; }
+  function npcImg(n) { return n.useKeeper || n.img || ''; }
   function msEnsureToday() {
     var tk = todayKey();
     if (S.mapshop.stampsDate !== tk) { S.mapshop.stampsDate = tk; S.mapshop.stampsUsed = 0; save(); }
@@ -1517,10 +1676,17 @@
   function renderMapshop() {
     var el = $('#scr-mapshop');
     var MS = GR.mapshop;
+    if (!MS) {
+      el.innerHTML = '<div class="card"><div class="card-title">거점 의뢰소</div><div class="card-sub">이 테마에는 거점 의뢰소가 없어요.</div>' +
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">모험 지도로</button></div></div>';
+      var gm0 = $('#ms-go-map', el); if (gm0) gm0.addEventListener('click', function () { show('map'); });
+      return;
+    }
     if (!S.themeCleared) {
-      el.innerHTML = '<div class="card"><div class="card-title">거점 의뢰소 01 · 「' + esc(MS.name) + '」</div><div class="card-sub">보물항 부두 입구, 고래 등 위 등대 마을의 첫 번째 창고 옆.</div>' +
-        '<div class="mapshop-hero" style="margin-top:10px"><div class="msfg"><h2>안개 너머의 불빛이 보인다…</h2><div class="sign">01-10 전설의 보물항을 지나면 부두의 해도 가게 문이 열려요. (01-10의 결말을 아끼기 위해 지금은 안개 너머로 보여요.)</div></div></div>' +
-        '<p class="narr" style="margin-top:10px">시험 문제 0 · 타이머 0 · 정답/오답 0 — 해도 조각 세 장 중 한 장을 고르면 그 조각이 오늘의 항로가 됩니다.</p>' +
+      var lk = MS.locked || {};
+      el.innerHTML = '<div class="card"><div class="card-title">' + esc((MS.kicker || '거점 의뢰소') + ' · 「' + MS.name + '」') + '</div><div class="card-sub">' + esc(lk.place || '') + '</div>' +
+        '<div class="mapshop-hero" style="margin-top:10px"><div class="msfg"><h2>' + esc(lk.title || MS.name) + '</h2><div class="sign">' + esc(lk.sign || '') + '</div></div></div>' +
+        '<p class="narr" style="margin-top:10px">' + esc(lk.note || '시험 문제 0 · 타이머 0 · 정답/오답 0 — 해도 조각 세 장 중 한 장을 고르면 그 조각이 오늘의 항로가 됩니다.') + '</p>' +
         '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">모험 지도로</button></div></div>';
       var gm = $('#ms-go-map', el); if (gm) gm.addEventListener('click', function () { show('map'); });
       return;
@@ -1528,15 +1694,15 @@
     msEnsureToday();
     var MSJ = MS.jobs;
     var h = '';
-    var bgOk = !IMG_ST || !IMG_ST.have || IMG_ST.have.indexOf(MS.bg) >= 0;
-    h += '<div class="mapshop-hero">' + (bgOk ? '<img class="msbg" src="img/new/' + esc(MS.bg) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '<div class="msfg">';
-    h += '<div class="cover-kicker"><span class="chip violet">거점 의뢰소 01</span><span class="chip">시험 0문제</span><span class="chip gold">' + esc(MS.ranks[msRank()].name) + '</span></div>';
+    var bgOk = slotReady(MS.bg);
+    h += '<div class="mapshop-hero">' + (bgOk ? '<img class="msbg" src="' + esc(slotSrc(MS.bg)) + '" alt="" onerror="this.style.display=\'none\'">' : '') + '<div class="msfg">';
+    h += '<div class="cover-kicker"><span class="chip violet">' + esc(MS.kicker || '거점 의뢰소') + '</span><span class="chip">시험 0문제</span><span class="chip gold">' + esc(MS.ranks[msRank()].name) + '</span></div>';
     h += '<h2>' + esc(MS.name) + '</h2><div class="sign">“' + esc(MS.sign) + '”</div></div></div>';
 
     if (msView.mode === 'job') { h += msJobHtml(); el.innerHTML = h; bindMapshop(el); return; }
 
     /* 현황 */
-    h += '<div class="card"><div class="section-h"><h3>오늘의 해도</h3><span class="n">오늘의 의뢰 도장 ' + (2 - msStampsLeft()) + ' / 2</span></div>';
+    h += '<div class="card"><div class="section-h"><h3>' + esc(MS.todayTitle || '오늘의 해도') + '</h3><span class="n">오늘의 의뢰 도장 ' + (2 - msStampsLeft()) + ' / 2</span></div>';
     h += '<div class="cover-stats" style="margin:6px 0"><span class="chip">성공 ' + S.mapshop.success + '회</span><span class="chip">의뢰 ' + S.mapshop.tries + '회</span><span class="chip teal">연동 +' + Math.min(20, 4 * clearedCount()) + '%p (완료 관문 ' + clearedCount() + ')</span><span class="chip gold">대성공 확률 상한 75%</span></div>';
     h += '<div class="stats-bars">' + ['꼼꼼함', '재치', '용기', '정직', '배려'].map(function (k) {
       var v = S.mapshop.stats[k] || 0;
@@ -1553,7 +1719,7 @@
       var pcls = { general: '', special: 'gold', gold: 'gold2', career: 'violet' }[b.key] || '';
       var cls = 'paper ' + pcls + (clickable ? '' : ' locked');
       h += '<button type="button" class="' + cls + '" data-job="' + (clickable ? b.job : '') + '" ' + (clickable ? '' : 'disabled') + '>' +
-        '<span class="pp">' + esc(b.paper) + '</span><span class="pt">' + esc(b.title) + '</span><span class="pm">' + esc(b.key === 'general' ? '사회·해도 · 꼼꼼함·재치' : (b.key === 'special' ? '사회·해도 · 꼼꼼함·재치·용기' : note)) + '</span>' +
+        '<span class="pp">' + esc(b.paper) + '</span><span class="pt">' + esc(b.title) + '</span><span class="pm">' + esc(b.pm || note) + '</span>' +
         '<span class="pstate">' + (clickable ? '톡 — 떼어 가기 →' : (state === 'done' ? '오늘은 마쳤어요' : (state === 'reserved' ? '예약 슬롯' : note))) + '</span></button>';
     });
     if (msStampsLeft() <= 0) h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-nextday">시연용 · 내일로 (오늘의 의뢰 도장 새로고침)</button></div>';
@@ -1564,11 +1730,13 @@
       var n = S.mapshop.frags[f.key] || 0;
       return '<span class="frag"><span class="ficon">' + imgBox(f.icon, 'ficon', '조각') + '</span>' + esc(f.name) + ' × ' + n + '</span>';
     }).join('') + '</div>';
-    h += '<div class="card-sub" style="margin-top:6px">대성공이면 공작소 조각을 얻어요. 「' + esc(MS.magnet.name) + '」 = 해도 나침반 조각 2 + 별빛 돛 조각 1.</div>';
+    var need = (MS.magnet && MS.magnet.need) || {};
+    var needTxt = MS.fragments.filter(function (f) { return need[f.key]; }).map(function (f) { return f.name + ' ' + need[f.key]; }).join(' · ');
+    h += '<div class="card-sub" style="margin-top:6px">대성공이면 공작소 조각을 얻어요. 「' + esc(MS.magnet.name) + '」 = ' + esc(needTxt) + '.</div>';
     if (S.mapshop.magnet) h += '<div class="chip violet" style="margin-top:8px">완성 · ' + esc(MS.magnet.name) + ' (2층 전시관에 붙일 수 있어요)</div>';
     else {
-      var can = (S.mapshop.frags.frag_voyage_compass || 0) >= 1 && (S.mapshop.frags.frag_voyage_star_sail || 0) >= 1;
-      h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-craft" ' + ((S.mapshop.frags.frag_voyage_compass || 0) >= 2 && (S.mapshop.frags.frag_voyage_star_sail || 0) >= 1 ? '' : 'disabled') + '>공작소에서 융합하기</button></div>';
+      var canCraft = Object.keys(need).every(function (k) { return (S.mapshop.frags[k] || 0) >= need[k]; });
+      h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-craft" ' + (canCraft ? '' : 'disabled') + '>공작소에서 융합하기</button></div>';
     }
     h += '</div>';
 
@@ -1583,8 +1751,10 @@
     }
 
     /* NPC */
-    h += '<div class="card"><div class="npc-row"><span class="npc-ava">' + imgBox('npc_jinam.webp', 'npc-ava', '지남') + '</span><div style="flex:1 1 auto;min-width:0"><div class="card-title">해도지기 지남</div><div class="card-sub">보물항 토박이 해도 제작자</div><div class="bubble" style="margin-top:6px">' + esc(msRank() >= 1 ? MS.npcs[0].lines[2] : MS.npcs[0].lines[0]) + '</div></div></div>';
-    h += '<div class="npc-row" style="margin-top:10px"><span class="npc-ava">' + imgBox('keeper_dalbo.webp', 'npc-ava', '달보') + '</span><div style="flex:1 1 auto;min-width:0"><div class="card-title">쉼터지기 달보</div><div class="card-sub">해도소 옆 꽃잎 찻상</div><div class="bubble" style="margin-top:6px">' + esc(MS.npcs[1].lines[0]) + '</div></div></div></div>';
+    var n0 = MS.npcs[0], n1 = MS.npcs[1];
+    h += '<div class="card"><div class="npc-row"><span class="npc-ava">' + imgBox(npcImg(n0), 'npc-ava', n0.fb || n0.name) + '</span><div style="flex:1 1 auto;min-width:0"><div class="card-title">' + esc(npcTitle(n0)) + '</div><div class="card-sub">' + esc(n0.sub || n0.role || '') + '</div><div class="bubble" style="margin-top:6px">' + esc(msRank() >= 1 ? n0.lines[2] : n0.lines[0]) + '</div></div></div>';
+    if (n1) h += '<div class="npc-row" style="margin-top:10px"><span class="npc-ava">' + imgBox(npcImg(n1), 'npc-ava', n1.fb || n1.name) + '</span><div style="flex:1 1 auto;min-width:0"><div class="card-title">' + esc(npcTitle(n1)) + '</div><div class="card-sub">' + esc(n1.sub || n1.role || '') + '</div><div class="bubble" style="margin-top:6px">' + esc(n1.lines[0]) + '</div></div></div>';
+    h += '</div>';
 
     el.innerHTML = h;
     bindMapshop(el);
@@ -1594,12 +1764,13 @@
     var h = '<div class="card job-panel">';
     h += '<div class="section-h"><h3>' + esc(job.title) + '</h3><span class="n">' + esc(job.tag) + ' · ' + esc(job.meta) + '</span></div>';
     if (msView.step === 0) {
-      h += '<div class="npc-row"><span class="npc-ava">' + imgBox('npc_jinam.webp', 'npc-ava', '지남') + '</span><div class="bubble">' + esc(job.intro) + '</div></div>';
+      var inpc = MS.npcs[job.introNpc || 0] || MS.npcs[0];
+      h += '<div class="npc-row"><span class="npc-ava">' + imgBox(npcImg(inpc), 'npc-ava', inpc.fb || inpc.name) + '</span><div class="bubble">' + esc(job.intro) + '</div></div>';
       h += '<div class="bubble">' + esc(job.situation) + '</div>';
-      h += '<div class="card-sub">해도 조각 세 장 — 어느 것을 골라도 길이 돼요. 시험 문제도 정답도 없어요.</div>';
+      h += '<div class="card-sub">' + esc(job.pickHint || MS.pickHint || '해도 조각 세 장 — 어느 것을 골라도 길이 돼요. 시험 문제도 정답도 없어요.') + '</div>';
       h += '<div class="job-choices">' + job.choices.map(function (c, i) {
         var P = msP(job, c);
-        return '<button type="button" class="job-choice" data-mschoice="' + i + '"><span class="pc-ico">' + ['波', '星', '帆'][i] + '</span><span style="flex:1 1 auto;min-width:0"><span class="jl">' + esc(c.piece) + ' — ' + esc(c.mood) + '</span><span class="jd">' + esc(c.label) + '</span>' +
+        return '<button type="button" class="job-choice" data-mschoice="' + i + '"><span class="pc-ico">' + esc(c.icon || ['波', '星', '帆'][i]) + '</span><span style="flex:1 1 auto;min-width:0"><span class="jl">' + esc(c.piece) + ' — ' + esc(c.mood) + '</span><span class="jd">' + esc(c.label) + '</span>' +
           '<span class="cbadges" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><span class="badge dice">대성공 ' + P.great + '% · 해프닝 ' + P.mishap + '%</span>' + Object.keys(c.stat).map(function (k) { return '<span class="badge">' + k + ' +' + c.stat[k] + '</span>'; }).join('') + '</span></span></button>';
       }).join('') + '</div>';
       h += '<div class="btn-row"><button type="button" class="btn" id="ms-back-board">게시판으로</button></div>';
@@ -1618,7 +1789,7 @@
       if (r.rumor) h += '<div class="bubble">' + esc(r.rumor.eventText) + '</div>';
       h += '</div>';
       if (msRank() >= 1) {
-        h += '<div class="bubble">지남: “' + esc(job.regularLines[0]) + '”' + (job.regularChoice ? ' <span class="card-sub">— ' + esc(job.regularChoice.q) + ' ' + esc(job.regularChoice.a) + '</span>' : '') + '</div>';
+        h += '<div class="bubble">' + esc(MS.npcs[0].name || '지남') + ': “' + esc(job.regularLines[0]) + '”' + (job.regularChoice ? ' <span class="card-sub">— ' + esc(job.regularChoice.q) + ' ' + esc(job.regularChoice.a) + '</span>' : '') + '</div>';
       }
       h += '<div class="btn-row"><button type="button" class="btn primary" id="ms-back-board">게시판으로 돌아가기</button><button type="button" class="btn" id="ms-go-record2">여정 기록</button></div>';
     }
@@ -1641,10 +1812,13 @@
     });
     var nd = $('#ms-nextday', el); if (nd) nd.addEventListener('click', function () { S.mapshop.stampsDate = ''; S.mapshop.stampsUsed = 0; save(); renderMapshop(); toast('내일이 되었어요 — 도장 2칸이 새로 찼어요'); });
     var craft = $('#ms-craft', el); if (craft) craft.addEventListener('click', function () {
-      if ((S.mapshop.frags.frag_voyage_compass || 0) >= 2 && (S.mapshop.frags.frag_voyage_star_sail || 0) >= 1) {
-        S.mapshop.frags.frag_voyage_compass -= 2; S.mapshop.frags.frag_voyage_star_sail -= 1; S.mapshop.magnet = true; save(); audioPlay('win');
-        toast('공작소 완성 — 보물항 해도 마그넷!'); renderMapshop();
-      } else toast('조각이 조금 더 필요해요 (해도 나침반 조각 2 · 별빛 돛 조각 1)');
+      var MS = GR.mapshop, need = (MS.magnet && MS.magnet.need) || {}, keys = Object.keys(need);
+      var needTxt = MS.fragments.filter(function (f) { return need[f.key]; }).map(function (f) { return f.name + ' ' + need[f.key]; }).join(' · ');
+      if (keys.length && keys.every(function (k) { return (S.mapshop.frags[k] || 0) >= need[k]; })) {
+        keys.forEach(function (k) { S.mapshop.frags[k] -= need[k]; });
+        S.mapshop.magnet = true; save(); audioPlay('win');
+        toast('공작소 완성 — ' + MS.magnet.name + '!'); renderMapshop();
+      } else toast('조각이 조금 더 필요해요 (' + needTxt + ')');
     });
   }
   function msChoose(idx) {
@@ -1670,23 +1844,62 @@
       }
     });
     save(); audioPlay(outcome === 'great' ? 'win' : (outcome === 'ok' ? 'ok' : 'no'));
+    if (PROFILE && ANGAE.saveProfile) { PROFILE.mapshops[SLOT] = { success: S.mapshop.success, tries: S.mapshop.tries, rank: msRank() }; ANGAE.saveProfile(); }
     msView = { mode: 'job', job: msView.job, step: 1, choiceIdx: idx, result: result };
     renderMapshop();
   }
 
-  /* ────────────────────────────── 시작 ────────────────────────────── */
-  function boot() {
-    document.body.dataset.screen = 'cover';
+  /* ─────────────────────────────── 시작 · 테마팩 mount ─────────────────────────────── */
+  function applyThemeVars(pack) {
+    var root = document.documentElement, im = pack.images || {}, m = pack.meta || {};
+    var cover = im.base + (((im.slots || {}).cover) || 'cover.webp');
+    var absCover = cover;
+    try { absCover = new URL(cover, document.baseURI).href; } catch (e) { }
+    root.style.setProperty('--theme-cover', "url('" + absCover + "')");
+    if (m.tone) {
+      if (m.tone.accent) root.style.setProperty('--theme-accent', m.tone.accent);
+      if (m.tone.glow) root.style.setProperty('--theme-glow', m.tone.glow);
+    }
+    document.body.dataset.theme = m.themeKey || '';
+  }
+  /* ANGAE.mount(pack) → 엔진이 G/IT/GR/IMG를 바인딩하고 테마 표지로 들어간다 */
+  function mount(pack) {
+    G = pack; IT = pack.items; GR = pack.graph; IMG = pack.images; IMG_ST = pack.images; R = GR.rules;
+    SLOT = String(pack.meta.slot);
+    SAVE_KEY = pack.meta.saveKey || (R && R.saveKey) || ('angae_voyage_theme' + SLOT + '_v1');
+    RARE_CLUES = (R && Array.isArray(R.rareClues)) ? R.rareClues.slice() : [];
+    WOUND_KEYS = (IT.wounds || []).map(function (w) { return w.key; });
+    PROFILE = (window.ANGAE && ANGAE.profile) ? ANGAE.profile() : null;
+    S = loadState();
+    msView = { mode: 'board', job: null, step: 0, choice: null, result: null, picked: false };
+    applyThemeVars(pack);
+    var m = pack.meta;
+    document.title = '안개바람 · ' + m.themeNo + ' ' + m.label + ' — ' + m.chapterTitle + ' (독립판)';
+    var bt = $('#brand-title'), bs = $('#brand-sub');
+    if (bt) bt.textContent = '안개바람 · ' + m.themeNo + ' ' + m.label;
+    if (bs) bs.textContent = m.chapterTitle + ' · 독립판';
     show('cover');
   }
-  boot();
+  function boot() {
+    document.title = '안개바람 — 제1성좌 〈나침반의 별〉';
+    show('lobby');
+  }
 
   /* 테스트/검증용 인터페이스 (읽기 전용 노출 최소) */
-  window.ANGAE_APP = {
+  window.ANGAE_ENGINE = {
+    mount: mount,
+    screen: function () { return curScreen; },
     state: function () { return S; },
+    pack: function () { return G; },
     pSuccess: pSuccess,
     fmtMathHtml: fmtMathHtml,
+    evalOpen: evalOpen,
+    memoryGateState: function (no) { return memoryGateState(gate(no)); },
+    branchNeedOk: function (id) { var b = GR.branches.filter(function (x) { return x.id === id; })[0]; return b ? branchNeedOk(b) : false; },
+    slotSrc: slotSrc, slotReady: slotReady,
     /* 검증용: 결투가 뽑을 문항 유형만 미리 보기(건수 n) — 상태에는 S.asked 만 쌓인다 */
     duelPreview: function (n) { return pickDuelQuestions(null, n).map(function (q) { return { t: q.t, s: q.s, d: q.d }; }); }
   };
+  window.ANGAE_APP = window.ANGAE_ENGINE; /* v0.2 QA 스크립트 호환 */
+  boot();
 })();
