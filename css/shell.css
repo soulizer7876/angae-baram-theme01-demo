@@ -382,7 +382,7 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 }
 .starmap-svg{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;}
 
-/* 중심 문양 — 나침반 장미 · 씨앗 껍질(금선 잉크) */
+/* 중심 문양 — 나침반 장미 · 씨앗 껍질 · 모래시계의 별(금선 잉크) */
 .starmap-svg .sm-glowbg{opacity:0;transition:opacity .8s ease;}
 .starmap-svg .sm-rose path{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.36);stroke-width:1.8;stroke-linejoin:round;}
 .starmap-svg .sm-rose-ring{fill:none;stroke:rgba(230,194,122,.24);stroke-width:1.4;stroke-dasharray:3 12;stroke-linecap:round;}
@@ -390,6 +390,13 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap-svg .sm-seed .sm-seed-core{fill:rgba(255,226,160,.045);stroke:rgba(255,226,160,.32);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;stroke-linejoin:round;}
 .starmap-svg .sm-seed .sm-seed-leaf{fill:rgba(230,194,122,.07);stroke:rgba(230,194,122,.42);stroke-width:2;stroke-linejoin:round;}
 .starmap-svg .sm-seed .sm-seed-dot{fill:rgba(255,226,160,.55);}
+.starmap-svg .sm-hourglass .sm-hg-frame{fill:none;stroke:rgba(230,194,122,.46);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}
+.starmap-svg .sm-hourglass .sm-hg-knob{fill:rgba(255,226,160,.42);stroke:rgba(230,194,122,.30);stroke-width:1.4;}
+.starmap-svg .sm-hourglass .sm-hg-glass{fill:rgba(230,194,122,.045);stroke:rgba(230,194,122,.42);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-hourglass .sm-hg-sand{fill:rgba(255,226,160,.10);stroke:rgba(255,226,160,.34);stroke-width:1.8;stroke-linejoin:round;}
+.starmap-svg .sm-hourglass .sm-hg-stream{fill:none;stroke:rgba(255,226,160,.42);stroke-width:2.4;stroke-dasharray:3 9;stroke-linecap:round;}
+.starmap-svg .sm-hourglass .sm-hg-neck{fill:none;stroke:rgba(230,194,122,.40);stroke-width:2.4;stroke-linecap:round;}
+.starmap-svg .sm-hourglass .sm-hg-grain{fill:rgba(255,226,160,.55);}
 .starmap-svg .sm-hub{fill:rgba(230,194,122,.55);}
 
 /* 별자리 궤적 — 꺼짐: 별가루 점선 아크 / 켜짐: 이중 금빛 실선 + 별가루 글로우 */
@@ -455,6 +462,13 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap.full .sm-seed .sm-seed-core{stroke:rgba(242,197,107,.55);}
 .starmap.full .sm-seed .sm-seed-leaf{fill:rgba(242,197,107,.14);stroke:rgba(242,197,107,.55);}
 .starmap.full .sm-seed .sm-seed-dot{fill:#f6cf7c;}
+.starmap.full .sm-hourglass .sm-hg-frame{stroke:rgba(242,197,107,.72);}
+.starmap.full .sm-hourglass .sm-hg-knob{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-hourglass .sm-hg-glass{fill:rgba(242,197,107,.10);stroke:rgba(242,197,107,.62);}
+.starmap.full .sm-hourglass .sm-hg-sand{fill:rgba(246,207,124,.26);stroke:rgba(246,207,124,.72);}
+.starmap.full .sm-hourglass .sm-hg-stream{stroke:rgba(246,207,124,.78);}
+.starmap.full .sm-hourglass .sm-hg-neck{stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-hourglass .sm-hg-grain{fill:#f6cf7c;}
 .starmap.full .sm-hub{fill:#f6cf7c;}
 .starmap.full .sm-halo-wide{opacity:.85;}
 @keyframes smBreath{0%,100%{opacity:.62;}50%{opacity:1;}}

@@ -506,3 +506,18 @@
   .verdict .exp{font-size:11px;line-height:1.32;}
   .verdict .quote{font-size:11.5px;line-height:1.34;padding:5px 8px;}
 }
+
+/* ══════════════ B6 마음 거울 · 좁은 화면 줄바꿈 안전 가드 (js: b6WrapGuard) ══════════════
+   MIRROR_Q(관문 성찰 질문)가 길어져 줄이 늘어도 카드·패널이 넘치지 않게 —
+   글자 축소(컴팩트)·쪽 나눔·말줄임 없이, 겹치는 글 → 장식 → 안내 순서로 먼저 접어 자리를 비운다.
+   넘칠 때만 붙는 클래스라 평소 화면은 그대로다. */
+@media(max-width:959px){
+  #story-scroll.b6-fold-dup .mirror-q{display:none;}
+  #story-scroll.b6-fold-ctx .mirror-ctx{display:none;}
+  #story-scroll.b6-no-note .mirror-card-note{display:none;}
+  #story-scroll.b6-no-pager .pager{display:none;}
+  #story-scroll.b6-scroll-narr .narr{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 12px),transparent 100%);}
+  #scr-story.b6-tight .stage-show{min-height:0;flex:0 0 0;height:0;overflow:hidden;}
+  #scr-story.b6-tight .beat-tag{display:none;}
+}

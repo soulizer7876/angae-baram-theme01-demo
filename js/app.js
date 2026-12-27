@@ -308,9 +308,36 @@
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
     constellation_01_compass: 'img/constellations/bg_constellation_01_compass.webp',
-    constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp'
+    constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp',
+    constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp'
   };
-  function consBg(c) { return (c && (CONS_BG[c.id] || c.bg)) || ''; }
+  /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
+  var CONS_BG_MISS = {};
+  function consBgMiss(path) {
+    if (!path || CONS_BG_MISS[path] !== undefined) return;
+    CONS_BG_MISS[path] = null; /* 확인 중 */
+    var im = new Image();
+    im.onload = function () { CONS_BG_MISS[path] = false; };
+    im.onerror = function () {
+      CONS_BG_MISS[path] = true;
+      $$('.starmap .starmap-plane').forEach(function (pl) {
+        if (pl.style.backgroundImage && pl.style.backgroundImage.indexOf(path) >= 0) {
+          pl.style.backgroundImage = '';
+          pl.classList.add('no-bg');
+          var card = pl.closest ? pl.closest('.starmap') : null;
+          if (card) card.classList.remove('has-bg');
+        }
+      });
+    };
+    im.src = path;
+  }
+  function consBg(c) {
+    var p = (c && (CONS_BG[c.id] || c.bg)) || '';
+    if (!p) return '';
+    if (CONS_BG_MISS[p] === true) return '';
+    if (CONS_BG_MISS[p] === undefined) consBgMiss(p);
+    return p;
+  }
   /* 4각 별빛(✦) 실루엣 — 오목한 곡선 사이드 */
   function spark4Path(cx, cy, L, w) {
     var kx = w * 0.16, ky = w * 0.16;
@@ -322,6 +349,23 @@
   }
   function consStarCenter(c, cx, cy) {
     var motif = (c && c.motif) ? c.motif : 'compass';
+    if (motif === 'hourglass') {
+      /* 모래시계의 별 문양 — 위아래 황동 틀 막대(끝 장식 점) + 두 유리구(금선 X자 모래시계) ·
+         위 구슬에서 목으로 흐르는 모래(깔때기·떨어지는 모래알·물줄기·아래 더미).
+         가운데 별(03)이 목 부분을 덮으므로 위·아래 유리구와 틀 막대가 별 둘레로 읽히게 키웠다. */
+      var hg = '<g class="sm-hourglass" aria-hidden="true">';
+      hg += '<path class="sm-hg-frame" d="M' + (cx - 112) + ' ' + (cy - 164) + ' L' + (cx + 112) + ' ' + (cy - 164) + ' M' + (cx - 112) + ' ' + (cy + 164) + ' L' + (cx + 112) + ' ' + (cy + 164) + '"/>';
+      hg += '<circle class="sm-hg-knob" cx="' + (cx - 121) + '" cy="' + (cy - 164) + '" r="7"/><circle class="sm-hg-knob" cx="' + (cx + 121) + '" cy="' + (cy - 164) + '" r="7"/><circle class="sm-hg-knob" cx="' + (cx - 121) + '" cy="' + (cy + 164) + '" r="7"/><circle class="sm-hg-knob" cx="' + (cx + 121) + '" cy="' + (cy + 164) + '" r="7"/>';
+      hg += '<path class="sm-hg-glass" d="M' + (cx - 100) + ' ' + (cy - 152) + ' C' + (cx - 92) + ' ' + (cy - 112) + ' ' + (cx - 46) + ' ' + (cy - 56) + ' ' + (cx - 10) + ' ' + (cy - 14) + ' L' + (cx + 10) + ' ' + (cy - 14) + ' C' + (cx + 46) + ' ' + (cy - 56) + ' ' + (cx + 92) + ' ' + (cy - 112) + ' ' + (cx + 100) + ' ' + (cy - 152) + ' Z"/>';
+      hg += '<path class="sm-hg-glass" d="M' + (cx - 10) + ' ' + (cy + 14) + ' C' + (cx - 46) + ' ' + (cy + 56) + ' ' + (cx - 92) + ' ' + (cy + 112) + ' ' + (cx - 100) + ' ' + (cy + 152) + ' L' + (cx + 100) + ' ' + (cy + 152) + ' C' + (cx + 92) + ' ' + (cy + 112) + ' ' + (cx + 46) + ' ' + (cy + 56) + ' ' + (cx + 10) + ' ' + (cy + 14) + ' Z"/>';
+      hg += '<path class="sm-hg-neck" d="M' + (cx - 12) + ' ' + (cy - 18) + ' L' + (cx - 12) + ' ' + (cy + 18) + ' M' + (cx + 12) + ' ' + (cy - 18) + ' L' + (cx + 12) + ' ' + (cy + 18) + '"/>';
+      hg += '<path class="sm-hg-sand" d="M' + (cx - 56) + ' ' + (cy - 132) + ' Q' + cx + ' ' + (cy - 120) + ' ' + (cx + 56) + ' ' + (cy - 132) + ' L' + (cx + 9) + ' ' + (cy - 16) + ' L' + (cx - 9) + ' ' + (cy - 16) + ' Z"/>';
+      hg += '<path class="sm-hg-sand" d="M' + (cx - 84) + ' ' + (cy + 152) + ' Q' + cx + ' ' + (cy + 58) + ' ' + (cx + 84) + ' ' + (cy + 152) + ' Z"/>';
+      hg += '<path class="sm-hg-stream" d="M' + cx + ' ' + (cy + 42) + ' L' + cx + ' ' + (cy + 64) + '"/>';
+      hg += '<circle class="sm-hg-grain" cx="' + (cx - 34) + '" cy="' + (cy - 114) + '" r="4.4"/><circle class="sm-hg-grain" cx="' + (cx + 30) + '" cy="' + (cy - 124) + '" r="3.4"/><circle class="sm-hg-grain" cx="' + (cx + 4) + '" cy="' + (cy - 102) + '" r="2.8"/>';
+      hg += '</g>';
+      return hg;
+    }
     if (motif === 'seed') {
       /* 씨앗의 별 문양 — 가운데 별을 감싸는 씨앗 껍질(금선) + 위로 돋는 새싹 잎 두 장 + 씨앗 점 */
       var s = '<g class="sm-seed" aria-hidden="true">';
@@ -1138,6 +1182,48 @@
     return { label: label, page: idx, total: total };
   }
 
+  /* ── B6 마음 거울 · 좁은 화면(360·740 · 320·568) 줄바꿈 안전 가드 ──────────────────────────
+     관문 성찰 질문(MIRROR_Q)이 길어져 줄이 늘어도 카드·패널이 넘치지 않게, 글자 축소(컴팩트)·
+     쪽 나눔·말줄임 없이 “겹치는 글 → 장식 → 안내” 순서로 먼저 양보해 자리를 비운다.
+      ① 앞 장에 같은 문장이 이미 있는 질문(.mirror-q) → ② 같은 질문을 다시 적은 성찰 줄(.mirror-ctx)
+      ③ 문지기 아트 칸·비트 꼬리표(.stage-show·.beat-tag) → ④ 카드 안내 한 줄(.mirror-card-note) → ⑤ 쪽 표시(.pager)
+      ⑥ 그래도 넘치는 아주 긴 질문은 상황 설명(.narr)만 제 칸 안에서 스크롤(질문·보기·버튼은 그대로 보임)
+     넘칠 때만 동작한다 — 평소 화면(360·390·320의 기존 테마 문항)은 아무 것도 접지 않는다. */
+  function b6Norm(t) { return String(t || '').replace(/[\s"'\u201c\u201d\u2018\u2019?!.,\u00b7\u2026\u2014~\u300c\u300d\u300e\u300f()\uff08\uff09\[\]]+/g, ''); }
+  function b6WrapGuard(el, g, ph) {
+    if (ph !== 'B6' || !isNarrow()) return;
+    var sc = $('#story-scroll', el); if (!sc) return;
+    sc.classList.remove('b6-fold-dup', 'b6-fold-ctx', 'b6-no-note', 'b6-no-pager', 'b6-scroll-narr');
+    function fits() { return sc.scrollHeight <= sc.clientHeight + 1; }
+    if (fits()) return;
+    /* ① 같은 질문을 두 번 적은 칸 — 상황(.narr) 안에 질문이 그대로 들어 있으면 강조 줄을 접는다 */
+    var mq = $('.mirror-q', sc), narr = $('.narr', sc);
+    if (mq && narr && b6Norm(mq.innerText).length > 0 && b6Norm(narr.innerText).indexOf(b6Norm(mq.innerText)) >= 0) {
+      sc.classList.add('b6-fold-dup');
+      if (fits()) return;
+    }
+    /* ② 성찰 줄 — 바로 앞 장에서 이미 보여 준 질문이라 카드 쪽에서 접어도 잃는 글자가 없다 */
+    if ($('.mirror-ctx', sc)) {
+      sc.classList.add('b6-fold-ctx');
+      if (fits()) return;
+    }
+    /* ③ 장식부터 양보 — 문지기 아트 칸·비트 꼬리표 */
+    if ($('.stage-show', el) || $('.beat-tag', sc)) {
+      el.classList.add('b6-tight');
+      if (fits()) return;
+    }
+    /* ④ 카드 안내 한 줄 → ⑤ 쪽 표시 */
+    if ($('.mirror-card-note', sc)) {
+      sc.classList.add('b6-no-note');
+      if (fits()) return;
+    }
+    if ($('.pager', sc)) {
+      sc.classList.add('b6-no-pager');
+      if (fits()) return;
+    }
+    /* ⑥ 그래도 넘치면(상황에 인용되지 않은 아주 긴 질문) — 접을 수 있는 건 다 접은 뒤, 상황 설명(.narr)만 제 칸 안에서 스크롤한다. 질문·보기·버튼은 그대로 보인다 */
+    if ($('.narr', sc)) sc.classList.add('b6-scroll-narr');
+  }
   function renderStory() {
     var el = $('#scr-story');
     var r = S.run;
@@ -1155,9 +1241,11 @@
     html += '<div class="actionbar" id="story-actionbar"></div>';
     html += '</div>';
     el.innerHTML = html;
+    el.classList.remove('b6-tight'); /* B6 가드가 이번 렌더에서 필요할 때만 다시 붙인다 */
     applyStageArt(el);
     var pgInfo = storyPaginate(el, g, ph);
     mountActionBar(el, actionHint(g, ph, r), pgInfo);
+    b6WrapGuard(el, g, ph);
     /* B1 현장→문지기 쪽(쪽 나눔 전)에도 '← 이전' — 문지기 쪽에서 현장으로 돌아가기 */
     if (ph === 'B1' && !pgInfo && r.b1Page === 1) { var ab1 = $('#story-actionbar', el); if (ab1) addPagePrev(ab1); }
 

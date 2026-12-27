@@ -3,10 +3,12 @@
    · 성좌 추가 = THEME_CONSTELLATIONS에 한 줄 + THEME_INDEX에 그 성좌의 테마 줄들 (로비 탭·성좌 미니맵 자동 생성)
    · enabled:false / state:'coming-soon' 슬롯은 표지에서 '준비 중' 실루엣으로만 보이고, 파일을 요청하지 않는다.
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
-   · 성좌 1 〈나침반의 별〉 01~05 (열림) · 성좌 2 〈씨앗의 별〉 06~10 (열림 5/5) */
+   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15
+   · 01~15 · 3개 성좌 전량 열림 (15/15) */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
-  { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' }
+  { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
+  { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -20,5 +22,11 @@ window.THEME_INDEX = [
   { slot: '07', no: '16', origThemeNo: '16', key: 'jungle_expedition', label: '정글 탐험', chapterTitle: '강을 거슬러 달리는 폭포', constellation: 'constellation_02_seed', order: 2, displayOrder: '07', file: 'themes/theme07.js', base: 'themes/07/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme07_v1' },
   { slot: '08', no: '14', origThemeNo: '14', key: 'desert_expedition', label: '사막 탐험', chapterTitle: '그늘을 파는 밤시장',       constellation: 'constellation_02_seed', order: 3, displayOrder: '08', file: 'themes/theme08.js', base: 'themes/08/img/', enabled: true,  state: 'open', saveKey: 'angae_theme08_v1' },
   { slot: '09', no: '15', origThemeNo: '15', key: 'polar_expedition',  label: '극지 탐험', chapterTitle: '눈밭에 찍힌 별 발자국',     constellation: 'constellation_02_seed', order: 4, displayOrder: '09', file: 'themes/theme09.js', base: 'themes/09/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme09_v1' },
-  { slot: '10', no: '17', origThemeNo: '17', key: 'volcano_expedition', label: '화산 탐험', chapterTitle: '산 아래에서 울린 앙코르!', constellation: 'constellation_02_seed', order: 5, displayOrder: '10', file: 'themes/theme10.js', base: 'themes/10/img/', enabled: true,  state: 'open', saveKey: 'angae_theme10_v1' }
+  { slot: '10', no: '17', origThemeNo: '17', key: 'volcano_expedition', label: '화산 탐험', chapterTitle: '산 아래에서 울린 앙코르!', constellation: 'constellation_02_seed', order: 5, displayOrder: '10', file: 'themes/theme10.js', base: 'themes/10/img/', enabled: true,  state: 'open', saveKey: 'angae_theme10_v1' },
+
+  { slot: '11', no: '06', origThemeNo: '06', key: 'ancient_ruins',     label: '고대유적',     chapterTitle: '하늘로 내리는 비',        constellation: 'constellation_03_hourglass', order: 1, displayOrder: '11', file: 'themes/theme11.js', base: 'themes/11/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme11_v1' },
+  { slot: '12', no: '21', origThemeNo: '21', key: 'ancient_egypt',     label: '고대 이집트',  chapterTitle: '태양 고양이의 긴 그림자', constellation: 'constellation_03_hourglass', order: 2, displayOrder: '12', file: 'themes/theme12.js', base: 'themes/12/img/', enabled: true,  state: 'open', saveKey: 'angae_theme12_v1' },
+  { slot: '13', no: '08', origThemeNo: '08', key: 'medieval_knights',  label: '중세 기사',    chapterTitle: '결투장에 핀 데이지',      constellation: 'constellation_03_hourglass', order: 3, displayOrder: '13', file: 'themes/theme13.js', base: 'themes/13/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme13_v1' },
+  { slot: '14', no: '09', origThemeNo: '09', key: 'joseon_era',        label: '조선시대',     chapterTitle: '그림 밖으로 나온 까치',    constellation: 'constellation_03_hourglass', order: 4, displayOrder: '14', file: 'themes/theme14.js', base: 'themes/14/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme14_v1' },
+  { slot: '15', no: '22', origThemeNo: '22', key: 'time_travel',       label: '시간 여행',    chapterTitle: '도망친 1분과 안개바람의 밤', constellation: 'constellation_03_hourglass', order: 5, displayOrder: '15', file: 'themes/theme15.js', base: 'themes/15/img/', enabled: true, state: 'open', saveKey: 'angae_theme15_v1' }
 ];

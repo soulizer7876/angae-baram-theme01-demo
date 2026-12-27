@@ -25,7 +25,13 @@
    "label": "극지 탐험",
    "chapterTitle": "눈밭에 찍힌 별 발자국"
   },
-  "next": null,
+  "next": {
+   "slot": "11",
+   "themeNo": "06",
+   "label": "고대유적",
+   "chapterTitle": "하늘로 내리는 비",
+   "teaser": "화산의 앙코르 상승 기류를 타고 구름 한 조각이 모래 속 황금 도시에 내려앉는다. 빗방울이 하늘로 거꾸로 솟아오르며 제3성좌 〈모래시계의 별〉의 첫 세계 06 고대유적이 문을 연다!"
+  },
   "source": "P2_17_volcano_expedition_raw.md (595줄) · V2.1 17_volcano_expedition.json (rev.2 · 114,706B)",
   "saveKey": "angae_theme10_v1",
   "mapshopKey": null,
