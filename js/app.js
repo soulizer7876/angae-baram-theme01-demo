@@ -105,7 +105,7 @@
   /* ────────────────────────────── 오디오 (0KB WebAudio) ────────────────────────────── */
   var AC = null;
   function audioPlay(kind) {
-    if (!S.sound) return;
+    if (!S || !S.sound) return;
     try {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       if (!AC) AC = new C();
@@ -243,10 +243,28 @@
   /* ────────────────────────────── 화면 라우터 ────────────────────────────── */
   var curScreen = 'lobby';
   var recordReturn = 'map'; /* 여정 기록 뒤로가기 — 기록에 들어오기 직전 화면 */
+  /* 상단 브랜드 · 문서 제목 — 로비는 성좌 중립, 테마 화면은 그 테마의 성좌·이름 (특정 성좌 고정 문구 0) */
+  function syncChrome(name) {
+    var bt = $('#brand-title'), bs = $('#brand-sub');
+    if (!G || name === 'lobby') {
+      document.title = '안개바람 — 성좌의 항로';
+      if (bt) bt.textContent = '안개바람 · 성좌의 항로';
+      if (bs) bs.textContent = '테마를 고르면 항해가 시작돼요 · 독립판';
+      return;
+    }
+    var m = G.meta, cons = (window.ANGAE && ANGAE.constellations ? ANGAE.constellations() : []) || [];
+    var c = cons.filter(function (x) { return x.id === m.constellationId; })[0];
+    var cname = m.constellationName || (c && c.name) || '';
+    document.title = '안개바람' + (cname ? ' — ' + cname : '') + ' · ' + m.themeNo + ' ' + m.label;
+    if (bt) bt.textContent = '안개바람 · ' + m.themeNo + ' ' + m.label;
+    if (bs) bs.textContent = m.chapterTitle + ' · 독립판';
+  }
   function show(name) {
     if (!G && name !== 'lobby') name = 'lobby';
     if (name === 'record' && curScreen !== 'record') recordReturn = curScreen;
+    if (name === 'lobby' && curScreen !== 'lobby') lobbyConsSel = null; /* 로비 재진입 = 기본 성좌 탭 다시 고르기 */
     curScreen = name;
+    syncChrome(name);
     ['lobby', 'cover', 'map', 'story', 'record', 'mapshop'].forEach(function (n) {
       var el = $('#scr-' + n); if (el) el.hidden = n !== name;
     });
@@ -281,104 +299,192 @@
   $('#btn-sheetmap').addEventListener('click', function () { if (G) openSheetMap(); });
   $('#btn-settings').addEventListener('click', function () { if (G) openSettings(); });
 
-  /* ────────────────────────────── 테마 선택(로비 · 성좌 1) ────────────────────────────── */
-  /* 제1성좌 〈나침반의 별〉 실시간 성좌 SVG 미니맵 — 5개 별(01→02→03→04→05)이 나침반·별자리 선으로 이어진다.
+  /* ────────────────────────────── 테마 선택(로비 · 성좌 N개 자동) ────────────────────────────── */
+  /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
-     · 5/5 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음) */
-  var STAR_POS = [[44, 122], [102, 62], [180, 104], [252, 60], [318, 100]];
+     · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+  /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (천문도 배경 좌표) ── */
+  var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
+  var CONS_BG = {
+    constellation_01_compass: 'img/constellations/bg_constellation_01_compass.webp',
+    constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp'
+  };
+  function consBg(c) { return (c && (CONS_BG[c.id] || c.bg)) || ''; }
+  /* 4각 별빛(✦) 실루엣 — 오목한 곡선 사이드 */
+  function spark4Path(cx, cy, L, w) {
+    var kx = w * 0.16, ky = w * 0.16;
+    return 'M' + cx + ' ' + (cy - L) +
+      ' Q' + (cx + kx).toFixed(1) + ' ' + (cy - ky).toFixed(1) + ' ' + (cx + w).toFixed(1) + ' ' + cy +
+      ' Q' + (cx + kx).toFixed(1) + ' ' + (cy + ky).toFixed(1) + ' ' + cx + ' ' + (cy + L) +
+      ' Q' + (cx - kx).toFixed(1) + ' ' + (cy + ky).toFixed(1) + ' ' + (cx - w).toFixed(1) + ' ' + cy +
+      ' Q' + (cx - kx).toFixed(1) + ' ' + (cy - ky).toFixed(1) + ' ' + cx + ' ' + (cy - L) + ' Z';
+  }
+  function consStarCenter(c, cx, cy) {
+    var motif = (c && c.motif) ? c.motif : 'compass';
+    if (motif === 'seed') {
+      /* 씨앗의 별 문양 — 가운데 별을 감싸는 씨앗 껍질(금선) + 위로 돋는 새싹 잎 두 장 + 씨앗 점 */
+      var s = '<g class="sm-seed" aria-hidden="true">';
+      s += '<path class="sm-seed-body" d="M' + cx + ' ' + (cy - 110) + ' C' + (cx + 66) + ' ' + (cy - 64) + ' ' + (cx + 62) + ' ' + (cy + 32) + ' ' + cx + ' ' + (cy + 72) + ' C' + (cx - 62) + ' ' + (cy + 32) + ' ' + (cx - 66) + ' ' + (cy - 64) + ' ' + cx + ' ' + (cy - 110) + ' Z"/>';
+      s += '<path class="sm-seed-core" d="M' + cx + ' ' + (cy - 80) + ' C' + (cx + 34) + ' ' + (cy - 50) + ' ' + (cx + 32) + ' ' + (cy + 24) + ' ' + cx + ' ' + (cy + 48) + ' C' + (cx - 32) + ' ' + (cy + 24) + ' ' + (cx - 34) + ' ' + (cy - 50) + ' ' + cx + ' ' + (cy - 80) + ' Z"/>';
+      s += '<path class="sm-seed-leaf" d="M' + cx + ' ' + (cy - 110) + ' C' + (cx - 14) + ' ' + (cy - 124) + ' ' + (cx - 28) + ' ' + (cy - 142) + ' ' + (cx - 34) + ' ' + (cy - 162) + ' C' + (cx - 12) + ' ' + (cy - 150) + ' ' + (cx - 2) + ' ' + (cy - 130) + ' ' + cx + ' ' + (cy - 110) + ' Z"/>';
+      s += '<path class="sm-seed-leaf" d="M' + cx + ' ' + (cy - 110) + ' C' + (cx + 14) + ' ' + (cy - 124) + ' ' + (cx + 28) + ' ' + (cy - 142) + ' ' + (cx + 34) + ' ' + (cy - 162) + ' C' + (cx + 12) + ' ' + (cy - 150) + ' ' + (cx + 2) + ' ' + (cy - 130) + ' ' + cx + ' ' + (cy - 110) + ' Z"/>';
+      s += '<circle class="sm-seed-dot" cx="' + (cx - 100) + '" cy="' + (cy + 40) + '" r="5"/><circle class="sm-seed-dot" cx="' + (cx + 100) + '" cy="' + (cy + 40) + '" r="5"/>';
+      s += '</g>';
+      return s;
+    }
+    var rose = '';
+    [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) {
+      var a = deg * Math.PI / 180, L = (deg % 90 === 0) ? 142 : 96, t = (deg % 90 === 0) ? 24 : 17;
+      var px = cx + Math.sin(a) * L, py = cy - Math.cos(a) * L;
+      var sx = Math.sin(a + Math.PI / 2) * t, sy = -Math.cos(a + Math.PI / 2) * t;
+      rose += '<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L' + (cx + sx).toFixed(1) + ' ' + (cy + sy).toFixed(1) + ' L' + (cx - sx).toFixed(1) + ' ' + (cy - sy).toFixed(1) + ' Z"/>';
+    });
+    return '<g class="sm-rose" aria-hidden="true"><circle class="sm-rose-ring" cx="' + cx + '" cy="' + cy + '" r="168"/>' + rose + '</g><circle class="sm-hub" cx="' + cx + '" cy="' + cy + '" r="7"/>';
+  }
+  function consShortName(c) { return String((c && c.name) || '').split(' ')[0] || '성좌'; }
+  /* 이웃한 두 별을 잇는 천문 궤적 — 직선 대신 살짝 위로 휘는 2차 베지어 */
+  function segCtrl(a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var bend = Math.min(len * 0.20, 46);
+    return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - bend];
+  }
+  function qPoint(a, c, b, t) {
+    var u = 1 - t;
+    return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]];
+  }
   function starMapHtml(c, items) {
     var P = (window.ANGAE && ANGAE.profile) ? ANGAE.profile() : null;
     var n = items.length; if (!n) return '';
     var on = items.map(function (t) { var ts = P && P.themes && P.themes[String(t.slot)]; return !!(ts && ts.cleared); });
     var lit = on.filter(Boolean).length;
     var full = lit === n;
-    var pos = items.map(function (_, i) { return STAR_POS[i] || [Math.round(360 / (n + 1) * (i + 1)), 90 + ((i % 2) ? -28 : 24)]; });
-    var cx = 180, cy = 92, i;
-    var svg = '<svg class="starmap-svg" viewBox="0 0 360 176" role="img" aria-label="' + esc(c.name + ' — 별 ' + n + '개 중 ' + lit + '개가 켜졌어요') + '">';
+    var pos = items.map(function (_, i) { return STAR_POS[i] || [Math.round(1536 / (n + 1) * (i + 1)), 470 + ((i % 2) ? -100 : 80)]; });
+    var cx = 768, cy = 470, i;
+    var svg = '<svg class="starmap-svg" viewBox="0 0 1536 864" role="group" aria-label="' + esc(c.name + ' — 별 ' + n + '개 중 ' + lit + '개가 켜졌어요') + '">';
     svg += '<defs>' +
-      '<radialGradient id="smStarOn" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".42" stop-color="#f8d281"/><stop offset="1" stop-color="#d98f2d"/></radialGradient>' +
-      '<radialGradient id="smStarOff" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#2c6072"/><stop offset="1" stop-color="#0d2b36"/></radialGradient>' +
-      '<radialGradient id="smHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset=".55" stop-color="#f6c56b" stop-opacity=".28"/><stop offset="1" stop-color="#f6c56b" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="smGlowBg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6c56b" stop-opacity=".34"/><stop offset=".6" stop-color="#f6c56b" stop-opacity=".11"/><stop offset="1" stop-color="#f6c56b" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="smStarOn" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".3" stop-color="#ffe9a8"/><stop offset=".62" stop-color="#f4c15c"/><stop offset=".88" stop-color="#d18a2a"/><stop offset="1" stop-color="#9c5a14"/></radialGradient>' +
+      '<radialGradient id="smStarOff" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#3f7e93" stop-opacity=".92"/><stop offset=".55" stop-color="#1a4356" stop-opacity=".92"/><stop offset="1" stop-color="#0a2230" stop-opacity=".96"/></radialGradient>' +
+      '<radialGradient id="smHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4" stop-opacity=".92"/><stop offset=".28" stop-color="#ffd57e" stop-opacity=".56"/><stop offset=".62" stop-color="#f2a93a" stop-opacity=".18"/><stop offset="1" stop-color="#f2a93a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="smHaloWide" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".34"/><stop offset=".55" stop-color="#f2a93a" stop-opacity=".12"/><stop offset="1" stop-color="#f2a93a" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="smGlowBg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".24"/><stop offset=".55" stop-color="#f6c56b" stop-opacity=".10"/><stop offset="1" stop-color="#f6c56b" stop-opacity="0"/></radialGradient>' +
       '</defs>';
-    var bgStars = [[22, 36, 1.3], [64, 22, 1], [132, 28, 1.2], [214, 24, 1], [286, 38, 1.2], [338, 52, 1], [16, 86, 1], [90, 112, 1], [342, 142, 1.1], [270, 152, 1], [128, 152, 1.1], [210, 158, 1]];
-    svg += '<g class="sm-bgstars" aria-hidden="true">' + bgStars.map(function (s) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '"/>'; }).join('') + '</g>';
-    svg += '<g class="sm-compass" aria-hidden="true">';
-    svg += '<circle class="sm-glowbg" cx="' + cx + '" cy="' + cy + '" r="94" fill="url(#smGlowBg)"/>';
-    svg += '<circle class="sm-ring" cx="' + cx + '" cy="' + cy + '" r="66"/><circle class="sm-ring in" cx="' + cx + '" cy="' + cy + '" r="56"/>';
-    var ticks = '';
-    for (i = 0; i < 36; i++) {
-      var ang = i * 10 * Math.PI / 180;
-      var r1 = (i % 9 === 0) ? 66 : 70, r2 = 74;
-      ticks += '<line x1="' + (cx + Math.sin(ang) * r1).toFixed(1) + '" y1="' + (cy - Math.cos(ang) * r1).toFixed(1) + '" x2="' + (cx + Math.sin(ang) * r2).toFixed(1) + '" y2="' + (cy - Math.cos(ang) * r2).toFixed(1) + '"/>';
-    }
-    svg += '<g class="sm-ticks">' + ticks + '</g>';
-    var rose = '';
-    [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) {
-      var a = deg * Math.PI / 180, L = (deg % 90 === 0) ? 44 : 30, t = 9;
-      var px = cx + Math.sin(a) * L, py = cy - Math.cos(a) * L;
-      var sx = Math.sin(a + Math.PI / 2) * t, sy = -Math.cos(a + Math.PI / 2) * t;
-      rose += '<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L' + (cx + sx).toFixed(1) + ' ' + (cy + sy).toFixed(1) + ' L' + (cx - sx).toFixed(1) + ' ' + (cy - sy).toFixed(1) + ' Z"/>';
-    });
-    svg += '<g class="sm-rose">' + rose + '</g><circle class="sm-hub" cx="' + cx + '" cy="' + cy + '" r="5"/>';
-    svg += '<text class="sm-n" x="' + cx + '" y="' + (cy - 68) + '">N</text></g>';
+    svg += '<g class="sm-ornament" aria-hidden="true">';
+    svg += '<circle class="sm-glowbg" cx="' + cx + '" cy="' + cy + '" r="360" fill="url(#smGlowBg)"/>';
+    svg += consStarCenter(c, cx, cy);
+    svg += '</g>';
     svg += '<g class="sm-segs" aria-hidden="true">';
     for (i = 0; i < n - 1; i++) {
-      var a2 = pos[i], b2 = pos[i + 1], segOn = on[i] && on[i + 1];
-      svg += '<line class="sm-seg-glow' + (segOn ? ' on' : '') + '" x1="' + a2[0] + '" y1="' + a2[1] + '" x2="' + b2[0] + '" y2="' + b2[1] + '"/>';
-      svg += '<line class="sm-seg' + (segOn ? ' on' : '') + '" x1="' + a2[0] + '" y1="' + a2[1] + '" x2="' + b2[0] + '" y2="' + b2[1] + '"/>';
+      var a2 = pos[i], b2 = pos[i + 1], c2 = segCtrl(a2, b2), segOn = on[i] && on[i + 1];
+      var dPath = 'M' + a2[0] + ' ' + a2[1] + ' Q' + c2[0].toFixed(1) + ' ' + c2[1].toFixed(1) + ' ' + b2[0] + ' ' + b2[1];
+      svg += '<path class="sm-seg-glow' + (segOn ? ' on' : '') + '" d="' + dPath + '"/>';
+      svg += '<path class="sm-seg' + (segOn ? ' on' : '') + '" d="' + dPath + '"/>';
+      if (segOn) {
+        svg += '<path class="sm-seg-hi" d="' + dPath + '"/>';
+        var dustT = [0.2, 0.36, 0.5, 0.64, 0.8], dustOff = [11, -13, 15, -11, 9], dustR = [5, 3.8, 5.6, 4, 4.8];
+        for (var di = 0; di < dustT.length; di++) {
+          var q = qPoint(a2, c2, b2, dustT[di]);
+          svg += '<circle class="sm-dust" cx="' + (q[0] + dustOff[di]).toFixed(1) + '" cy="' + (q[1] + (di % 2 ? -9 : 7)).toFixed(1) + '" r="' + dustR[di] + '" style="animation-delay:-' + ((i * 0.7 + di * 0.42) % 3).toFixed(2) + 's"/>';
+        }
+      }
     }
     svg += '</g>';
     var nodes = '', labels = '';
     items.forEach(function (t, k) {
       var p = pos[k], isOn = on[k];
-      nodes += '<g class="sm-star' + (isOn ? ' on' : '') + '" data-slot="' + esc(t.slot) + '">';
-      if (isOn) nodes += '<circle class="sm-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="26" fill="url(#smHalo)"/>';
-      nodes += '<circle class="sm-node" cx="' + p[0] + '" cy="' + p[1] + '" r="14.5" fill="url(#' + (isOn ? 'smStarOn' : 'smStarOff') + ')"/>';
-      nodes += '<text class="sm-num" x="' + p[0] + '" y="' + (p[1] + 3.8) + '">' + esc(t.slot) + '</text></g>';
-      var ly = p[1] + ((k === 1 || k === 3) ? -22 : 30);
-      labels += '<text class="sm-lbl' + (isOn ? ' on' : '') + '" x="' + p[0] + '" y="' + ly + '">' + esc(t.label) + '</text>';
+      nodes += '<g class="sm-star ' + (isOn ? 'on' : 'off') + '" data-slot="' + esc(t.slot) + '" role="button" tabindex="0" aria-label="' + esc('테마 ' + t.slot + ' ' + t.label + (isOn ? ' — 별이 켜졌어요' : ' — 꺼진 별')) + '">';
+      nodes += '<circle class="sm-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="112"/>';
+      if (isOn) {
+        nodes += '<circle class="sm-halo-wide" cx="' + p[0] + '" cy="' + p[1] + '" r="196" fill="url(#smHaloWide)"/>';
+        nodes += '<circle class="sm-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="120" fill="url(#smHalo)"/>';
+      }
+      nodes += '<circle class="sm-ring-b" cx="' + p[0] + '" cy="' + p[1] + '" r="66"/><circle class="sm-ring-b in" cx="' + p[0] + '" cy="' + p[1] + '" r="55"/>';
+      var tk = '';
+      [0, 90, 180, 270].forEach(function (deg) {
+        var a = deg * Math.PI / 180, sx = Math.sin(a), co = Math.cos(a);
+        tk += '<line x1="' + (p[0] + sx * 66).toFixed(1) + '" y1="' + (p[1] - co * 66).toFixed(1) + '" x2="' + (p[0] + sx * 77).toFixed(1) + '" y2="' + (p[1] - co * 77).toFixed(1) + '"/>';
+        tk += '<circle class="sm-tickdot" cx="' + (p[0] + sx * 60.5).toFixed(1) + '" cy="' + (p[1] - co * 60.5).toFixed(1) + '" r="2.8"/>';
+      });
+      [45, 135, 225, 315].forEach(function (deg) {
+        var a = deg * Math.PI / 180, sx = Math.sin(a), co = Math.cos(a);
+        tk += '<circle class="sm-tickdot dim" cx="' + (p[0] + sx * 60.5).toFixed(1) + '" cy="' + (p[1] - co * 60.5).toFixed(1) + '" r="1.9"/>';
+      });
+      nodes += '<g class="sm-tick">' + tk + '</g>';
+      nodes += '<circle class="sm-jewel" cx="' + p[0] + '" cy="' + p[1] + '" r="45" fill="url(#' + (isOn ? 'smStarOn' : 'smStarOff') + ')"/>';
+      nodes += '<path class="sm-shine" d="M' + (p[0] - 31) + ' ' + (p[1] - 13) + ' A 34 34 0 0 1 ' + (p[0] - 5) + ' ' + (p[1] - 35) + '"/>';
+      nodes += '<path class="sm-spark sm-spark-diag" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" d="' + spark4Path(p[0], p[1], isOn ? 27 : 17, isOn ? 16 : 10) + '"/>';
+      nodes += '<path class="sm-spark" d="' + spark4Path(p[0], p[1], isOn ? 43 : 31, isOn ? 27 : 18) + '"/>';
+      nodes += '<circle class="sm-core" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (isOn ? 6.5 : 4.2) + '"/>';
+      if (isOn) {
+        [[-72, -44, 5], [62, -60, 4], [80, 28, 4.6], [-64, 52, 3.8]].forEach(function (d, dk) {
+          nodes += '<circle class="sm-dust" cx="' + (p[0] + d[0]) + '" cy="' + (p[1] + d[1]) + '" r="' + d[2] + '" style="animation-delay:-' + ((k * 0.6 + dk * 0.45) % 3).toFixed(2) + 's"/>';
+        });
+      }
+      nodes += '</g>';
+      var ly = p[1] + ((k === 1 || k === 3) ? -104 : 104);
+      labels += '<span class="sm-chip' + (isOn ? ' on' : '') + '" data-slot="' + esc(t.slot) + '" style="left:' + (p[0] / 1536 * 100).toFixed(2) + '%;top:' + (ly / 864 * 100).toFixed(2) + '%"><b class="sm-chip-num">' + esc(t.slot) + '</b><span class="sm-chip-dot" aria-hidden="true">·</span><span class="sm-chip-txt">' + esc(t.label) + '</span></span>';
     });
-    svg += '<g class="sm-nodes">' + nodes + '</g><g class="sm-labels" aria-hidden="true">' + labels + '</g></svg>';
-    var msg = full ? '제1성좌 완성 — 나침반의 별이 모두 깨어났어요 ✦' : (lit === 0 ? '테마를 완주하면 별이 하나씩 켜져요' : '별 ' + lit + '개가 켜졌어요 — 다음 별을 이어 가요');
-    var h = '<div class="card starmap' + (full ? ' full' : '') + '" data-lit="' + lit + '" data-total="' + n + '">';
-    h += '<div class="section-h"><h3><span class="sm-star-glyph" aria-hidden="true">✦</span>' + esc(c.name) + '</h3><span class="n sm-count">별 <b>' + lit + '</b> / ' + n + '</span></div>';
-    h += svg;
-    h += '<div class="sm-caption"><span class="sm-msg">' + esc(msg) + '</span>' + (full ? '<span class="chip gold sm">제1성좌 점등</span>' : '') + '</div></div>';
+    svg += '<g class="sm-nodes">' + nodes + '</g></svg>';
+    var bg = consBg(c);
+    var msg = full ? (c.name + ' 완성 — 모든 별이 깨어났어요 ✦') : (lit === 0 ? '테마를 완주하면 별이 하나씩 켜져요' : '별 ' + lit + '개가 켜졌어요 — 다음 별을 이어 가요');
+    var h = '<div class="card starmap' + (full ? ' full' : '') + (bg ? ' has-bg' : '') + '" data-cons="' + esc(c.id || '') + '" data-lit="' + lit + '" data-total="' + n + '">';
+    h += '<div class="section-h"><h3><span class="sm-star-glyph" aria-hidden="true">' + esc(c.star || '✦') + '</span>' + esc(c.name) + '</h3><span class="n sm-count">별 <b>' + lit + '</b> / ' + n + '</span></div>';
+    h += '<div class="starmap-stage"><div class="starmap-plane' + (bg ? '' : ' no-bg') + '"' + (bg ? ' style="background-image:url(' + esc(bg) + ')"' : '') + '>' + svg + '<div class="sm-labels" aria-hidden="true">' + labels + '</div></div></div>';
+    h += '<div class="sm-caption"><span class="sm-msg">' + esc(msg) + '</span>' + (full ? '<span class="chip gold sm">' + esc(consShortName(c)) + ' 점등</span>' : '') + '</div></div>';
     return h;
   }
-  function renderLobby() {
-    var el = $('#scr-lobby'); if (!el) return;
-    var A = window.ANGAE || {};
-    var cons = (A.constellations ? A.constellations() : []) || [];
-    var list = (A.index ? A.index() : []) || [];
-    var P = (A.profile ? A.profile() : null);
-    var h = '';
-    if (!cons.length) cons = [{ id: null, order: 1, name: '테마', state: 'open' }];
-    cons.forEach(function (c) {
-      var items = list.filter(function (t) { return c.id == null || t.constellation === c.id; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-      if (!items.length) return;
-      var openN = items.filter(function (t) { return t.enabled !== false; }).length;
-      h += starMapHtml(c, items);
-      h += '<div class="card"><div class="section-h"><h3>' + esc(c.name) + '</h3><span class="n">' + (c.state === 'open' ? '열린 테마 ' + openN + ' / ' + items.length : '준비 중') + '</span></div>';
-      h += '<div class="lobby-grid">';
-      items.forEach(function (t) {
-        var enabled = t.enabled !== false;
-        var ts = P && P.themes && P.themes[String(t.slot)];
-        var cleared = !!(ts && ts.cleared);
-        h += '<button type="button" class="theme-card ' + (enabled ? 'open' : 'soon') + '" data-slot="' + esc(t.slot) + '" ' + (enabled ? '' : 'disabled') + '>' +
-          '<span class="tc-slot">' + esc(t.slot) + '</span>' +
-          '<span class="tc-body"><span class="tc-no">테마 ' + esc(t.no) + ' · ' + esc(t.label) + '</span>' +
-          '<span class="tc-title">' + (enabled ? '《' + esc(t.chapterTitle) + '》' : '???') + '</span>' +
-          '<span class="tc-state">' + (enabled ? (cleared ? '완주 · 다시 보기' : '열림 · 바로 시작') : '준비 중 — 다음에 열려요') + '</span></span>' +
-          (enabled ? '<span class="tc-go" aria-hidden="true">→</span>' : '<span class="tc-lock" aria-hidden="true">✦</span>') + '</button>';
+  /* 성좌 미니맵 별 터치/클릭 → 해당 테마 카드로 스크롤 + 금빛 플래시 (열린 테마는 포커스, 준비 중이면 안내) */
+  function bindStarmap(el) {
+    $$('.starmap .sm-star', el).forEach(function (g) {
+      function go() {
+        var slot = g.getAttribute('data-slot'); if (!slot) return;
+        var card = el.querySelector('.theme-card[data-slot="' + slot + '"]');
+        if (!card) return;
+        audioPlay('click');
+        try { card.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) { card.scrollIntoView(); }
+        $$('.theme-card.sm-flash', el).forEach(function (x) { x.classList.remove('sm-flash'); });
+        void card.offsetWidth;
+        card.classList.add('sm-flash');
+        clearTimeout(card._smFlashT);
+        card._smFlashT = setTimeout(function () { card.classList.remove('sm-flash'); }, 1700);
+        if (card.disabled) toast('아직 준비 중인 테마예요 — 별이 깨어나면 열려요');
+        else { try { card.focus({ preventScroll: true }); } catch (e2) { } }
+      }
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); go(); }
       });
-      h += '</div></div>';
     });
-    var openAll = list.filter(function (t) { return t.enabled !== false; }).length;
-    var soonAll = list.length - openAll;
-    h += '<div class="card soft"><div class="card-title">안개바람 · 성좌의 항로</div><div class="card-sub">테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 프로필에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
-    el.innerHTML = h;
+  }
+  /* 성좌별 테마 묶음 · 상태 요약 — THEME_CONSTELLATIONS가 몇 개든 자동 */
+  function consItems(c, list) {
+    return list.filter(function (t) { return c.id == null || t.constellation === c.id; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  }
+  function consStats(c, items, P) {
+    var lit = 0, openN = 0;
+    items.forEach(function (t) {
+      var ts = P && P.themes && P.themes[String(t.slot)];
+      if (ts && ts.cleared) lit++;
+      if (t.enabled !== false) openN++;
+    });
+    return { lit: lit, n: items.length, openN: openN, open: c.state === 'open' && openN > 0, full: items.length > 0 && lit === items.length };
+  }
+  var lobbyConsSel = null;
+  function pickLobbyCons(cons, list, P) {
+    var i, c, items, done;
+    for (i = 0; i < cons.length; i++) { /* ① 아직 완주하지 않은 열린 테마가 있는 첫 성좌 */
+      c = cons[i]; if (c.state !== 'open') continue;
+      items = consItems(c, list);
+      if (!items.some(function (t) { return t.enabled !== false; })) continue;
+      done = items.every(function (t) { var ts = P && P.themes && P.themes[String(t.slot)]; return t.enabled === false || !!(ts && ts.cleared); });
+      if (!done) return c.id;
+    }
+    for (i = 0; i < cons.length; i++) { /* ② 열린 성좌를 모두 완주했으면 다음(준비 중) 성좌 미리 보기 */
+      if (cons[i].state !== 'open' && consItems(cons[i], list).length) return cons[i].id;
+    }
+    return cons.length ? cons[0].id : null;
+  }
+  function bindLobbyCards(el) {
     $$('.theme-card.open', el).forEach(function (b) {
       b.addEventListener('click', function () {
         var slot = b.dataset.slot; if (!slot || b.disabled) return;
@@ -390,6 +496,68 @@
         }
       });
     });
+  }
+  /* 선택한 성좌 하나의 본문 = 성좌 미니맵 + 테마 카드 목록 */
+  function lobbyConsHtml(c, list, P) {
+    if (!c) return '';
+    var items = consItems(c, list), st = consStats(c, items, P);
+    var h = starMapHtml(c, items);
+    h += '<div class="card"><div class="section-h"><h3>' + esc(c.name) + '</h3><span class="n">' + (st.open ? '열린 테마 ' + st.openN + ' / ' + items.length : '준비 중 · 열린 테마 ' + st.openN + ' / ' + items.length) + '</span></div>';
+    if (!st.open) h += '<div class="card-sub">이 성좌는 아직 준비 중이에요 — 별 다섯이 차례로 깨어나면 여기에서 항해를 시작할 수 있어요.</div>';
+    h += '<div class="lobby-grid">';
+    items.forEach(function (t) {
+      var enabled = t.enabled !== false;
+      var ts = P && P.themes && P.themes[String(t.slot)];
+      var cleared = !!(ts && ts.cleared);
+      h += '<button type="button" class="theme-card ' + (enabled ? 'open' : 'soon') + '" data-slot="' + esc(t.slot) + '" ' + (enabled ? '' : 'disabled') + '>' +
+        '<span class="tc-slot">' + esc(t.slot) + '</span>' +
+        '<span class="tc-body"><span class="tc-no">테마 ' + esc(t.no) + ' · ' + esc(t.label) + '</span>' +
+        '<span class="tc-title">' + (enabled ? '《' + esc(t.chapterTitle) + '》' : '???') + '</span>' +
+        '<span class="tc-state">' + (enabled ? (cleared ? '완주 · 다시 보기' : '열림 · 바로 시작') : '준비 중 — 다음에 열려요') + '</span></span>' +
+        (enabled ? '<span class="tc-go" aria-hidden="true">→</span>' : '<span class="tc-lock" aria-hidden="true">✦</span>') + '</button>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+  function renderLobby() {
+    var el = $('#scr-lobby'); if (!el) return;
+    var A = window.ANGAE || {};
+    var list = (A.index ? A.index() : []) || [];
+    var cons = ((A.constellations ? A.constellations() : []) || []).slice();
+    var P = (A.profile ? A.profile() : null);
+    if (!cons.length) cons = [{ id: null, order: 1, name: '테마', star: '✦', state: 'open' }];
+    cons = cons.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).filter(function (c) { return consItems(c, list).length; });
+    if (!cons.length) { el.innerHTML = ''; return; }
+    if (lobbyConsSel == null || !cons.some(function (c) { return c.id === lobbyConsSel; })) lobbyConsSel = pickLobbyCons(cons, list, P);
+
+    var h = '';
+    /* 성좌 탭 — N개 성좌 자동 (탭마다 별 개수 + 준비 중 여부) */
+    h += '<div class="cons-tabs" role="tablist" aria-label="성좌 선택">';
+    cons.forEach(function (c) {
+      var st = consStats(c, consItems(c, list), P), sel = c.id === lobbyConsSel;
+      h += '<button type="button" class="cons-tab' + (sel ? ' on' : '') + (st.full ? ' full' : '') + '" role="tab" aria-selected="' + (sel ? 'true' : 'false') + '" aria-controls="lobby-cons" data-cons="' + esc(c.id == null ? '' : c.id) + '">' +
+        '<span class="ct-star" aria-hidden="true">' + esc(c.star || '✦') + '</span>' +
+        '<span class="ct-body"><span class="ct-name">' + esc(c.name) + '</span>' +
+        '<span class="ct-meta">별 <b>' + st.lit + '</b> / ' + st.n + (st.open ? '' : ' · 준비 중') + '</span></span></button>';
+    });
+    h += '</div>';
+    var cur = cons.filter(function (c) { return c.id === lobbyConsSel; })[0] || cons[0];
+    h += '<div id="lobby-cons" role="tabpanel" class="lobby-cons">' + lobbyConsHtml(cur, list, P) + '</div>';
+
+    /* 전체 요약 */
+    var openAll = list.filter(function (t) { return t.enabled !== false; }).length;
+    var soonAll = list.length - openAll;
+    h += '<div class="card soft"><div class="card-title">안개바람 · 성좌의 항로</div><div class="card-sub">성좌 <b>' + cons.length + '개</b> · 테마 <b>' + list.length + '개</b> — 테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 프로필에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
+    el.innerHTML = h;
+    $$('.cons-tab', el).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.cons || null;
+        if (id === lobbyConsSel) return;
+        lobbyConsSel = id; audioPlay('click'); renderLobby();
+      });
+    });
+    bindLobbyCards(el);
+    bindStarmap(el);
   }
 
   /* ────────────────────────────── 표지 ────────────────────────────── */
@@ -834,12 +1002,20 @@
     return '';
   }
   /* 주 액션(주사위 굴리기·계속·다음 문항 등)을 뷰포트 하단 고정 액션 바(#story-actionbar)로 옮긴다 */
+  function addPagePrev(bar) { /* 쪽 나눔 뒤로 가기 — 막다른 쪽(활성 선택지 0) 방지 + 앞 이야기 다시 읽기 */
+    var prev = document.createElement('button');
+    prev.type = 'button'; prev.id = 'page-prev'; prev.className = 'btn page-prev'; prev.setAttribute('aria-label', '이전 쪽으로');
+    prev.textContent = '← 이전';
+    bar.insertBefore(prev, bar.firstChild);
+    bar.classList.add('has-prev');
+  }
   function mountActionBar(el, hint, pgInfo) {
     var bar = $('#story-actionbar', el); if (!bar) return;
     $$('#story-scroll .btn.primary', el).forEach(function (b) {
       if (b.offsetParent === null) return;   /* 쪽 나눔으로 숨긴 블록 안의 주 버튼은 옮기지 않는다 */
       b.classList.add('block'); bar.appendChild(b);
     });
+    if (pgInfo && pgInfo.page > 0) addPagePrev(bar);
     if (!bar.children.length) {
       bar.classList.add('hint');
       bar.innerHTML = '<span class="actionbar-hint">' + esc((pgInfo ? pgInfo.label + ' · ' : '') + (hint || '')) + '</span>';
@@ -861,6 +1037,21 @@
     }
     if (cur.length) pages.push(cur);
     return pages;
+  }
+  /* 결말 카드 쪽 나눔 — 마지막 .btn-row 와 그 뒤 안내(.dice-sub)는 한 묶음으로 "결말 마지막 쪽"에 고정
+     (분기 거점 안내가 붙는 관문에서 마지막 쪽에 진행 버튼이 없어 막히던 320×568 회귀 방지) */
+  function packTailSticky(heights, gap, avail, pages, tailStart) {
+    if (tailStart == null || tailStart < 0 || tailStart >= heights.length || tailStart === 0) return pages;
+    var tail = [], tailH = 0, i;
+    for (i = tailStart; i < heights.length; i++) { tail.push(i); tailH += heights[i] + (tail.length > 1 ? gap : 0); }
+    if (!tail.length || tailH > avail) return pages; /* 버튼 묶음이 한 쪽을 넘으면 기존 방식 유지 */
+    var hp = packBlockPages(heights.slice(0, tailStart), gap, avail);
+    if (!hp.length) return pages;
+    var last = hp[hp.length - 1], used = 0;
+    for (i = 0; i < last.length; i++) used += heights[last[i]] + (i ? gap : 0);
+    if (used + gap + tailH <= avail) hp[hp.length - 1] = last.concat(tail);
+    else hp.push(tail);
+    return hp;
   }
   function storyPaginate(el, g, ph) {
     if (!isNarrow()) return null;
@@ -893,12 +1084,19 @@
       var hasCrisis = !!(qb[0] && qb[0].classList && qb[0].classList.contains('crisis'));
       conf = { list: sc, blocks: qb, pagesKey: 'b3Pages', pageKey: 'b3Page', base: 0, hideOnLater: [], slack: 4, firstAlone: hasCrisis };
     } else if (ending && !r.bad) {
-      conf = { list: sc, pagesKey: 'endPages', pageKey: 'endPage', base: 0, hideOnLater: [] };
+      conf = { list: sc, pagesKey: 'endPages', pageKey: 'endPage', base: 0, hideOnLater: [], tailSticky: true };
     } else return null;
     var prims = $$('#story-scroll .btn.primary', el);
     prims.forEach(function (b) { b.style.display = 'none'; }); /* 주 버튼은 액션 바가 받으므로 쪽 높이 계산에서 뺌 */
     var blocks = (conf.blocks || Array.prototype.slice.call(conf.list.children)).filter(function (c) { return c.getClientRects().length > 0; });
+    if (conf.tailSticky) {
+      conf.tailStart = -1;
+      blocks.forEach(function (b, i) { if (b.classList && b.classList.contains('btn-row')) conf.tailStart = i; });
+    }
     var pages = r[conf.pagesKey];
+    if (pages && conf.tailSticky && conf.tailStart >= 0 && (pages[pages.length - 1] || []).indexOf(conf.tailStart) < 0) {
+      pages = r[conf.pagesKey] = null; /* 예전 빌드의 쪽 나눔(마지막 쪽에 진행 버튼 없음)은 자동 재계산 */
+    }
     if (!pages) {
       if (blocks.length < 2 || sc.scrollHeight <= sc.clientHeight + 1) { prims.forEach(function (b) { b.style.display = ''; }); return null; }
       var avail = sc.clientHeight;
@@ -913,6 +1111,7 @@
         pages = [[0]].concat(restPg);
       } else {
         pages = packBlockPages(heights, gap, pageAvail);
+        if (conf.tailSticky) pages = packTailSticky(heights, gap, pageAvail, pages, conf.tailStart);
       }
       if (pages.length < 2) { prims.forEach(function (b) { b.style.display = ''; }); return null; }
       r[conf.pagesKey] = pages; save();
@@ -959,6 +1158,8 @@
     applyStageArt(el);
     var pgInfo = storyPaginate(el, g, ph);
     mountActionBar(el, actionHint(g, ph, r), pgInfo);
+    /* B1 현장→문지기 쪽(쪽 나눔 전)에도 '← 이전' — 문지기 쪽에서 현장으로 돌아가기 */
+    if (ph === 'B1' && !pgInfo && r.b1Page === 1) { var ab1 = $('#story-actionbar', el); if (ab1) addPagePrev(ab1); }
 
     var sm = $('#story-sheetmap', el); if (sm) sm.addEventListener('click', openSheetMap);
     var hb = $('#hud-back', el); if (hb) hb.addEventListener('click', function () { show('map'); });
@@ -1507,7 +1708,7 @@
     var tg = 0;
     (q.tg || []).forEach(function (t) { if (tags.indexOf(t) >= 0) tg += 1; });
     var text = (g.mirror.question || '') + ' ' + (g.mirror.situation || '');
-    var toks = text.match(/[가-힐]{2,}/g) || [];
+    var toks = text.match(/[가-힣]{2,}/g) || []; /* 완성형 한글 음절 전체(힘~힣 포함) 토큰 */
     var hit = 0;
     toks.forEach(function (w) {
       var root = w;
@@ -1799,6 +2000,14 @@
       else r.endPage = (r.endPage || 0) + 1;
       save(); audioPlay('click'); renderStory();
     });
+    var pv = $('#page-prev', el); if (pv) pv.addEventListener('click', function () {
+      /* 쪽 되돌리기 — B1 선택지 쪽은 base 2(b1Page 0=현장·1=문지기·2+=선택지 쪽), 나머지는 base 0 */
+      if (ph === 'B1') r.b1Page = (r.b1Page >= 3) ? r.b1Page - 1 : Math.max(0, (r.b1Page || 0) - 1);
+      else if (ph === 'B5') r.forkPage = Math.max(0, (r.forkPage || 0) - 1);
+      else if (ph === 'B3') r.b3Page = Math.max(0, (r.b3Page || 0) - 1);
+      else r.endPage = Math.max(0, (r.endPage || 0) - 1);
+      save(); audioPlay('click'); renderStory();
+    });
     if (r.bad) {
       var br = $('#bad-restart', el); if (br) br.addEventListener('click', function () {
         S.sheet.lantern = 2; S.sheet.hp = 2; S.sheet.wounds = []; save(); enterGate(g.no, r.replay);
@@ -1934,7 +2143,7 @@
     var backLbl = { map: '항해도로', story: '게임북으로', cover: '표지로', mapshop: '의뢰소로', lobby: '테마 목록으로' }[recordReturn] || '항해도로';
     h += '<div class="rec-top"><button type="button" class="btn small" id="record-back">← ' + esc(backLbl) + '</button></div>';
     h += '<div class="card"><div class="section-h"><h3>여정 기록</h3><span class="n">관문 ' + clearedCount() + ' / 10 · 결말 ' + S.dex.endingsSeen.length + ' / ' + IT.endings.length + '</span></div>';
-    h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/' + IT.souvenirs.length + '</span><span class="chip">동료 ' + S.sheet.companions.length + '/' + IT.companions.length + '</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">학습 정답 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">' + esc(cp.voyageWord || '여정') + ' ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
+    h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/' + IT.souvenirs.length + '</span><span class="chip">동료 ' + S.sheet.companions.length + '/' + IT.companions.length + '</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">통과한 상식 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">' + esc(cp.voyageWord || '여정') + ' ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
 
     h += '<div class="section-h"><h3>기념품 ' + IT.souvenirs.length + '</h3><span class="n">' + S.sheet.items.length + ' / ' + IT.souvenirs.length + '</span></div><div class="dex-grid">';
     IT.souvenirs.forEach(function (s) {
@@ -2217,15 +2426,9 @@
     S = loadState();
     msView = { mode: 'board', job: null, step: 0, choice: null, result: null, picked: false };
     applyThemeVars(pack);
-    var m = pack.meta;
-    document.title = '안개바람 · ' + m.themeNo + ' ' + m.label + ' — ' + m.chapterTitle + ' (독립판)';
-    var bt = $('#brand-title'), bs = $('#brand-sub');
-    if (bt) bt.textContent = '안개바람 · ' + m.themeNo + ' ' + m.label;
-    if (bs) bs.textContent = m.chapterTitle + ' · 독립판';
-    show('cover');
+    show('cover'); /* show() → syncChrome()이 문서 제목·상단 브랜드를 이 테마의 성좌·이름으로 갱신 */
   }
   function boot() {
-    document.title = '안개바람 — 제1성좌 〈나침반의 별〉';
     show('lobby');
   }
 

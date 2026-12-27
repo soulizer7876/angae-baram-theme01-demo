@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e2b33">
-<title>안개바람 — 제1성좌 〈나침반의 별〉</title>
+<title>안개바람 — 성좌의 항로</title>
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/stage.css">
 </head>
@@ -12,9 +12,20 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">海</div>
+      <div class="brand-mark" aria-hidden="true">
+        <!-- 별빛 나침반 엠블럼 — 성좌 중립 브랜드 마크 (별 하나 = 북극성 · 바늘 = 나침반 · 네 모서리 = 작은 별빛) -->
+        <svg class="brand-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9.6" stroke="currentColor" stroke-opacity=".42" stroke-width="1.1"/>
+          <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-opacity=".2" stroke-width=".8" stroke-dasharray="1.4 2.2"/>
+          <path fill-rule="evenodd" d="M12 2.2 13.15 10.6 19.8 12 13.15 13.4 12 21.8 10.85 13.4 4.2 12 10.85 10.6Z M12 6.2 12.6 11.4 17.8 12 12.6 12.6 12 17.8 11.4 12.6 6.2 12 11.4 11.4Z" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1.55" fill="currentColor"/>
+          <circle cx="18.9" cy="5.1" r=".95" fill="currentColor" opacity=".8"/>
+          <circle cx="5.1" cy="18.9" r=".85" fill="currentColor" opacity=".65"/>
+          <circle cx="5.4" cy="5.6" r=".6" fill="currentColor" opacity=".55"/>
+        </svg>
+      </div>
       <div class="brand-text">
-        <div class="brand-title" id="brand-title">안개바람 · 제1성좌 〈나침반의 별〉</div>
+        <div class="brand-title" id="brand-title">안개바람 · 성좌의 항로</div>
         <div class="brand-sub" id="brand-sub">테마를 고르면 항해가 시작돼요 · 독립판</div>
       </div>
     </div>

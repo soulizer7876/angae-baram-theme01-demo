@@ -75,6 +75,7 @@ p{margin:0;}
 .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;}
 .brand-mark{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;
   background:radial-gradient(circle at 30% 25%, #2c6f7a, #0d313a);border:1px solid var(--shell-line-strong);color:var(--shell-gold);font-weight:800;font-family:var(--font-display);}
+.brand-mark .brand-svg{width:26px;height:26px;display:block;filter:drop-shadow(0 0 3.5px rgba(242,197,107,.4));}
 .brand-text{min-width:0;}
 .brand-title{font-family:var(--font-display);font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .brand-sub{font-size:12px;color:var(--shell-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -161,7 +162,8 @@ main.view{flex:1 1 auto;width:100%;max-width:1120px;margin:0 auto;padding:12px 1
 .pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-width:34px;min-height:34px;border-radius:50%;
   border:2px solid rgba(191,227,255,.5);background:rgba(6,20,30,.78);color:#e8f4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-size:12px;font-weight:800;line-height:1;padding:0;box-shadow:0 2px 10px rgba(0,0,0,.5);}
-.pin::before{content:'';position:absolute;inset:-6px;border-radius:inherit;}
+.pin::before{content:'';position:absolute;inset:-7px;border-radius:inherit;} /* border 2px 탓에 패딩 박스 30px → -7px로 44×44 터치 영역 */
+.pin.branch::before{inset:-8px;} /* 32px 분기 핀(패딩 박스 28px) → -8px로 44×44 */
 .pin .num{font-family:var(--font-display);font-size:13px;}
 .pin .plabel{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;
   padding:1px 6px;border-radius:6px;background:rgba(4,12,20,.86);border:1px solid var(--stage-line);color:#e8f4ff;display:none;pointer-events:none;z-index:3;}
@@ -295,8 +297,8 @@ main.view{flex:1 1 auto;width:100%;max-width:1120px;margin:0 auto;padding:12px 1
   .mapwrap .pin{width:24px;height:24px;min-width:24px;min-height:24px;}
   .mapwrap .pin .num{font-size:11px;}
   .mapwrap .pin.branch{width:20px;height:20px;min-width:20px;min-height:20px;font-size:10.5px;}
-  .mapwrap .pin::before{inset:-10px;}
-  .mapwrap .pin.branch::before{inset:-12px;}
+  .mapwrap .pin::before{inset:-12px;} /* border 2px 때문에 24px 핀의 패딩 박스는 20px → -12px로 실측 44×44 */
+  .mapwrap .pin.branch::before{inset:-14px;} /* 20px 분기 핀도 패딩 박스 16px → -14px로 44×44 */
 }
 
 /* ══════════════ v0.2: 표지 교양·문화·상식 고정 안내 · 모바일 한 화면 ══════════════ */
@@ -330,6 +332,7 @@ main.view{flex:1 1 auto;width:100%;max-width:1120px;margin:0 auto;padding:12px 1
 body[data-mounted="0"] .topbar-actions, body[data-mounted="0"] .tabbar{display:none;}
 body[data-mounted="0"] main.view{padding-bottom:24px;}
 .lobby-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;}
+.lobby-cons{display:flex;flex-direction:column;gap:12px;}
 .theme-card{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;min-height:76px;padding:10px 12px;border-radius:16px;border:1px solid var(--shell-line);background:var(--shell-surface-2);}
 .theme-card.open{border-color:rgba(242,182,77,.6);background:linear-gradient(180deg, rgba(242,182,77,.12), rgba(20,65,75,.9));}
 .theme-card.soon{opacity:.62;filter:grayscale(.5);cursor:not-allowed;}
@@ -348,46 +351,116 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
   .lobby-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 
-/* ══════════════ 성좌 미니맵 — 제1성좌 〈나침반의 별〉 실시간 SVG ══════════════ */
-.starmap{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%, #1a5560 0%, #123a46 46%, #0c2831 100%);border-color:var(--shell-line-strong);}
-.starmap::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.5) 50%, transparent 51%),radial-gradient(1.5px 1.5px at 78% 16%, rgba(255,255,255,.4) 50%, transparent 51%),radial-gradient(1.2px 1.2px at 88% 68%, rgba(255,255,255,.32) 50%, transparent 51%);opacity:.8;}
+/* ══════════════ 로비 성좌 탭 · 성좌 미니맵 — THEME_CONSTELLATIONS N개 자동 ══════════════ */
+.cons-tabs{display:grid;grid-template-columns:1fr;gap:6px;}
+.cons-tab{display:flex;align-items:center;gap:9px;min-height:52px;padding:7px 10px;border-radius:14px;border:1px solid var(--shell-line);background:rgba(255,255,255,.04);text-align:left;}
+.cons-tab .ct-star{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;color:var(--shell-muted);background:rgba(255,255,255,.06);border:1px solid var(--shell-line);}
+.cons-tab .ct-body{display:flex;flex-direction:column;min-width:0;gap:1px;}
+.cons-tab .ct-name{font-family:var(--font-display);font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cons-tab .ct-meta{font-size:11.5px;font-weight:700;color:var(--shell-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cons-tab .ct-meta b{color:var(--shell-gold);font-size:12.5px;}
+.cons-tab.on{border-color:rgba(242,182,77,.65);background:linear-gradient(180deg, rgba(242,182,77,.16), rgba(20,65,75,.92));box-shadow:inset 0 0 0 1px rgba(242,197,107,.18);}
+.cons-tab.on .ct-star{color:#241a05;background:var(--shell-gold);border-color:var(--shell-gold);}
+.cons-tab.on .ct-name{color:#ffe6ad;}
+.cons-tab.full .ct-meta b{color:#ffe6ad;}
+@media(min-width:640px){ .cons-tabs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));} }
+
+/* ══════════════ 성좌 대문 천문도 — 수채화 천문도 배경 위 금빛 보석 별·궤적 (viewBox 1536×864) ══════════════ */
+.starmap{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%, #0e2d3f 0%, #081d2b 52%, #06151f 100%);border-color:rgba(230,194,122,.42);}
 .starmap .section-h{position:relative;z-index:1;}
-.starmap .sm-star-glyph{color:var(--shell-gold);margin-right:5px;}
+.starmap .sm-star-glyph{color:var(--shell-gold);margin-right:5px;text-shadow:0 0 8px rgba(242,197,107,.55);}
 .starmap .sm-count{white-space:nowrap;}
 .starmap .sm-count b{color:var(--shell-gold);font-size:15px;}
-.starmap-svg{position:relative;z-index:1;display:block;width:100%;max-width:560px;height:auto;margin:2px auto 0;overflow:visible;}
-.starmap-svg .sm-bgstars circle{fill:#dff3ff;opacity:.4;}
-.starmap-svg .sm-glowbg{opacity:0;transition:opacity .6s ease;}
-.starmap-svg .sm-ring{fill:none;stroke:rgba(191,227,255,.28);stroke-width:1.3;}
-.starmap-svg .sm-ring.in{stroke:rgba(191,227,255,.16);stroke-dasharray:2 5;}
-.starmap-svg .sm-ticks line{stroke:rgba(191,227,255,.34);stroke-width:1;}
-.starmap-svg .sm-rose path{fill:rgba(191,227,255,.07);stroke:rgba(191,227,255,.3);stroke-width:.9;}
-.starmap-svg .sm-hub{fill:rgba(191,227,255,.4);}
-.starmap-svg .sm-n{font-family:var(--font-display);font-size:9px;font-weight:900;fill:rgba(191,227,255,.55);text-anchor:middle;}
-.starmap-svg .sm-seg{fill:none;stroke:rgba(191,227,255,.3);stroke-width:1.6;stroke-dasharray:2.5 5;stroke-linecap:round;transition:stroke .5s ease,stroke-width .5s ease;}
-.starmap-svg .sm-seg.on{stroke:#f6cf7c;stroke-width:2.4;stroke-dasharray:none;}
-.starmap-svg .sm-seg-glow{fill:none;stroke:transparent;stroke-width:9;stroke-linecap:round;transition:stroke .5s ease;}
-.starmap-svg .sm-seg-glow.on{stroke:rgba(242,197,107,.24);}
-.starmap-svg .sm-node{stroke:rgba(191,227,255,.55);stroke-width:1.4;transition:stroke .4s ease;}
-.starmap-svg .sm-star.on .sm-node{stroke:#ffe9b8;stroke-width:1.6;}
-.starmap-svg .sm-halo{opacity:.85;}
-.starmap-svg .sm-num{font-family:var(--font-display);font-size:11px;font-weight:900;text-anchor:middle;fill:#cfe8f3;}
-.starmap-svg .sm-star.on .sm-num{fill:#2a1b04;}
-.starmap-svg .sm-lbl{font-family:var(--font-sans);font-size:10px;font-weight:800;text-anchor:middle;fill:var(--shell-muted);paint-order:stroke;stroke:#0e2b33;stroke-width:3px;stroke-linejoin:round;letter-spacing:-.02em;}
-.starmap-svg .sm-lbl.on{fill:#ffe2a0;}
-.sm-caption{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--shell-ink-2);text-align:center;}
-.starmap.full{border-color:rgba(242,197,107,.62);box-shadow:0 0 0 1px rgba(242,197,107,.22),0 10px 30px rgba(0,0,0,.32),inset 0 0 34px rgba(242,197,107,.14);}
-.starmap.full .sm-msg{color:#ffe6ad;}
-.starmap.full .sm-ring{stroke:rgba(242,197,107,.6);}
-.starmap.full .sm-ticks line{stroke:rgba(242,197,107,.55);}
-.starmap.full .sm-rose path{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.55);}
-.starmap.full .sm-hub{fill:#f6cf7c;}
-.starmap.full .sm-n{fill:#f6cf7c;}
-.starmap.full .sm-glowbg{opacity:1;}
-.starmap.full .sm-halo{animation:smBreath 3.8s ease-in-out infinite;}
-.starmap.full .sm-seg-glow.on{stroke:rgba(242,197,107,.34);}
-@keyframes smBreath{0%,100%{opacity:.55;}50%{opacity:1;}}
-@media(max-width:380px){
-  .starmap-svg .sm-lbl{font-size:9.5px;}
-  .sm-caption{font-size:12px;}
+/* 천문도 판 — 1536×864 원본 비율. 모바일은 3:2 창(좌우 ±120u 크롭)으로 별·이름표를 크게, 데스크톱은 16:9 전체 */
+.starmap-stage{position:relative;z-index:1;overflow:hidden;width:calc(100% + 28px);margin:6px -14px 8px;aspect-ratio:3/2;background:#061520;border-top:1px solid rgba(230,194,122,.34);border-bottom:1px solid rgba(230,194,122,.34);box-shadow:inset 0 0 24px rgba(2,8,14,.6);}
+.starmap-plane{position:absolute;top:0;left:50%;width:118.52%;height:100%;transform:translateX(-50%);background-color:#061520;background-position:center;background-size:100% 100%;background-repeat:no-repeat;}
+.starmap-plane.no-bg{background-image:radial-gradient(2px 2px at 14% 22%, rgba(255,255,255,.55) 50%, transparent 52%),radial-gradient(1.6px 1.6px at 76% 18%, rgba(255,255,255,.45) 50%, transparent 52%),radial-gradient(1.4px 1.4px at 86% 66%, rgba(255,255,255,.36) 50%, transparent 52%),radial-gradient(120% 100% at 50% 0%, #1a5560 0%, #123a46 46%, #0c2831 100%);}
+@media(min-width:640px){
+  .starmap-stage{width:100%;max-width:800px;margin:8px auto 10px;aspect-ratio:16/9;border:1px solid rgba(230,194,122,.42);border-radius:14px;}
+  .starmap-plane{left:0;width:100%;transform:none;}
+  .starmap .section-h,.starmap .sm-caption{max-width:800px;margin-left:auto;margin-right:auto;}
 }
+.starmap-svg{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;}
+
+/* 중심 문양 — 나침반 장미 · 씨앗 껍질(금선 잉크) */
+.starmap-svg .sm-glowbg{opacity:0;transition:opacity .8s ease;}
+.starmap-svg .sm-rose path{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.36);stroke-width:1.8;stroke-linejoin:round;}
+.starmap-svg .sm-rose-ring{fill:none;stroke:rgba(230,194,122,.24);stroke-width:1.4;stroke-dasharray:3 12;stroke-linecap:round;}
+.starmap-svg .sm-seed .sm-seed-body{fill:rgba(230,194,122,.045);stroke:rgba(230,194,122,.40);stroke-width:2.2;stroke-linejoin:round;}
+.starmap-svg .sm-seed .sm-seed-core{fill:rgba(255,226,160,.045);stroke:rgba(255,226,160,.32);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;stroke-linejoin:round;}
+.starmap-svg .sm-seed .sm-seed-leaf{fill:rgba(230,194,122,.07);stroke:rgba(230,194,122,.42);stroke-width:2;stroke-linejoin:round;}
+.starmap-svg .sm-seed .sm-seed-dot{fill:rgba(255,226,160,.55);}
+.starmap-svg .sm-hub{fill:rgba(230,194,122,.55);}
+
+/* 별자리 궤적 — 꺼짐: 별가루 점선 아크 / 켜짐: 이중 금빛 실선 + 별가루 글로우 */
+.starmap-svg .sm-seg{fill:none;stroke:rgba(203,231,243,.56);stroke-width:3.4;stroke-dasharray:1 15;stroke-linecap:round;transition:stroke .5s ease,stroke-width .5s ease;}
+.starmap-svg .sm-seg.on{stroke:#f9d68e;stroke-width:6;stroke-dasharray:none;}
+.starmap-svg .sm-seg-glow{fill:none;stroke:transparent;stroke-width:26;stroke-linecap:round;transition:stroke .5s ease;}
+.starmap-svg .sm-seg-glow.on{stroke:rgba(255,200,110,.28);}
+.starmap-svg .sm-seg-hi{fill:none;stroke:#fff7de;stroke-width:2.2;stroke-linecap:round;opacity:.92;}
+.starmap-svg .sm-dust{fill:#ffeab5;opacity:.9;animation:smTwinkle 3s ease-in-out infinite;}
+
+/* 별 노드 — 꺼진 별: 은청 유리 구슬 + 황동 이중 링 + 정교한 눈금 점 4개 + 가냘픈 4각 별빛 */
+.starmap-svg .sm-star{cursor:pointer;outline:none;}
+.starmap-svg .sm-hit{fill:transparent;pointer-events:all;}
+.starmap-svg .sm-ring-b{fill:none;stroke:rgba(230,194,122,.48);stroke-width:2.2;transition:stroke .4s ease,stroke-width .4s ease;}
+.starmap-svg .sm-ring-b.in{stroke:rgba(190,225,240,.30);stroke-width:1.5;}
+.starmap-svg .sm-tick line{stroke:rgba(230,194,122,.62);stroke-width:2.2;stroke-linecap:round;}
+.starmap-svg .sm-tickdot{fill:rgba(230,194,122,.72);}
+.starmap-svg .sm-tickdot.dim{fill:rgba(196,226,240,.42);}
+.starmap-svg .sm-jewel{stroke:rgba(190,225,240,.45);stroke-width:1.8;transition:stroke .4s ease;}
+.starmap-svg .sm-shine{fill:none;stroke:rgba(235,248,255,.26);stroke-width:3.4;stroke-linecap:round;}
+.starmap-svg .sm-spark{fill:rgba(208,233,244,.72);}
+.starmap-svg .sm-spark-diag{opacity:0;}
+.starmap-svg .sm-core{fill:rgba(214,238,248,.72);}
+
+/* 켜진 별(lit): 황금빛 보석 + 8각 별빛 + 다층 헤일로 + 은은한 반짝임 */
+.starmap-svg .sm-halo-wide{opacity:.55;}
+.starmap-svg .sm-star.on .sm-ring-b{stroke:#f7d38b;stroke-width:2.8;}
+.starmap-svg .sm-star.on .sm-ring-b.in{stroke:rgba(255,232,170,.58);}
+.starmap-svg .sm-star.on .sm-tick line{stroke:#ffe6ad;}
+.starmap-svg .sm-star.on .sm-tickdot{fill:#ffe9b5;}
+.starmap-svg .sm-star.on .sm-tickdot.dim{fill:rgba(255,233,181,.75);}
+.starmap-svg .sm-star.on .sm-jewel{stroke:#fff0c4;stroke-width:2.4;}
+.starmap-svg .sm-star.on .sm-shine{stroke:rgba(255,255,255,.62);}
+.starmap-svg .sm-star.on .sm-spark{fill:#fffdf3;filter:drop-shadow(0 0 3px rgba(255,220,140,.9));animation:smTwinkle 3.8s ease-in-out infinite;}
+.starmap-svg .sm-star.on .sm-spark-diag{opacity:.94;fill:#ffeab5;filter:none;}
+.starmap-svg .sm-star.on .sm-core{fill:#fffef7;}
+.starmap-svg .sm-star.on .sm-halo{opacity:.9;animation:smBreath 3.8s ease-in-out infinite;}
+.starmap-svg .sm-star:focus-visible .sm-ring-b{stroke:#fff3cf;stroke-width:3.4;}
+.starmap-svg .sm-star:nth-child(2) .sm-halo,.starmap-svg .sm-star:nth-child(2) .sm-spark{animation-delay:-.9s;}
+.starmap-svg .sm-star:nth-child(3) .sm-halo,.starmap-svg .sm-star:nth-child(3) .sm-spark{animation-delay:-1.9s;}
+.starmap-svg .sm-star:nth-child(4) .sm-halo,.starmap-svg .sm-star:nth-child(4) .sm-spark{animation-delay:-2.8s;}
+.starmap-svg .sm-star:nth-child(5) .sm-halo,.starmap-svg .sm-star:nth-child(5) .sm-spark{animation-delay:-1.4s;}
+
+/* 테마 이름표 — 다크 네이비 유리 칩 + 황동 금테 (켜지면 금빛 양피지 틴트) */
+.sm-labels{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.sm-chip{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;padding:1px 7px 2px;border-radius:999px;white-space:nowrap;font-size:10px;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:#c7dce5;background:rgba(6,20,33,.80);border:1px solid rgba(230,194,122,.42);box-shadow:0 2px 6px rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.6);}
+.sm-chip-num{font-family:var(--font-display);font-weight:900;font-size:.94em;color:#e6c27a;letter-spacing:.02em;}
+.sm-chip-dot{color:rgba(230,194,122,.78);font-weight:900;}
+.sm-chip.on{color:#ffe9b8;background:rgba(36,25,8,.82);border-color:rgba(247,211,139,.92);box-shadow:0 0 10px rgba(255,205,120,.30),0 2px 6px rgba(0,0,0,.4);}
+.sm-chip.on .sm-chip-num{color:#fff3cf;}
+.sm-chip.on .sm-chip-dot{color:#f6cf7c;}
+@media(max-width:359px){ .sm-chip{font-size:9px;padding:1px 5px;} }
+@media(min-width:640px){ .sm-chip{font-size:12px;padding:2px 9px 3px;gap:5px;} }
+@media(min-width:960px){ .sm-chip{font-size:13px;} }
+
+.sm-caption{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--shell-ink-2);text-align:center;}
+.starmap.full{border-color:rgba(242,197,107,.66);box-shadow:0 0 0 1px rgba(242,197,107,.24),0 0 26px rgba(242,197,107,.22),0 10px 30px rgba(0,0,0,.32),inset 0 0 34px rgba(242,197,107,.14);}
+.starmap.full .sm-msg{color:#ffe6ad;}
+.starmap.full .sm-glowbg{opacity:1;}
+.starmap.full .sm-rose path{fill:rgba(242,197,107,.10);stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-rose-ring{stroke:rgba(242,197,107,.40);}
+.starmap.full .sm-seed .sm-seed-body{fill:rgba(242,197,107,.10);stroke:rgba(242,197,107,.55);}
+.starmap.full .sm-seed .sm-seed-core{stroke:rgba(242,197,107,.55);}
+.starmap.full .sm-seed .sm-seed-leaf{fill:rgba(242,197,107,.14);stroke:rgba(242,197,107,.55);}
+.starmap.full .sm-seed .sm-seed-dot{fill:#f6cf7c;}
+.starmap.full .sm-hub{fill:#f6cf7c;}
+.starmap.full .sm-halo-wide{opacity:.85;}
+@keyframes smBreath{0%,100%{opacity:.62;}50%{opacity:1;}}
+@keyframes smTwinkle{0%,100%{opacity:.62;}50%{opacity:1;}}
+
+/* 별 터치/클릭 → 해당 테마 카드 안내: 금빛 플래시 */
+.theme-card.sm-flash{border-color:#f6cf7c;animation:smCardFlash 1.6s ease-out;}
+@keyframes smCardFlash{0%{box-shadow:0 0 0 0 rgba(246,207,124,.75),0 0 22px rgba(246,207,124,.55);}100%{box-shadow:0 0 0 12px rgba(246,207,124,0),0 0 0 rgba(246,207,124,0);}}
+@media(max-width:380px){ .sm-caption{font-size:12px;} }
