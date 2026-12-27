@@ -1,5 +1,5 @@
 /* 「안개바람」 고정 엔진 (테마 중립) — 데이터 기반 D&D/게임북 엔진
-   구조: 테마 선택 → 표지 → 모험 지도 → 관문 게임북(가변 7비트) → 엔딩 카드 → 여정 기록 / 거점 의뢰소
+   구조: 테마 선택 → 표지 → 항해도 → 관문 게임북(가변 7비트) → 엔딩 카드 → 여정 기록 / 거점 의뢰소
    · 테마 데이터는 window.ANGAE_THEMES[slot] (angae.theme-pack/v1)에서 Lazy-Load된다. 이 파일은 특정 테마를 모른다.
    · mount(pack)이 G=pack · IT=pack.items · GR=pack.graph · IMG=pack.images를 바인딩한다.
    · 이야기 원문 문장은 무수정, 규칙 층(배지·확률·효과)만 이 엔진이 덧붙인다.
@@ -237,12 +237,15 @@
       '<div class="chance-bar"><i style="width:' + p + '%"></i></div></div>';
   }
   function isNarrow() { return !!(window.matchMedia && window.matchMedia('(max-width: 959px)').matches); }
+  function isShortScreen() { return !!(window.matchMedia && window.matchMedia('(max-width: 959px) and (max-height: 640px)').matches); }
   function rollMs() { return reduceMotion() ? 60 : 800 + Math.floor(Math.random() * 140); } /* 0.80~0.94초 */
 
   /* ────────────────────────────── 화면 라우터 ────────────────────────────── */
   var curScreen = 'lobby';
+  var recordReturn = 'map'; /* 여정 기록 뒤로가기 — 기록에 들어오기 직전 화면 */
   function show(name) {
     if (!G && name !== 'lobby') name = 'lobby';
+    if (name === 'record' && curScreen !== 'record') recordReturn = curScreen;
     curScreen = name;
     ['lobby', 'cover', 'map', 'story', 'record', 'mapshop'].forEach(function (n) {
       var el = $('#scr-' + n); if (el) el.hidden = n !== name;
@@ -256,6 +259,13 @@
     if (name === 'record') renderRecord();
     if (name === 'mapshop') renderMapshop();
     window.scrollTo(0, 0);
+  }
+  /* 진행 중인 관문(S.run)이 아직 중간 — 지도에서 이탈해도 그대로 이어서 걷는다 */
+  function runActive() {
+    var r = S && S.run;
+    if (!r || !r.gateNo || S.cleared[r.gateNo - 1] || r.bad) return false;
+    var g = gate(r.gateNo);
+    return r.step < (g.rhythm ? g.rhythm.length : 7);
   }
   $$('.tabbar .tab').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -272,6 +282,71 @@
   $('#btn-settings').addEventListener('click', function () { if (G) openSettings(); });
 
   /* ────────────────────────────── 테마 선택(로비 · 성좌 1) ────────────────────────────── */
+  /* 제1성좌 〈나침반의 별〉 실시간 성좌 SVG 미니맵 — 5개 별(01→02→03→04→05)이 나침반·별자리 선으로 이어진다.
+     · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
+     · 5/5 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음) */
+  var STAR_POS = [[44, 122], [102, 62], [180, 104], [252, 60], [318, 100]];
+  function starMapHtml(c, items) {
+    var P = (window.ANGAE && ANGAE.profile) ? ANGAE.profile() : null;
+    var n = items.length; if (!n) return '';
+    var on = items.map(function (t) { var ts = P && P.themes && P.themes[String(t.slot)]; return !!(ts && ts.cleared); });
+    var lit = on.filter(Boolean).length;
+    var full = lit === n;
+    var pos = items.map(function (_, i) { return STAR_POS[i] || [Math.round(360 / (n + 1) * (i + 1)), 90 + ((i % 2) ? -28 : 24)]; });
+    var cx = 180, cy = 92, i;
+    var svg = '<svg class="starmap-svg" viewBox="0 0 360 176" role="img" aria-label="' + esc(c.name + ' — 별 ' + n + '개 중 ' + lit + '개가 켜졌어요') + '">';
+    svg += '<defs>' +
+      '<radialGradient id="smStarOn" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".42" stop-color="#f8d281"/><stop offset="1" stop-color="#d98f2d"/></radialGradient>' +
+      '<radialGradient id="smStarOff" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#2c6072"/><stop offset="1" stop-color="#0d2b36"/></radialGradient>' +
+      '<radialGradient id="smHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset=".55" stop-color="#f6c56b" stop-opacity=".28"/><stop offset="1" stop-color="#f6c56b" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="smGlowBg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6c56b" stop-opacity=".34"/><stop offset=".6" stop-color="#f6c56b" stop-opacity=".11"/><stop offset="1" stop-color="#f6c56b" stop-opacity="0"/></radialGradient>' +
+      '</defs>';
+    var bgStars = [[22, 36, 1.3], [64, 22, 1], [132, 28, 1.2], [214, 24, 1], [286, 38, 1.2], [338, 52, 1], [16, 86, 1], [90, 112, 1], [342, 142, 1.1], [270, 152, 1], [128, 152, 1.1], [210, 158, 1]];
+    svg += '<g class="sm-bgstars" aria-hidden="true">' + bgStars.map(function (s) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '"/>'; }).join('') + '</g>';
+    svg += '<g class="sm-compass" aria-hidden="true">';
+    svg += '<circle class="sm-glowbg" cx="' + cx + '" cy="' + cy + '" r="94" fill="url(#smGlowBg)"/>';
+    svg += '<circle class="sm-ring" cx="' + cx + '" cy="' + cy + '" r="66"/><circle class="sm-ring in" cx="' + cx + '" cy="' + cy + '" r="56"/>';
+    var ticks = '';
+    for (i = 0; i < 36; i++) {
+      var ang = i * 10 * Math.PI / 180;
+      var r1 = (i % 9 === 0) ? 66 : 70, r2 = 74;
+      ticks += '<line x1="' + (cx + Math.sin(ang) * r1).toFixed(1) + '" y1="' + (cy - Math.cos(ang) * r1).toFixed(1) + '" x2="' + (cx + Math.sin(ang) * r2).toFixed(1) + '" y2="' + (cy - Math.cos(ang) * r2).toFixed(1) + '"/>';
+    }
+    svg += '<g class="sm-ticks">' + ticks + '</g>';
+    var rose = '';
+    [0, 45, 90, 135, 180, 225, 270, 315].forEach(function (deg) {
+      var a = deg * Math.PI / 180, L = (deg % 90 === 0) ? 44 : 30, t = 9;
+      var px = cx + Math.sin(a) * L, py = cy - Math.cos(a) * L;
+      var sx = Math.sin(a + Math.PI / 2) * t, sy = -Math.cos(a + Math.PI / 2) * t;
+      rose += '<path d="M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L' + (cx + sx).toFixed(1) + ' ' + (cy + sy).toFixed(1) + ' L' + (cx - sx).toFixed(1) + ' ' + (cy - sy).toFixed(1) + ' Z"/>';
+    });
+    svg += '<g class="sm-rose">' + rose + '</g><circle class="sm-hub" cx="' + cx + '" cy="' + cy + '" r="5"/>';
+    svg += '<text class="sm-n" x="' + cx + '" y="' + (cy - 68) + '">N</text></g>';
+    svg += '<g class="sm-segs" aria-hidden="true">';
+    for (i = 0; i < n - 1; i++) {
+      var a2 = pos[i], b2 = pos[i + 1], segOn = on[i] && on[i + 1];
+      svg += '<line class="sm-seg-glow' + (segOn ? ' on' : '') + '" x1="' + a2[0] + '" y1="' + a2[1] + '" x2="' + b2[0] + '" y2="' + b2[1] + '"/>';
+      svg += '<line class="sm-seg' + (segOn ? ' on' : '') + '" x1="' + a2[0] + '" y1="' + a2[1] + '" x2="' + b2[0] + '" y2="' + b2[1] + '"/>';
+    }
+    svg += '</g>';
+    var nodes = '', labels = '';
+    items.forEach(function (t, k) {
+      var p = pos[k], isOn = on[k];
+      nodes += '<g class="sm-star' + (isOn ? ' on' : '') + '" data-slot="' + esc(t.slot) + '">';
+      if (isOn) nodes += '<circle class="sm-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="26" fill="url(#smHalo)"/>';
+      nodes += '<circle class="sm-node" cx="' + p[0] + '" cy="' + p[1] + '" r="14.5" fill="url(#' + (isOn ? 'smStarOn' : 'smStarOff') + ')"/>';
+      nodes += '<text class="sm-num" x="' + p[0] + '" y="' + (p[1] + 3.8) + '">' + esc(t.slot) + '</text></g>';
+      var ly = p[1] + ((k === 1 || k === 3) ? -22 : 30);
+      labels += '<text class="sm-lbl' + (isOn ? ' on' : '') + '" x="' + p[0] + '" y="' + ly + '">' + esc(t.label) + '</text>';
+    });
+    svg += '<g class="sm-nodes">' + nodes + '</g><g class="sm-labels" aria-hidden="true">' + labels + '</g></svg>';
+    var msg = full ? '제1성좌 완성 — 나침반의 별이 모두 깨어났어요 ✦' : (lit === 0 ? '테마를 완주하면 별이 하나씩 켜져요' : '별 ' + lit + '개가 켜졌어요 — 다음 별을 이어 가요');
+    var h = '<div class="card starmap' + (full ? ' full' : '') + '" data-lit="' + lit + '" data-total="' + n + '">';
+    h += '<div class="section-h"><h3><span class="sm-star-glyph" aria-hidden="true">✦</span>' + esc(c.name) + '</h3><span class="n sm-count">별 <b>' + lit + '</b> / ' + n + '</span></div>';
+    h += svg;
+    h += '<div class="sm-caption"><span class="sm-msg">' + esc(msg) + '</span>' + (full ? '<span class="chip gold sm">제1성좌 점등</span>' : '') + '</div></div>';
+    return h;
+  }
   function renderLobby() {
     var el = $('#scr-lobby'); if (!el) return;
     var A = window.ANGAE || {};
@@ -284,6 +359,7 @@
       var items = list.filter(function (t) { return c.id == null || t.constellation === c.id; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
       if (!items.length) return;
       var openN = items.filter(function (t) { return t.enabled !== false; }).length;
+      h += starMapHtml(c, items);
       h += '<div class="card"><div class="section-h"><h3>' + esc(c.name) + '</h3><span class="n">' + (c.state === 'open' ? '열린 테마 ' + openN + ' / ' + items.length : '준비 중') + '</span></div>';
       h += '<div class="lobby-grid">';
       items.forEach(function (t) {
@@ -407,7 +483,7 @@
       });
   }
 
-  /* ────────────────────────────── 별빛 항해도 2.0 (지도 렌더 공용) ────────────────────────────── */
+  /* ────────────────────────────── 별빛 항해도 (지도 렌더 공용) ────────────────────────────── */
   function mapMarkup(opts) {
     opts = opts || {};
     var big = !!opts.big;
@@ -445,6 +521,9 @@
       var cls = 'pin gate-pin ' + (done ? 'done' : (no === ng ? 'avail' : 'locked'));
       if (S.run && S.run.gateNo === no && !done) cls += ' current';
       var p = gate(no).map;
+      if (p[1] / h > 0.80) cls += ' lab-up'; /* 아래쪽 핀은 이름표를 위로 띄워 잘림 방지 */
+      if (p[0] / w < 0.17) cls += ' lab-l'; /* 왼쪽 끝 핀은 이름표를 오른쪽으로 정렬 */
+      else if (p[0] / w > 0.83) cls += ' lab-r';
       pins += '<button type="button" class="' + cls + '" data-gate="' + no + '" style="left:' + (p[0] / w * 100).toFixed(2) + '%;top:' + (p[1] / h * 100).toFixed(2) + '%" aria-label="' + no + '관문 ' + esc(g.place) + '">' +
         '<span class="num">' + no + '</span><span class="plabel">' + esc(g.place) + '</span></button>';
     });
@@ -452,13 +531,15 @@
       if (!S.cleared[br.after - 1]) return; /* 앞 관문을 지나야 보인다 */
       var st = S.branches[br.id];
       var cls = 'pin branch ' + (st ? (st.ok ? 'done' : 'tried') : 'avail');
+      if (br.y / h > 0.80) cls += ' lab-up';
+      if (br.x / w < 0.17) cls += ' lab-l'; else if (br.x / w > 0.83) cls += ' lab-r';
       var ic = br.kind === 'risk' ? '!' : (br.kind === 'secret' ? '?' : '茶');
       pins += '<button type="button" class="' + cls + '" data-branch="' + br.id + '" style="left:' + (br.x / w * 100).toFixed(2) + '%;top:' + (br.y / h * 100).toFixed(2) + '%" aria-label="' + esc(br.name) + '">' +
         '<span class="pico">' + ic + '</span><span class="plabel">' + esc(br.name) + '</span></button>';
     });
     /* 거점 의뢰소 핀 (없는 테마는 mapshop === null → 숨김) */
     if (MS) {
-      pins += '<button type="button" class="pin branch ' + (S.themeCleared ? 'avail' : 'locked') + '" data-mapshop="1" style="left:' + (msp[0] / w * 100).toFixed(2) + '%;top:' + (msp[1] / h * 100).toFixed(2) + '%" aria-label="' + esc(MS.name) + '">' +
+      pins += '<button type="button" class="pin branch ' + (S.themeCleared ? 'avail' : 'locked') + (msp[1] / h > 0.80 ? ' lab-up' : '') + '" data-mapshop="1" style="left:' + (msp[0] / w * 100).toFixed(2) + '%;top:' + (msp[1] / h * 100).toFixed(2) + '%" aria-label="' + esc(MS.name) + '">' +
         '<span class="pico">' + (S.themeCleared ? '店' : '?') + '</span><span class="plabel">' + esc(MS.name) + '</span></button>';
     }
 
@@ -475,8 +556,16 @@
   function renderMap() {
     var el = $('#scr-map');
     var ng = nextGateNo();
+    var active = runActive();
+    var runGate = active ? gate(S.run.gateNo) : null;
+    var runPh = active ? runGate.rhythm[Math.min(S.run.step, runGate.rhythm.length - 1)] : '';
     var html = '';
-    html += '<div class="card"><div class="section-h"><h3>별빛 항해도 2.0</h3><span class="n">관문 ' + clearedCount() + ' / 10 완주</span></div>';
+    if (active) {
+      html += '<div class="card inprog"><div class="section-h"><h3>진행 중 — ' + pad2(S.run.gateNo) + '. ' + esc(runGate.place) + '</h3><span class="n">' + esc(runPh) + ' · ' + Math.min(S.run.step + 1, runGate.rhythm.length) + ' / ' + runGate.rhythm.length + '</span></div>' +
+        '<div class="card-sub">항해도를 잠깐 봐도 걷던 길(선택·단서·주사위)이 그대로 남아 있어요. 이어서 걸어가거나, 처음부터 다시 시작할 수 있어요.</div>' +
+        '<div class="btn-row" style="margin-top:8px"><button class="btn primary" type="button" id="map-resume">이어서 하기 →</button><button class="btn" type="button" id="map-restart-gate">처음부터 다시</button></div></div>';
+    }
+    html += '<div class="card"><div class="section-h"><h3>별빛 항해도</h3><span class="n">관문 ' + clearedCount() + ' / 10 완주</span></div>';
     html += '<div class="card-sub" style="margin-bottom:8px">관문을 마칠 때마다 선택한 길이 금빛 선으로 남고, 위험·비밀 거점은 앞 관문을 지나면 안개가 걷혀요.</div>';
     html += mapMarkup({ big: true });
     html += '<div class="map-legend" style="margin-top:8px"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길(점선)</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험 거점(!)</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀 거점(?)</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>';
@@ -484,7 +573,7 @@
     html += '</div>';
 
     if (S.themeCleared && S.themeEnding) {
-      html += '<div class="card soft"><div class="card-title">' + esc(G.meta.chapterLabel + ' 대결말') + ' — ' + esc(S.themeEnding.title) + '</div><div class="card-sub">' + esc(S.themeEnding.summary) + '</div>' +
+      html += '<div class="card soft"><div class="card-title">' + esc(G.meta.chapterLabel + ' 대결말') + ' — ' + endingTitleHtml(S.themeEnding.title, true) + '</div><div class="card-sub">' + esc(S.themeEnding.summary) + '</div>' +
         '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button class="btn primary" type="button" id="map-goto-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') +
         '<button class="btn" type="button" id="map-goto-revoyage">재항해</button><button class="btn" type="button" id="map-goto-record">여정 기록</button></div></div>';
     }
@@ -494,24 +583,35 @@
     G.gates.forEach(function (g) {
       var no = g.no, done = S.cleared[no - 1], res = S.results[no];
       var avail = (no === ng);
-      var cls = 'gate-row ' + (done ? 'done' : (avail ? 'avail' : 'locked'));
+      var inRun = active && S.run.gateNo === no;
+      var cls = 'gate-row ' + (done ? 'done' : (avail ? 'avail' : 'locked')) + (inRun ? ' inprog' : '');
       var tierHtml = '';
       if (done && res) {
         tierHtml = '<span class="tierdots">' + ['normal', 'hidden', 'quirky', 'special'].map(function (t) { return '<i class="tierdot on ' + t + '" title="' + t + '"></i>'; }).join('') + '</span>';
       } else if (!done) {
         tierHtml = '<span class="tierdots">' + ['normal', 'hidden', 'quirky', 'special'].map(function (t) { return '<i class="tierdot ' + t + '"></i>'; }).join('') + '</span>';
       }
+      var subState = done ? (res ? '완료 — ' + esc(endingTitlePlain(res.title)) : '완료') : (inRun ? '진행 중 — ' + esc(runPh) + ' ' + Math.min(S.run.step + 1, g.rhythm.length) + '/' + g.rhythm.length : (avail ? '도전 가능' : '앞 관문을 지나야 열려요'));
       html += '<button type="button" class="' + cls + '" data-gate="' + no + '" ' + ((!done && !avail) ? 'disabled' : '') + '>' +
         '<span class="gnum">' + pad2(no) + '</span>' +
         '<span><span class="gname">' + esc(g.place) + ' <small style="font-weight:600;color:var(--shell-muted)">《' + esc(g.title) + '》</small></span>' +
-        '<span class="gsub" style="display:block">' + esc(g.keeper.name) + ' · ' + esc(g.souvenir.name) + ' · ' + (done ? (res ? '완료 — ' + esc(res.title) : '완료') : (avail ? '도전 가능' : '앞 관문을 지나야 열려요')) + '</span></span>' +
-        '<span class="gright">' + tierHtml + (avail ? '<span class="chip gold sm">도전하기 →</span>' : '') + '</span></button>';
+        '<span class="gsub" style="display:block">' + esc(g.keeper.name) + ' · ' + esc(g.souvenir.name) + ' · ' + subState + '</span></span>' +
+        '<span class="gright">' + tierHtml + (inRun ? '<span class="chip gold sm">이어서 하기 →</span>' : (avail ? '<span class="chip gold sm">도전하기 →</span>' : '')) + '</span></button>';
     });
     html += '</div>';
     el.innerHTML = html;
 
     bindMapPins(el, function (no) { onGatePin(no); });
     $$('.gate-row[data-gate]', el).forEach(function (b) { b.addEventListener('click', function () { if (!b.disabled) onGatePin(+b.dataset.gate); }); });
+    var rsm = $('#map-resume', el); if (rsm) rsm.addEventListener('click', function () { audioPlay('click'); show('story'); });
+    var rrs = $('#map-restart-gate', el); if (rrs) rrs.addEventListener('click', function () {
+      var no = S.run.gateNo;
+      openModal('<div class="modal-h"><h3>' + pad2(no) + '. ' + esc(gate(no).place) + ' 처음부터 다시</h3><button class="btn small" data-close="1">닫기</button></div>' +
+        '<p class="narr">이 관문을 <b>처음부터 다시</b> 걸을까요? 이 관문에서 모은 선택·단서·주사위 기록이 새로 시작돼요.</p>' +
+        '<div class="btn-row"><button class="btn primary" id="m-gate-restart">처음부터 다시 걷기</button><button class="btn" data-close="1">취소</button></div>', function (m) {
+          $('#m-gate-restart', m).addEventListener('click', function () { closeModal(); enterGate(no, true); });
+        });
+    });
     $('#map-btn-record', el).addEventListener('click', function () { show('record'); });
     var mbm = $('#map-btn-mapshop', el); if (mbm) mbm.addEventListener('click', function () { show('mapshop'); });
     $('#map-btn-cover', el).addEventListener('click', function () { show('cover'); });
@@ -523,13 +623,15 @@
   function onGatePin(no) {
     var g = gate(no), done = S.cleared[no - 1], res = S.results[no];
     var ng = nextGateNo();
+    if (runActive() && S.run.gateNo === no) { show('story'); return; } /* 진행 중인 관문은 처음부터가 아니라 이어서 */
     if (done) {
       var e = g.endings.filter(function (x) { return res && x.id === res.endingId; })[0] || g.endings[0];
       openModal('<div class="modal-h"><h3>' + no + '. ' + esc(g.place) + '</h3><button class="btn small" data-close="1">닫기</button></div>' +
-        '<div class="ending-card ' + esc(res ? res.tier : 'normal') + '"><span class="ending-tier tier-' + esc(res ? res.tier : 'normal') + '">' + tierLabel(res ? res.tier : 'normal') + '</span>' +
-        '<div class="ending-title">' + esc(res ? res.title : e.title) + '</div><div class="ending-sum">' + storyHtml(e.summary) + '</div></div>' +
+        '<div class="ending-card ' + esc(res ? res.tier : 'normal') + '"><div class="ending-top"><span class="ending-tier tier-' + esc(res ? res.tier : 'normal') + '">' + tierLabel(res ? res.tier : 'normal') + '</span>' +
+        (endingTitleParts(res ? res.title : e.title).chip ? '<span class="ending-prefix">✦ ' + esc(endingTitleParts(res ? res.title : e.title).chip) + '</span>' : '') + '</div>' +
+        '<div class="ending-title">' + esc(endingTitlePlain(res ? res.title : e.title)) + '</div><div class="ending-sum">' + storyHtml(e.summary) + '</div></div>' +
         '<div class="card-sub">기념품 · ' + esc(g.souvenir.name) + ' · 문지기 ' + esc(g.keeper.name) + '</div>' +
-        '<div class="btn-row"><button class="btn" id="m-replay" data-close="1">이 관문 다시 걸어보기</button><button class="btn primary" data-close="1">지도로</button></div>', function (m) {
+        '<div class="btn-row"><button class="btn" id="m-replay" data-close="1">이 관문 다시 걸어보기</button><button class="btn primary" data-close="1">항해도로</button></div>', function (m) {
           $('#m-replay', m).addEventListener('click', function () { closeModal(); enterGate(no, true); });
         });
       return;
@@ -650,10 +752,9 @@
     } else {
       S.branches[br.id] = { ok: false };
       var f = br.fail;
-      if (f.wound) { addWound(); }
+      if (f.wound || roll.fumble) { addWound(); } /* 풍덩이어도 상처는 1칸만 */
       if (f.lantern) addLantern(f.lantern);
       if (f.hp) addHp(f.hp);
-      if (roll.fumble) { addWound(); }
     }
     save();
   }
@@ -675,10 +776,9 @@
       if (br.success.hp) effs += '<span class="eff gain">체력 +' + br.success.hp + '</span>';
       if (roll.crit) effs += '<span class="eff clue">별빛 한 점 · 보너스 단서</span>';
     } else {
-      if (br.fail.wound) effs += '<span class="eff loss">상처 +1칸</span>';
+      if (br.fail.wound || roll.fumble) effs += '<span class="eff loss">' + (roll.fumble ? '주사위 1 · 풍덩! 상처 +1칸' : '상처 +1칸') + '</span>';
       if (br.fail.lantern) effs += '<span class="eff loss">등불 ' + br.fail.lantern + '</span>';
       if (br.fail.hp) effs += '<span class="eff loss">체력 ' + br.fail.hp + '</span>';
-      if (roll.fumble) effs += '<span class="eff loss">풍덩! 상처 +1칸</span>';
     }
     return '<div class="roll-result ' + (ok ? 'great' : 'mishap') + (roll.fresh ? (' fx-' + (ok ? (roll.crit ? 'crit' : 'ok') : (roll.fumble ? 'fumble' : 'no'))) : '') + '"><div class="dice-row"><div class="die' + (roll.fresh ? ' landed' : '') + '" aria-hidden="true">' + dieFace(roll.d) + '</div><div><div class="out-main ' + (ok ? 'ok' : 'no') + '">' + (ok ? (roll.crit ? '별빛이 번뜩! 성공!' : '성공!') : (roll.fumble ? '풍덩! 상처 1칸' : '아쉬워요')) + '</div><div class="dice-sub">주사위 ' + roll.d + '</div>' +
       (roll.crit ? '<span class="badge crit">6 · 별빛 한 점</span>' : '') + (roll.fumble ? '<span class="badge fumble">1 · 풍덩!</span>' : '') + '</div></div>' +
@@ -700,6 +800,7 @@
     var g = gate(no);
     S.run = {
       gateNo: no, step: 0, replay: !!replay, choiceKey: null, first: null, firstMod: 0, b1Page: 0, b6Page: 0,
+      b1Pages: null, forkPage: 0, forkPages: null, endPage: 0, endPages: null,
       duel: null, duelBonus: 0, factPass: false, lanternBurn: false, lanternUsed: false,
       fork: null, mirror: null, memoryGate: false, bias: null, ending: null, bad: null, rewardsApplied: false
     };
@@ -727,19 +828,115 @@
   function actionHint(g, ph, r) {
     if (r.bad || ph === 'B7' || ph === 'DONE') return '';
     if (ph === 'B1') return '선택지를 탭해 주세요';
-    if (ph === 'B3') return (r.duel && r.duel.done) ? '' : '정답을 골라 주세요';
+    if (ph === 'B3') return (r.duel && r.duel.done) ? '' : ((isShortScreen() && r.duel ? ('결투 ' + (r.duel.idx + 1) + ' / ' + r.duel.qs.length + ' · ') : '') + '정답을 골라 주세요');
     if (ph === 'B5') return '어느 길로 갈까요?';
     if (ph === 'B6') return '마음에 드는 답을 골라 주세요';
     return '';
   }
   /* 주 액션(주사위 굴리기·계속·다음 문항 등)을 뷰포트 하단 고정 액션 바(#story-actionbar)로 옮긴다 */
-  function mountActionBar(el, hint) {
+  function mountActionBar(el, hint, pgInfo) {
     var bar = $('#story-actionbar', el); if (!bar) return;
-    $$('#story-scroll .btn.primary', el).forEach(function (b) { b.classList.add('block'); bar.appendChild(b); });
+    $$('#story-scroll .btn.primary', el).forEach(function (b) {
+      if (b.offsetParent === null) return;   /* 쪽 나눔으로 숨긴 블록 안의 주 버튼은 옮기지 않는다 */
+      b.classList.add('block'); bar.appendChild(b);
+    });
     if (!bar.children.length) {
       bar.classList.add('hint');
-      bar.innerHTML = '<span class="actionbar-hint">' + esc(hint || '') + '</span>';
+      bar.innerHTML = '<span class="actionbar-hint">' + esc((pgInfo ? pgInfo.label + ' · ' : '') + (hint || '')) + '</span>';
+    } else if (pgInfo) {
+      var sp = document.createElement('span'); sp.className = 'actionbar-hint pager-hint'; sp.textContent = pgInfo.label;
+      bar.insertBefore(sp, bar.firstChild);
     }
+  }
+
+  /* ── 좁은 화면(폰): 내용이 한 화면(패널)을 넘으면 블록 단위로 쪽을 나눈다(실측 기반 · 스크롤 0 유지) ──
+     · B1 성택지(열린 기억의 문 긴 문장 포함) · B5 갈림 선택지 · 엔딩 카드(10관문 대결말 등)
+     · 쪽 상태는 S.run에 저장 · 넘칠 때만 동작하고, 마지막 쪽에서 원래 주 버튼이 나타난다 */
+  function packBlockPages(heights, gap, avail) {
+    var pages = [], cur = [], used = 0;
+    for (var i = 0; i < heights.length; i++) {
+      var need = heights[i] + (cur.length ? gap : 0);
+      if (cur.length && used + need > avail) { pages.push(cur); cur = []; used = 0; need = heights[i]; }
+      cur.push(i); used += need;
+    }
+    if (cur.length) pages.push(cur);
+    return pages;
+  }
+  function storyPaginate(el, g, ph) {
+    if (!isNarrow()) return null;
+    var r = S.run; if (!r) return null;
+    var sc = $('#story-scroll', el); if (!sc) return null;
+    var ending = (ph === 'B7' || ph === 'DONE' || r.step >= g.rhythm.length);
+    var conf = null;
+    if (ph === 'B1') {
+      if ((r.b1Page || 0) < 2) return null;
+      var ch = $('.choices', sc); if (!ch) return null;
+      conf = { list: ch, pagesKey: 'b1Pages', pageKey: 'b1Page', base: 2, hideOnLater: [] };
+    } else if (ph === 'B5' && !r.fork) {
+      var ch5 = $('.choices', sc); if (!ch5) return null;
+      conf = { list: ch5, pagesKey: 'forkPages', pageKey: 'forkPage', base: 0, hideOnLater: [$('.fork-head', sc)] };
+    } else if (ph === 'B3' && r.duel && !r.duel.done && !r.duel.answered) {
+      /* 결투 문항(아주 좁고 짧은 화면): 위기 대사·질문·보기를 낱개 블록으로 쪽 나눔 */
+      var qb = [];
+      Array.prototype.slice.call(sc.children).forEach(function (c) {
+        if (c.classList && c.classList.contains('qcard')) {
+          Array.prototype.slice.call(c.children).forEach(function (cc) {
+            if (cc.classList && (cc.classList.contains('qopts') || cc.classList.contains('qox'))) {
+              Array.prototype.slice.call(cc.children).forEach(function (o) { qb.push(o); });
+            } else if (cc.classList && cc.classList.contains('btn-row')) { /* 주 버튼 줄은 빼고 */ }
+            else qb.push(cc);
+          });
+        } else if (c.classList && c.classList.contains('beat-tag')) { /* 장식 */ }
+        else qb.push(c);
+      });
+      if (qb.length < 2) return null;
+      var hasCrisis = !!(qb[0] && qb[0].classList && qb[0].classList.contains('crisis'));
+      conf = { list: sc, blocks: qb, pagesKey: 'b3Pages', pageKey: 'b3Page', base: 0, hideOnLater: [], slack: 4, firstAlone: hasCrisis };
+    } else if (ending && !r.bad) {
+      conf = { list: sc, pagesKey: 'endPages', pageKey: 'endPage', base: 0, hideOnLater: [] };
+    } else return null;
+    var prims = $$('#story-scroll .btn.primary', el);
+    prims.forEach(function (b) { b.style.display = 'none'; }); /* 주 버튼은 액션 바가 받으므로 쪽 높이 계산에서 뺌 */
+    var blocks = (conf.blocks || Array.prototype.slice.call(conf.list.children)).filter(function (c) { return c.getClientRects().length > 0; });
+    var pages = r[conf.pagesKey];
+    if (!pages) {
+      if (blocks.length < 2 || sc.scrollHeight <= sc.clientHeight + 1) { prims.forEach(function (b) { b.style.display = ''; }); return null; }
+      var avail = sc.clientHeight;
+      var gap = parseFloat(getComputedStyle(conf.list).rowGap) || 0;
+      var top = 0;
+      if (conf.list !== sc) top = Math.max(0, Math.round(conf.list.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop));
+      var heights = blocks.map(function (b) { return b.getBoundingClientRect().height; });
+      var pageAvail = Math.max(140, avail - top - (conf.slack || 0));
+      if (conf.firstAlone) {
+        /* 위기 대사는 첫 쪽에 혼자 — 다음 쪽부터 질문+보기 (질문·보기가 한 화면에 함께 보이도록) */
+        var restPg = packBlockPages(heights.slice(1), gap, pageAvail).map(function (pg) { return pg.map(function (n) { return n + 1; }); });
+        pages = [[0]].concat(restPg);
+      } else {
+        pages = packBlockPages(heights, gap, pageAvail);
+      }
+      if (pages.length < 2) { prims.forEach(function (b) { b.style.display = ''; }); return null; }
+      r[conf.pagesKey] = pages; save();
+    }
+    var total = pages.length;
+    var idx = clamp((r[conf.pageKey] || 0) - conf.base, 0, total - 1);
+    r[conf.pageKey] = idx + conf.base;
+    var cur = pages[idx];
+    prims.forEach(function (b) { b.style.display = ''; });
+    blocks.forEach(function (b, i) { if (cur.indexOf(i) < 0) b.style.display = 'none'; });
+    if (idx > 0) (conf.hideOnLater || []).forEach(function (h) { if (h) h.style.display = 'none'; });
+    prims.forEach(function (b) { if (!b.getClientRects().length) b.style.display = 'none'; });
+    if (idx < total - 1) {
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'btn primary block'; more.id = 'page-more';
+      more.textContent = '다음 →';
+      sc.appendChild(more);
+    }
+    var label;
+    if (ph === 'B1') label = '선택지 ' + (idx + 1) + ' / ' + total;
+    else if (ph === 'B5') label = '갈림 길 ' + (idx + 1) + ' / ' + total;
+    else if (ph === 'B3') label = '질문 ' + (idx + 1) + ' / ' + total;
+    else label = '결말 카드 ' + (idx + 1) + ' / ' + total;
+    return { label: label, page: idx, total: total };
   }
 
   function renderStory() {
@@ -750,16 +947,18 @@
     var view = g.view || [50, 50, 1.6];
     var ph = (r.bad ? 'BAD' : (r.step >= g.rhythm.length ? 'DONE' : phase()));
     var html = '<div class="stage">';
-    html += '<div class="stage-art" style="background-size:' + (view[2] * 100) + '% auto;background-position:' + view[0] + '% ' + view[1] + '%"></div>';
+    html += '<div class="stage-art" data-vx="' + view[0] + '" data-vy="' + view[1] + '" data-vz="' + view[2] + '" style="background-position:' + view[0] + '% ' + view[1] + '%"></div>';
     html += '<div class="stage-top"><div class="stage-toprow"><div class="gate-tag">' + pad2(g.no) + ' · ' + esc(g.place) + '<small>《' + esc(g.title) + '》</small></div>' +
-      '<button type="button" class="mini-chip" id="story-sheetmap">항해도</button>' +
-      '<button type="button" class="mini-chip" id="hud-back" title="모험 지도로">지도</button></div>' + hudHtml(g) + '</div>';
+      '<button type="button" class="mini-chip" id="story-sheetmap" title="별빛 항해도를 펼쳐 보기">항해도 펼치기</button>' +
+      '<button type="button" class="mini-chip" id="hud-back" title="항해도 화면으로" aria-label="항해도 화면으로">항해도로</button></div>' + hudHtml(g) + '</div>';
     html += '<div class="stage-show"><div class="keeper"><span class="keeper-box imgbox-host">' + imgBox(g.keeper.img, 'keeper-box', g.keeper.short) + '</span><span class="keeper-name">' + esc(g.keeper.name) + '</span></div></div>';
     html += '<div class="panel" id="story-panel"><div class="panel-scroll" id="story-scroll">' + beatHtml(g, ph) + '</div></div>';
     html += '<div class="actionbar" id="story-actionbar"></div>';
     html += '</div>';
     el.innerHTML = html;
-    mountActionBar(el, actionHint(g, ph, r));
+    applyStageArt(el);
+    var pgInfo = storyPaginate(el, g, ph);
+    mountActionBar(el, actionHint(g, ph, r), pgInfo);
 
     var sm = $('#story-sheetmap', el); if (sm) sm.addEventListener('click', openSheetMap);
     var hb = $('#hud-back', el); if (hb) hb.addEventListener('click', function () { show('map'); });
@@ -771,6 +970,23 @@
     }
   }
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  /* 배경 아트 — view[2] 줌 배율을 쓰되, 무대 높이를 덮을 만큼(표지 1672×941 비율) 항상 키운다.
+     (390×844 폰에서 zoom 1.6~2.4가 화면 높이보다 작어 생기던 상단 빈 띠 해소 · 데스크톱은 원래 줌 그대로) */
+  var STAGE_COVER_R = 941 / 1672;
+  function applyStageArt(el) {
+    var art = el.querySelector('.stage-art'); if (!art) return;
+    var zx = parseFloat(art.dataset.vz) || 1.6;
+    var zoom = zx * 100;
+    var w = art.clientWidth, h = art.clientHeight;
+    if (w > 0 && h > 0) {
+      var need = (h / w) / STAGE_COVER_R * 100;
+      if (need > zoom) zoom = need;
+    }
+    art.style.backgroundSize = zoom.toFixed(2) + '% auto';
+  }
+  window.addEventListener('resize', function () {
+    if (curScreen === 'story' && S && S.run) { var el = $('#scr-story'); if (el) applyStageArt(el); }
+  });
 
   function beatTag(txt) { return '<div class="beat-tag"><i></i>' + esc(txt) + '</div>'; }
   function effHtml(effs) { return '<div class="effects">' + effs.join('') + '</div>'; }
@@ -841,18 +1057,18 @@
         : '<span class="badge safe">안전 · 자동</span><span class="badge">단서 +1</span><span class="badge">다음 주사위 +1</span>';
     }
     if (c.key === 'B') {
-      out += narrow ? '<span class="badge safe">안전</span><span class="badge">신뢰 +1 · 단서 +1</span><span class="badge mem">거울 힌트</span>'
-        : '<span class="badge safe">안전 · 자동</span><span class="badge">신뢰 +1</span><span class="badge">단서 +1</span><span class="badge mem">마음 거울 힌트</span>';
+      out += narrow ? '<span class="badge safe">안전</span><span class="badge">단서 +1</span><span class="badge mem">거울 힌트</span>'
+        : '<span class="badge safe">안전 · 자동</span><span class="badge">단서 +1</span><span class="badge mem">마음 거울 힌트</span>';
     }
     if (c.key === 'C') {
       var bonus = 1 + companionBonus() + (g.rhythm.indexOf('B3') < g.rhythm.indexOf('B2') ? (r.duelBonus || 0) : 0) - woundPenalty() + 0;
       var tgt = g.b5Target;
-      out += narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +2 · 등불 +1</span>'
-        : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +2 · 등불 +1</span>';
+      out += narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 단서 +1 · 신뢰 +1 · 다음 주사위 +1</span>'
+        : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(tgt, bonus) + '%</span><span class="badge risk">실패 체력 −1</span><span class="badge">성공 신뢰 +1 · 단서 +1 · 다음 주사위 +1</span>';
     }
     if (c.key === 'D') {
-      if (S.sheet.clues.length > 0) out += narrow ? '<span class="badge safe">기지</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 신뢰 +1 · 주사위 +1</span>'
-        : '<span class="badge safe">기지 · 자동</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 신뢰 +1 · 다음 주사위 +1</span>';
+      if (S.sheet.clues.length > 0) out += narrow ? '<span class="badge safe">기지</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 다음 주사위 +1</span>'
+        : '<span class="badge safe">기지 · 자동</span><span class="badge risk">단서 1 소비</span><span class="badge">단서 +1 · 다음 주사위 +1</span>';
       else out += '<span class="badge lock">단서가 없어 꺼내 볼 수 없어요</span>';
     }
     return out;
@@ -870,7 +1086,7 @@
     if (!narrow || page === 0) h += '<p class="narr">' + storyHtml(g.narration) + '</p>';
     if (!narrow || page === 1) h += keeperLineHtml(g);
     if (narrow && page < 2) {
-      h += '<div class="pager"><span class="pager-dots"><i class="on"></i><i class="' + (page === 1 ? 'on' : '') + '"></i></span><span class="pager-n">' + (page === 0 ? '첫 장면' : '문지기의 말') + ' · ' + (page + 1) + ' / 3</span></div>';
+      h += '<div class="pager"><span class="pager-dots"><i class="' + (page === 0 ? 'on' : '') + '"></i><i class="' + (page === 1 ? 'on' : '') + '"></i><i></i></span><span class="pager-n">' + (page === 0 ? '첫 장면' : '문지기의 말') + '</span></div>';
       h += '<div class="btn-row"><button type="button" class="btn primary" id="b1-more">계속 ▸</button></div>';
       return h;
     }
@@ -907,8 +1123,8 @@
         return h;
       }
       var effs = r.choiceKey === 'A' ? [eff('clue', '단서 · ' + g.clues.A), eff('gain', '다음 주사위 +1')]
-        : r.choiceKey === 'B' ? [eff('trust', '신뢰 +1'), eff('clue', '단서 · ' + g.clues.B), eff('gain', '마음 거울 힌트')]
-          : [eff('clue', '단서 · ' + g.clues.D), eff('trust', '신뢰 +1'), eff('gain', '다음 주사위 +1')];
+        : r.choiceKey === 'B' ? [eff('clue', '단서 · ' + g.clues.B), eff('gain', '마음 거울 힌트')]
+          : [eff('clue', '단서 · ' + g.clues.D), eff('gain', '다음 주사위 +1')];
       h += '<div class="dice-box"><div class="auto-out">' + (r.choiceKey === 'D' ? '기지 · 단서 1 소비 → 바로 성공' : '주사위 없이 바로 이어져요') + '</div>' + effHtml(effs) + '<div class="btn-row"><button class="btn primary" id="b2-auto">결과 보기</button></div></div>';
       return h;
     }
@@ -965,13 +1181,13 @@
       addClue('g' + g.no + '_A', g.clues.A); r.firstMod = 1;
       effs = [eff('clue', '단서 · ' + g.clues.A), eff('gain', '다음 주사위 +1')];
     } else if (k === 'B') {
-      addClue('g' + g.no + '_B', g.clues.B); addTrust(1);
-      effs = [eff('trust', '신뢰 +1'), eff('clue', '단서 · ' + g.clues.B)];
+      addClue('g' + g.no + '_B', g.clues.B);
+      effs = [eff('clue', '단서 · ' + g.clues.B)];
       effs.push(eff('gain', '마음 거울 힌트 · ' + g.mirror.hiddenTags.join('·') + ' 쪽에 마음이 닿아요'));
     } else if (k === 'D') {
       spendClue();
-      addClue('g' + g.no + '_D', g.clues.D); addTrust(1); r.firstMod = 1;
-      effs = [eff('loss', '단서 1 소비'), eff('clue', '단서 · ' + g.clues.D), eff('trust', '신뢰 +1'), eff('gain', '다음 주사위 +1')];
+      addClue('g' + g.no + '_D', g.clues.D); r.firstMod = 1;
+      effs = [eff('loss', '단서 1 소비'), eff('clue', '단서 · ' + g.clues.D), eff('gain', '다음 주사위 +1')];
     }
     r.first = { resolved: true, key: k, ok: true, text: c.result, effs: effs, note: '' };
     afterEffectCheck();
@@ -992,8 +1208,8 @@
     var effs = [], note = '';
     var c = g.choices.filter(function (x) { return x.key === 'C'; })[0];
     if (success) {
-      addClue('g' + g.no + '_C', g.clues.C); addTrust(2); addLantern(1); r.firstMod = 1;
-      effs.push(eff('clue', '단서 · ' + g.clues.C), eff('trust', '신뢰 +2'), eff('gain', '등불 +1'), eff('gain', '다음 주사위 +1'));
+      addClue('g' + g.no + '_C', g.clues.C); addTrust(1); r.firstMod = 1;
+      effs.push(eff('clue', '단서 · ' + g.clues.C), eff('trust', '신뢰 +1'), eff('gain', '다음 주사위 +1'));
       if (crit) { if (S.sheet.trust < 5) { addTrust(1); effs.push(eff('trust', '주사위 6 · 별빛 한 점 — 신뢰 +1')); } else { addClue('starlight_dot_first_' + g.no, '별빛 한 점'); effs.push(eff('clue', '주사위 6 · 별빛 한 점 — 보너스 단서')); } }
     } else {
       addHp(-1); addClue('g' + g.no + '_F', g.clues.F);
@@ -1013,26 +1229,65 @@
 
   /* ── B3 교양 상식 결투 ── */
   function subjectLabel(s) { return s || '교양 상식'; }
+  /* 테마 연관 분야 가중치 — FACT.meta.themeTopics[themeNo] · {primary:[분야…], weight:0.65}
+     · 한 결투 n문항 중 약 65%(기대값 n×weight · 확률적 반올림)는 primary 분야, 나머지 35%는 다양한 비연관 교양
+     · 객관식 70% · OX 30% 비율과 중복 회피(S.asked)는 그대로 유지 */
+  function factThemeBind() {
+    var tt = FACT && FACT.meta && FACT.meta.themeTopics;
+    var no = G && G.meta ? (G.meta.slot || G.meta.themeNo) : null;
+    var t = tt && no ? tt[String(no)] : null;
+    if (!t || !Array.isArray(t.primary) || !t.primary.length) return null;
+    return { primary: t.primary, weight: (typeof t.weight === 'number' ? t.weight : 0.65) };
+  }
   function pickDuelQuestions(g, n) {
-    function takeFrom(pool, k) {
+    var bind = factThemeBind();
+    function isPri(q) { return !!bind && bind.primary.indexOf(q.topic) >= 0; }
+    var all = FACT.q;
+    var mcAll = all.filter(function (q) { return q.t === 'MC'; });
+    var oxAll = all.filter(function (q) { return q.t === 'OX'; });
+    var mcPri = bind ? mcAll.filter(isPri) : mcAll;
+    var oxPri = bind ? oxAll.filter(isPri) : oxAll;
+    var mcGen = bind ? mcAll.filter(function (q) { return !isPri(q); }) : [];
+    var oxGen = bind ? oxAll.filter(function (q) { return !isPri(q); }) : [];
+    var pickedIds = [];
+    function take(pool, k) {
       if (k <= 0) return [];
-      var fresh = pool.filter(function (q) { return S.asked.indexOf(q.i) < 0; });
-      if (fresh.length < k) fresh = pool.slice();
+      var cand = pool.filter(function (q) { return pickedIds.indexOf(q.i) < 0; });
+      var fresh = cand.filter(function (q) { return S.asked.indexOf(q.i) < 0; });
+      if (fresh.length < k) { var rest = cand.filter(function (q) { return fresh.indexOf(q) < 0; }); shuffle(rest); fresh = fresh.concat(rest); }
       shuffle(fresh);
       return fresh.slice(0, k);
     }
-    var mcPool = FACT.q.filter(function (q) { return q.t === 'MC'; });
-    var oxPool = FACT.q.filter(function (q) { return q.t === 'OX'; });
     /* 한 결투의 OX 수: 기대값 = n × 0.30 (객관식 70% · OX 30%) · 최소 1문항은 객관식 */
     var oxCount = Math.floor(n * 0.30 + Math.random());
-    oxCount = Math.min(oxCount, n - 1, oxPool.length);
+    oxCount = Math.min(oxCount, n - 1, oxAll.length);
     oxCount = Math.max(0, oxCount);
-    var picks = takeFrom(oxPool, oxCount).concat(takeFrom(mcPool, n - oxCount));
+    /* 문항별 (유형 × 분야) 배정 — 주제는 기대값 n×weight */
+    var i, types = [], cls = [];
+    for (i = 0; i < n; i++) { types.push(i < oxCount ? 'OX' : 'MC'); cls.push('G'); }
+    shuffle(types);
+    if (bind) {
+      var exp = n * bind.weight, base = Math.floor(exp);
+      var wantPri = Math.min(n, base + (Math.random() < (exp - base) ? 1 : 0));
+      var flags = []; for (i = 0; i < n; i++) flags.push(i < wantPri ? 'P' : 'G');
+      shuffle(flags); cls = flags;
+    }
+    var picks = [];
+    for (i = 0; i < n; i++) {
+      var kind = types[i], pri = cls[i] === 'P';
+      var orders;
+      if (kind === 'OX') orders = pri ? [oxPri, oxGen, mcPri, mcGen, oxAll] : [oxGen, oxPri, mcGen, mcAll, oxAll];
+      else orders = pri ? [mcPri, mcGen, oxPri, oxGen, mcAll] : [mcGen, mcPri, oxGen, oxPri, mcAll];
+      var got = null;
+      for (var j = 0; j < orders.length && !got; j++) { var r = take(orders[j] || [], 1); if (r.length) got = r[0]; }
+      if (!got) { var r2 = take(all, 1); got = r2[0]; }
+      if (got) { pickedIds.push(got.i); picks.push(got); }
+    }
     shuffle(picks);
     return picks.map(function (q) {
       S.asked.push(q.i);
       if (S.asked.length > 200) S.asked = S.asked.slice(-200);
-      var rec = { bank: 'fact', i: q.i, s: q.s, ut: q.ut, d: q.d, vb: q.vb, t: q.t, q: q.q, a: q.a, e: q.e, src: q.s };
+      var rec = { bank: 'fact', i: q.i, s: q.s, ut: q.ut, d: q.d, vb: q.vb, t: q.t, q: q.q, a: q.a, e: q.e, src: q.s, topic: q.topic };
       if (q.t === 'MC') rec.o = q.o.slice();
       return rec;
     });
@@ -1058,8 +1313,20 @@
       }).join('') + '</span><span class="chip sm">' + (du.idx + 1) + ' / ' + du.qs.length + '</span>' +
         '<span class="chip sm gold">' + esc(subjectLabel(q.s)) + '</span>' +
         '<span class="chip sm sub">' + esc(q.ut || '') + '</span>' +
-        '<span class="chip sm">' + esc(q.d || '') + (q.t === 'OX' ? ' · O/X' : ' · 객관식') + '</span></div>';
-      h += '<div class="qcard"><div class="qtext">' + fmtMathHtml(q.q) + '</div>';
+        '<span class="chip sm dtype">' + esc(q.d || '') + (q.t === 'OX' ? ' · O/X' : ' · 객관식') + '</span></div>';
+      h += '<div class="qcard' + (du.answered ? ' answered' : '') + '"><div class="qtext">' + fmtMathHtml(q.q) + '</div>';
+      if (du.answered && isShortScreen()) {
+        /* 320×568 등 아주 짧은 화면: 보기 4개를 다시 그리는 대신 정답·내 선택 두 줄로 압축해 한 화면에 */
+        var okt = du.results[du.idx];
+        var ansTxt = function (ix) { return q.t === 'MC' ? ('ABCD'[ix] + '. ' + q.o[ix]) : (ix === 'O' ? '○ 맞아요' : '× 아니에요'); };
+        h += '<div class="ansrow">' + (okt ? '' : '<div class="ans-line wrong"><b>내 선택</b> ' + fmtMathHtml(ansTxt(du.picked)) + '</div>') +
+          '<div class="ans-line correct"><b>정답</b> ' + fmtMathHtml(ansTxt(q.a)) + '</div></div>' +
+          '<div class="verdict ' + (okt ? 'ok' : 'no') + '"><div class="vh">' + (okt ? '정답이에요!' : '아쉬워요 — 해설을 보고 넘어가요') + '</div>' +
+          '<div class="exp">' + fmtMathHtml(q.e) + '</div>' +
+          '<div class="src">출처 · ' + esc(q.src) + (q.ut ? ' · ' + esc(q.ut) : '') + '</div></div>' +
+          '<div class="btn-row"><button type="button" class="btn primary" id="q-next">' + (du.idx + 1 < du.qs.length ? '다음 문항 →' : '결투 결과 보기 →') + '</button></div></div>';
+        return h;
+      }
       if (q.t === 'MC') {
         h += '<div class="qopts">' + q.o.map(function (o, i) {
           var cls = 'qopt'; if (du.answered) { if (i === q.a) cls += ' correct'; else if (i === du.picked) cls += ' wrong'; }
@@ -1084,7 +1351,7 @@
     /* 결투 종료 */
     var n = du.qs.length, c = du.correct, perfect = c === n, pass = c >= n - 1;
     var effs = [];
-    if (perfect) { effs.push(eff('gain', '다음 주사위 든든 ↑↑'), eff('clue', '단서 · 결투에서 얻은 통찰'), eff('trust', '신뢰 +1')); }
+    if (perfect) { effs.push(eff('gain', '다음 주사위 든든 ↑↑'), eff('clue', '단서 · 결투에서 얻은 통찰')); }
     else if (pass) { effs.push(eff('', '통과 — 보너스 없음')); }
     else { effs.push(eff('loss', '등불 −1'), eff('', '우회 전개 (Fail-Forward)')); }
     h += '<div class="qcard"><div class="qmeta"><span class="chip gold">' + c + ' / ' + n + ' 정답</span>' + (perfect ? '<span class="chip teal">완벽한 결투!</span>' : (pass ? '<span class="chip">아슬아슬 통과</span>' : '<span class="chip red">우회 전개</span>')) + '</div>';
@@ -1097,6 +1364,7 @@
     var q = du.qs[du.idx];
     var ok = q.t === 'MC' ? (picked === q.a) : (picked === q.a);
     du.picked = picked; du.answered = true; du.results[du.idx] = ok; if (ok) du.correct++;
+    S.run.b3Pages = null; S.run.b3Page = 0;
     S.dex.answered = (S.dex.answered || 0) + 1; if (ok) S.dex.correct = (S.dex.correct || 0) + 1;
     if (!ok) {
       S.wrong.push({ id: q.i, bank: q.bank, gate: g.no, q: q.q, a: q.a, t: q.t, o: q.o || null, e: q.e, src: q.src, ut: q.ut, std: q.std });
@@ -1108,10 +1376,10 @@
   function nextDuel(g) {
     var du = S.run.duel;
     if (!du.answered) return;
-    if (du.idx + 1 < du.qs.length) { du.idx++; du.picked = null; du.answered = false; save(); renderStory(); return; }
+    if (du.idx + 1 < du.qs.length) { du.idx++; du.picked = null; du.answered = false; S.run.b3Pages = null; S.run.b3Page = 0; save(); renderStory(); return; }
     du.done = true;
     var n = du.qs.length, c = du.correct, perfect = c === n, pass = c >= n - 1;
-    if (perfect) { S.run.duelBonus = 2; S.run.factPass = true; addClue('g' + g.no + '_duel', '결투에서 얻은 통찰'); addTrust(1); }
+    if (perfect) { S.run.duelBonus = 2; S.run.factPass = true; addClue('g' + g.no + '_duel', '결투에서 얻은 통찰'); }
     else if (!pass) { S.run.factPass = false; addLantern(-1); }
     else { S.run.duelBonus = 0; S.run.factPass = false; }
     afterEffectCheck(); save(); renderStory();
@@ -1144,7 +1412,7 @@
       h += '<div class="choices">';
       g.fork.forEach(function (f, i) {
         var badges = '';
-        if (f.dice) badges = (narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(g.b5Target, bonus) + '%</span>' : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(g.b5Target, bonus) + '%</span>') + '<span class="badge risk">실패 상처 · 성공 신뢰 +1</span>';
+        if (f.dice) badges = (narrow ? '<span class="badge dice">주사위 내기 ' + pSuccess(g.b5Target, bonus) + '%</span>' : '<span class="badge dice">주사위 내기 · 성공 ' + pSuccess(g.b5Target, bonus) + '%</span>') + '<span class="badge risk">실패 상처 1칸</span><span class="badge">성공 신뢰 +1 · 단서 +1 · 등불 +1</span>';
         else badges = '<span class="badge safe">안전 · 자동</span>' + (forkSafeEffect(f) === 'trust' ? '<span class="badge">신뢰 +1</span>' : '<span class="badge">단서 +1</span>');
         h += '<button type="button" class="choice" data-fork="' + i + '"><span class="key">' + (i + 1) + '</span><span><span class="ctext">' + storyHtml(f.label) + '</span><span class="cbadges">' + badges + '</span></span></button>';
       });
@@ -1160,7 +1428,10 @@
     }
     var effs = [];
     if (r.fork.dice) {
-      if (r.fork.success) { effs.push(eff('trust', '신뢰 +1')); if (r.fork.crit) effs.push(eff('clue', '주사위 6 · 별빛 한 점 — 보너스 단서')); }
+      if (r.fork.success) {
+        effs.push(eff('trust', '신뢰 +1'), eff('clue', '단서 · ' + (R.memoLabel || '메모') + ' (' + g.place + ' 갈림길)'), eff('gain', '등불 +1'));
+        if (r.fork.crit) effs.push(eff(r.fork.critTrust ? 'trust' : 'clue', r.fork.critTrust ? '주사위 6 · 별빛 한 점 — 신뢰 +1' : '주사위 6 · 별빛 한 점 — 보너스 단서'));
+      }
       else { effs.push(eff('loss', r.fork.fumble ? '주사위 1 · 풍덩! 상처 1칸' : '실패 — 상처 1칸')); }
     } else {
       effs.push(r.fork.effKind === 'trust' ? eff('trust', '신뢰 +1') : eff('clue', '단서 · ' + (R.memoLabel || '메모') + ' (' + f.mark + ')'));
@@ -1202,9 +1473,13 @@
       var d = 1 + Math.floor(Math.random() * 6);
       var total = d + bonus, fumble = d === 1, crit = d === 6, success = !fumble && total >= g.b5Target;
       var f = g.fork[r.fork.idx];
-      if (success) { addTrust(1); if (crit) { if (S.sheet.trust < 5) addTrust(1); else addClue('starlight_dot_fork_' + g.no, '별빛 한 점'); } }
-      else { var w = addWound(); if (fumble) w = addWound() || w; r.forkWound = w; }
-      r.fork.rolled = true; r.fork.d = d; r.fork.bonus = bonus; r.fork.total = total; r.fork.success = success; r.fork.fumble = fumble; r.fork.crit = crit;
+      var critTrust = false;
+      if (success) {
+        addTrust(1); addClue('g' + g.no + '_forkDice', (R.memoLabel || '메모') + ' (' + g.place + ' 갈림길)'); addLantern(1);
+        if (crit) { if (S.sheet.trust < 5) { addTrust(1); critTrust = true; } else addClue('starlight_dot_fork_' + g.no, '별빛 한 점'); }
+      }
+      else { var w = addWound(); r.forkWound = w; } /* 풍덩이어도 상처는 1칸만 */
+      r.fork.rolled = true; r.fork.d = d; r.fork.bonus = bonus; r.fork.total = total; r.fork.success = success; r.fork.fumble = fumble; r.fork.crit = crit; r.fork.critTrust = critTrust;
       r.fork.text = success ? f.success : f.fail; r.fork.route = success ? 'high' : 'low';
       if (success) { r.firstMod = 0; r.duelBonus = 0; r.lanternBurn = false; }
       r.fx = { where: 'fork', ok: success, crit: crit, fumble: fumble };
@@ -1226,13 +1501,34 @@
   }
 
   /* ── B6 마음 거울 (V5) ── */
+  /* 관문 상황·태그와 더 가까운 V5 카드 후보를 우선한다 — 태그 일치(2점) + 상황 발문 낱말 겹침(4점) */
+  function v5Score(q, g) {
+    var tags = (g.mirror.hiddenTags || []).concat(g.mirror.specialTags || []);
+    var tg = 0;
+    (q.tg || []).forEach(function (t) { if (tags.indexOf(t) >= 0) tg += 1; });
+    var text = (g.mirror.question || '') + ' ' + (g.mirror.situation || '');
+    var toks = text.match(/[가-힐]{2,}/g) || [];
+    var hit = 0;
+    toks.forEach(function (w) {
+      var root = w;
+      if (w.length >= 3 && '이가은는을를에의도만과와로서니면다요까'.indexOf(w.charAt(w.length - 1)) >= 0) root = w.slice(0, -1);
+      if (root.length >= 2 && (q.q.indexOf(root) >= 0 || (q.o || []).join(' ').indexOf(root) >= 0)) hit += 1;
+    });
+    return tg * 2 + hit * 4;
+  }
   function pickV5(g) {
     var tags = g.mirror.hiddenTags.concat(g.mirror.specialTags);
     var pool = V5.q.filter(function (q) { return q.tg.some(function (t) { return tags.indexOf(t) >= 0; }); });
+    if (!pool.length) pool = V5.q.slice();
     var fresh = pool.filter(function (q) { return S.asked.indexOf('v5:' + q.i) < 0; });
     if (fresh.length === 0) { fresh = pool; }
-    shuffle(fresh);
-    return fresh[0];
+    var scored = fresh.map(function (q) { return { q: q, s: v5Score(q, g) }; }).sort(function (a, b) { return b.s - a.s; });
+    var top = scored[0].s;
+    var shortlist = scored.filter(function (x) { return x.s >= Math.max(1, top - 2); });
+    if (shortlist.length < 4) shortlist = scored.slice(0, Math.min(14, scored.length));
+    if (shortlist.length > 14) shortlist = shortlist.slice(0, 14);
+    shuffle(shortlist);
+    return shortlist[0].q;
   }
   function b6Html(g) {
     var r = S.run;
@@ -1240,18 +1536,23 @@
     var m = r.mirror, q = m.q;
     var narrow = isNarrow();
     var h = beatTag('B6 · 마음 거울');
+    var ctx = '<div class="mirror-ctx"><span class="mirror-ctx-k">관문의 한 줄 성찰</span><span class="mirror-ctx-q">' + esc(g.mirror.question) + '</span></div>';
+    var cardHead = '<div class="mirror-card-h"><span class="mirror-card-k">✦ 마음 거울 카드</span><span class="mirror-card-note">정답은 없어요 — 방금 장면에 비춰 본 내 마음에 더 가까운 쪽을 골라 봐</span></div>';
+    var short = isShortScreen();
     if (m.picked !== null) {
       var reply = g.mirror.replies[m.bias] || '';
       var biasLabel = { hidden: '숨은 마음 (히든 성향)', special: '뜨거운 마음 (특별 성향)', normal: '차분한 마음 (일반 성향)' }[m.bias];
-      h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
-      h += '<div class="v5opt picked v5-chosen"><span class="n">' + (m.picked + 1) + '</span><span>' + fmtMathHtml(q.o[m.picked]) + '</span></div>';
+      if (!short) h += ctx; /* 아주 짧은 화면에서는 성찰 줄을 생략해 한 화면 유지 */
+      var cardHeadP = '<div class="mirror-card-h"><span class="mirror-card-k">✦ 마음 거울 카드</span></div>';
+      h += '<div class="mirror-card picked">' + (short ? cardHeadP : cardHead) + '<div class="v5q">' + fmtMathHtml(q.q) + '</div>' +
+        '<div class="v5opt picked v5-chosen"><span class="n">' + (m.picked + 1) + '</span><span>' + fmtMathHtml(q.o[m.picked]) + '</span></div></div>';
       h += '<div class="verdict ok"><div class="vh">고른 마음의 결 · ' + esc(m.tag) + ' — ' + esc(biasLabel) + '</div>' +
         '<div class="exp">' + storyHtml(q.e) + '</div>' +
         '<div class="quote">' + storyHtml(g.keeperLine.speaker + ': ' + reply) + '</div></div>';
       h += '<div class="btn-row"><button type="button" class="btn primary" id="b6-next">마음 거울 닫기 →</button></div>';
       return h;
     }
-    /* 모바일: 상황 → 문제+선택지 2장으로 나눠 한 화면에 */
+    /* 모바일: 상황 → 마음 거울 카드 2장으로 나눠 한 화면에 */
     var page = narrow ? (r.b6Page || 0) : 1;
     if (page === 0) {
       h += '<p class="narr">' + storyHtml(g.mirror.situation) + '</p>';
@@ -1260,13 +1561,28 @@
       h += '<div class="btn-row"><button type="button" class="btn primary" id="b6-more">계속 ▸</button></div>';
       return h;
     }
-    if (narrow) h += '<div class="mirror-q">' + esc(g.mirror.question) + '</div>';
+    /* 아주 짧은 화면(320×568): 보기를 앞 2개 → 남은 3개로 쪽 나눔 */
+    if (short) {
+      var from = page === 1 ? 0 : 2, to = page === 1 ? 2 : q.o.length;
+      h += '<div class="mirror-card">' + cardHead + '<div class="v5q">' + fmtMathHtml(q.q) + '</div>' +
+        '<div class="v5opts">' + q.o.slice(from, to).map(function (o, k) {
+          var i = from + k;
+          return '<button type="button" class="v5opt" data-v5="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + fmtMathHtml(o) + '</span></button>';
+        }).join('') + '</div></div>';
+      if (to < q.o.length) {
+        h += '<div class="pager"><span class="pager-n">마음 거울 카드 · 보기 1 / 2</span></div><div class="btn-row"><button type="button" class="btn primary" id="b6-opt-more">보기 더 보기 ▸</button></div>';
+      } else {
+        h += '<div class="pager"><span class="pager-n">마음 거울 카드 · 보기 2 / 2</span></div>';
+      }
+      return h;
+    }
+    if (narrow) h += ctx;
     else h += '<p class="narr">' + storyHtml(g.mirror.situation) + '</p><div class="mirror-q">' + esc(g.mirror.question) + '</div>';
-    h += '<div class="line"><span class="who">마음 거울 문항</span><span class="v5q">' + fmtMathHtml(q.q) + '</span></div>';
-    h += '<div class="v5opts">' + q.o.map(function (o, i) {
-      var cls = 'v5opt' + (m.picked === i ? ' picked' : '');
-      return '<button type="button" class="' + cls + '" data-v5="' + i + '" ' + (m.picked !== null ? 'disabled' : '') + '><span class="n">' + (i + 1) + '</span><span>' + fmtMathHtml(o) + '</span></button>';
-    }).join('') + '</div>';
+    h += '<div class="mirror-card">' + cardHead + '<div class="v5q">' + fmtMathHtml(q.q) + '</div>' +
+      '<div class="v5opts">' + q.o.map(function (o, i) {
+        var cls = 'v5opt' + (m.picked === i ? ' picked' : '');
+        return '<button type="button" class="' + cls + '" data-v5="' + i + '" ' + (m.picked !== null ? 'disabled' : '') + '><span class="n">' + (i + 1) + '</span><span>' + fmtMathHtml(o) + '</span></button>';
+      }).join('') + '</div></div>';
     return h;
   }
   function chooseV5(g, idx) {
@@ -1311,7 +1627,7 @@
       var newItem = addItem(g.souvenir.id);
       (e.grantFlags || []).forEach(addFlag);
       if (e.tier === 'special') addTrust(1);
-      if (g.no <= 9 && (e.tier === 'special' || S.sheet.trust >= 3)) {
+      if (g.no <= 9 && (e.tier === 'special' || S.sheet.trust >= 4)) {
         if (S.sheet.companions.indexOf(g.no) < 0) S.sheet.companions.push(g.no);
       }
       if (g.gift) applyGift(g.gift);           /* 팩 데이터 g.gift (01-06: 등대 불빛 · 등불 +1) */
@@ -1320,7 +1636,7 @@
       if (g.no === 10) {
         S.themeCleared = true;
         if (G.meta.worldKey) addFlag(G.meta.worldKey);
-        S.themeEnding = { tier: e.tier, title: e.title.replace(/^\[2장 연결\]\s*/, ''), summary: e.summary, bookLine: e.bookLine, endingId: e.id };
+        S.themeEnding = { tier: e.tier, title: e.title, summary: e.summary, bookLine: e.bookLine, endingId: e.id };
         S.titles = IT.titles.filter(function (t) { return titleEarned(t.key); }).map(function (t) { return t.key; });
         S.mainTitle = (GR.titleRules.filter(function (t) { return titleEarned(t.key); })[0] || GR.titleRules[GR.titleRules.length - 1]).key;
         S.dex.runs = (S.dex.runs || 0) + 1;
@@ -1397,6 +1713,19 @@
   }
   var TIER_LABEL = { normal: '일반 결말', hidden: '숨은 결말', quirky: '엉뚱 결말', special: '특별 결말' };
   function tierLabel(t) { return TIER_LABEL[t] || t; }
+  /* 대결말 제목 접두어([2장 연결] · [제1부 진 엔딩] · [제2부 개방] …) → 제목 본문과 분리해 상단 배지 칩으로 통일 표시 */
+  var ENDING_PREFIX_RX = /^\s*\[([^\]]{1,24})\]\s*/;
+  function endingTitleParts(title) {
+    var t = String(title == null ? '' : title);
+    var m = t.match(ENDING_PREFIX_RX);
+    if (!m) return { chip: '', text: t };
+    return { chip: m[1], text: t.slice(m[0].length) };
+  }
+  function endingTitleHtml(title, bracket) {
+    var p = endingTitleParts(title);
+    return '<span class="ending-prefix' + (bracket ? ' br' : '') + '">' + (bracket ? '✦ ' : '') + esc(p.chip) + '</span><span class="ending-title-text">' + esc(p.text) + '</span>';
+  }
+  function endingTitlePlain(title) { return endingTitleParts(title).text; }
   function endingHtml(g) {
     var r = S.run, e = r.ending;
     if (!e) { finalizeEnding(g); e = r.ending; }
@@ -1407,8 +1736,10 @@
       h += '<div class="climax-art">' + imgBox(cliff, 'climax-art', G.meta.themeNo + '-10 클라이맥스') + '</div>';
     }
     h += '<div class="ending-card ' + esc(e.tier) + '">';
-    h += '<span class="ending-tier tier-' + esc(e.tier) + '">' + tierLabel(e.tier) + (g.no === 10 ? ' · ' + esc(G.meta.chapterLabel) + ' 대결말' : '') + '</span>';
-    h += '<div class="ending-title">' + esc(g.no === 10 ? e.title.replace(/^\[2장 연결\]\s*/, '') : e.title) + '</div>';
+    var ep = endingTitleParts(e.title);
+    h += '<div class="ending-top"><span class="ending-tier tier-' + esc(e.tier) + '">' + tierLabel(e.tier) + (g.no === 10 ? ' · ' + esc(G.meta.chapterLabel) + ' 대결말' : '') + '</span>' +
+      (ep.chip ? '<span class="ending-prefix">✦ ' + esc(ep.chip) + '</span>' : '') + '</div>';
+    h += '<div class="ending-title">' + esc(ep.text) + '</div>';
     h += '<div class="ending-sum">' + storyHtml(e.summary) + '</div>';
     if (e.bookLine) h += '<div class="ending-book">항해일지 · ' + storyHtml(e.bookLine) + '</div>';
     h += '<div class="ending-rewards"><span class="reward-item"><span class="ri">' + imgBox(g.souvenir.img, 'ri', g.souvenir.name.slice(0, 2)) + '</span>기념품 · ' + esc(g.souvenir.name) + '</span>';
@@ -1422,8 +1753,10 @@
 
     if (g.no === 10) {
       var te = S.themeEnding || e;
-      h += '<div class="ending-card ' + esc(te.tier) + '"><span class="ending-tier tier-' + esc(te.tier) + '">' + esc(G.meta.chapterLabel) + ' 대결말 · ' + esc((IT.themeEndings.filter(function (x) { return x.tier === te.tier; })[0] || {}).label || '') + '</span>';
-      h += '<div class="ending-title">' + esc(te.title) + '</div><div class="ending-sum">' + storyHtml(te.summary) + '</div></div>';
+      var tep = endingTitleParts(te.title);
+      h += '<div class="ending-card ' + esc(te.tier) + '"><div class="ending-top"><span class="ending-tier tier-' + esc(te.tier) + '">' + esc(G.meta.chapterLabel) + ' 대결말 · ' + esc((IT.themeEndings.filter(function (x) { return x.tier === te.tier; })[0] || {}).label || '') + '</span>' +
+        (tep.chip ? '<span class="ending-prefix">✦ ' + esc(tep.chip) + '</span>' : '') + '</div>';
+      h += '<div class="ending-title">' + esc(tep.text) + '</div><div class="ending-sum">' + storyHtml(te.summary) + '</div></div>';
       if (S.mainTitle) {
         var mt = IT.titles.filter(function (t) { return t.key === S.mainTitle; })[0];
         h += '<div class="card soft"><div class="card-title">' + esc(cpx.titleWord || '칭호') + ' · ' + esc(mt.label) + '</div><div class="card-sub">' + esc(mt.line) + '</div></div>';
@@ -1440,7 +1773,7 @@
       h += '<div class="btn-row"><button type="button" class="btn primary" id="end-next">다음 관문 — ' + pad2(nx) + ' ' + esc(gate(nx).place) + ' →</button><button type="button" class="btn" id="end-map">항해도로</button></div>';
       if (S.branches['b' + g.no] === undefined) {
         var br = GR.branches.filter(function (b) { return b.after === g.no; })[0];
-        if (br) h += '<div class="dice-sub">떠나기 전에 지도에서 분기 거점 「' + esc(br.name) + '」을 살펴볼 수 있어요 (' + esc(br.needText) + ').</div>';
+        if (br) h += '<div class="dice-sub">떠나기 전에 항해도에서 분기 거점 「' + esc(br.name) + '」을 살펴볼 수 있어요 (' + esc(br.needText) + ').</div>';
       }
     }
     return h;
@@ -1459,6 +1792,13 @@
   /* ── 비트 바인딩 ── */
   function bindBeat(el, g, ph) {
     var r = S.run;
+    var pm = $('#page-more', el); if (pm) pm.addEventListener('click', function () {
+      if (ph === 'B1') r.b1Page = (r.b1Page || 0) + 1;
+      else if (ph === 'B5') r.forkPage = (r.forkPage || 0) + 1;
+      else if (ph === 'B3') r.b3Page = (r.b3Page || 0) + 1;
+      else r.endPage = (r.endPage || 0) + 1;
+      save(); audioPlay('click'); renderStory();
+    });
     if (r.bad) {
       var br = $('#bad-restart', el); if (br) br.addEventListener('click', function () {
         S.sheet.lantern = 2; S.sheet.hp = 2; S.sheet.wounds = []; save(); enterGate(g.no, r.replay);
@@ -1530,6 +1870,7 @@
     }
     if (ph === 'B6') {
       var b6more = $('#b6-more', el); if (b6more) b6more.addEventListener('click', function () { r.b6Page = 1; save(); audioPlay('click'); renderStory(); });
+      var b6om = $('#b6-opt-more', el); if (b6om) b6om.addEventListener('click', function () { r.b6Page = (r.b6Page || 1) + 1; save(); audioPlay('click'); renderStory(); });
       $$('[data-v5]', el).forEach(function (b) { b.addEventListener('click', function () { chooseV5(g, +b.dataset.v5); }); });
       var b6n = $('#b6-next', el); if (b6n) b6n.addEventListener('click', function () { r.step++; save(); renderStory(); });
       return;
@@ -1565,20 +1906,20 @@
   function openCompanionsModal() {
     var list = IT.companions.map(function (c) {
       var got = hasCompanion(c.no);
-      return '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + imgBox(c.img, 'ico', c.name) + '</span><span><span class="nm">' + (got ? esc(c.name) : '???') + '</span><span class="meta" style="display:block">' + (got ? esc(c.full) + ' · ' + esc(c.line) : '신뢰 3↑ 또는 특별 결말로 합류') + '</span></span></div>';
+      return '<div class="dex-cell ' + (got ? 'got' : 'locked') + '"><span class="ico">' + imgBox(c.img, 'ico', c.name) + '</span><span><span class="nm">' + (got ? esc(c.name) : '???') + '</span><span class="meta" style="display:block">' + (got ? esc(c.full) + ' · ' + esc(c.line) : '신뢰 4↑ 또는 특별 결말로 합류') + '</span></span></div>';
     }).join('');
     openModal('<div class="modal-h"><h3>동료 (' + S.sheet.companions.length + ' / ' + IT.companions.length + ')</h3><button class="btn small" data-close="1">닫기</button></div><div class="dex-grid">' + list + '</div><p class="card-sub">' + esc((G.meta.copy && G.meta.copy.companionHint) || ('동료가 함께할수록 주사위 성공 가능성이 높아져요 (최대 ' + (R.start.companionBonusMax || 2) + '명).')) + '</p>');
   }
 
   /* 별빛 항해도 시트 모달 */
   function openSheetMap() {
-    openModal('<div class="modal-h"><h3>별빛 항해도 2.0</h3><button class="btn small" data-close="1">닫기</button></div>' + mapMarkup({ big: false }) +
+    openModal('<div class="modal-h"><h3>별빛 항해도</h3><button class="btn small" data-close="1">닫기</button></div>' + mapMarkup({ big: false }) +
       '<div class="map-legend-bar"><span class="legend-dot"><i style="background:#f2c56b"></i>지나온 길</span><span class="legend-dot"><i style="background:#bfe3ff;opacity:.5"></i>남은 길</span><span class="legend-dot"><i style="background:#ff9b7a"></i>위험(!)</span><span class="legend-dot"><i style="background:#b9a8ff"></i>비밀(?)</span><span class="legend-dot"><i style="background:#8fe0b4"></i>완료</span></div>' +
       '<div id="sheetmap-info" class="card-sub">핀을 눌러 그 관문의 기록을 보세요.</div>', function (m) {
         bindMapPins(m, function (no) {
           var res = S.results[no];
           var info = $('#sheetmap-info', m);
-          info.innerHTML = '<b>' + pad2(no) + ' ' + esc(gate(no).place) + '</b> — ' + (S.cleared[no - 1] ? ('완료 · ' + tierLabel(res ? res.tier : 'normal') + ' · ' + esc(res ? res.title : '')) : (no === nextGateNo() ? '도전 가능' : '아직 닫혀 있어요'));
+          info.innerHTML = '<b>' + pad2(no) + ' ' + esc(gate(no).place) + '</b> — ' + (S.cleared[no - 1] ? ('완료 · ' + tierLabel(res ? res.tier : 'normal') + ' · ' + esc(endingTitlePlain(res ? res.title : ''))) : (no === nextGateNo() ? '도전 가능' : '아직 닫혀 있어요'));
         });
         $$('[data-mapshop]', m).forEach(function (b) { b.addEventListener('click', function () { var MS = GR.mapshop; if (!MS) return; var lk = MS.locked || {}; $('#sheetmap-info', m).innerHTML = S.themeCleared ? '<b>' + esc(MS.name) + '</b> — ' + esc(lk.openLine || '문이 열려 있어요.') : '<b>' + esc(lk.lockedName || MS.name) + '</b> — ' + esc(G.meta.themeNo + '-' + pad2(MS.openAfterGate || 10)) + '을 지나면 문이 열려요.'; }); });
       });
@@ -1590,6 +1931,8 @@
     var h = '';
     var cp = G.meta.copy || {};
     var mt = IT.titles.filter(function (t) { return t.key === S.mainTitle; })[0];
+    var backLbl = { map: '항해도로', story: '게임북으로', cover: '표지로', mapshop: '의뢰소로', lobby: '테마 목록으로' }[recordReturn] || '항해도로';
+    h += '<div class="rec-top"><button type="button" class="btn small" id="record-back">← ' + esc(backLbl) + '</button></div>';
     h += '<div class="card"><div class="section-h"><h3>여정 기록</h3><span class="n">관문 ' + clearedCount() + ' / 10 · 결말 ' + S.dex.endingsSeen.length + ' / ' + IT.endings.length + '</span></div>';
     h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/' + IT.souvenirs.length + '</span><span class="chip">동료 ' + S.sheet.companions.length + '/' + IT.companions.length + '</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">학습 정답 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">' + esc(cp.voyageWord || '여정') + ' ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
 
@@ -1608,7 +1951,7 @@
       h += '<div style="flex:1 1 auto;min-width:0"><div style="font-weight:800;font-size:14px">' + pad2(g.no) + ' ' + esc(g.place) + '</div><div class="dex-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px;gap:6px">';
       g.endings.forEach(function (e) {
         var seen = S.dex.endingsSeen.indexOf(e.id) >= 0;
-        h += '<div class="dex-cell ' + (seen ? 'got' : 'locked') + '" style="min-height:0;padding:8px;background:rgba(255,255,255,.04)"><span><span class="tier-tag tier-' + e.tier + '">' + tierLabel(e.tier) + '</span><span class="nm" style="display:block;font-size:13px">' + (seen ? esc(e.title) : '???') + '</span></span></div>';
+        h += '<div class="dex-cell ' + (seen ? 'got' : 'locked') + '" style="min-height:0;padding:8px;background:rgba(255,255,255,.04)"><span><span class="tier-tag tier-' + e.tier + '">' + tierLabel(e.tier) + '</span><span class="nm" style="display:block;font-size:13px">' + (seen ? endingTitleHtml(e.title) : '???') + '</span></span></div>';
       });
       h += '</div></div></div>';
     });
@@ -1617,7 +1960,7 @@
     h += '<div class="section-h"><h3>' + esc(G.meta.chapterLabel) + ' 대결말 ' + IT.themeEndings.length + '</h3><span class="n">' + (S.themeCleared ? '열림' : esc(G.meta.themeNo + '-' + pad2(10)) + '에서 확정') + '</span></div><div class="dex-grid">';
     IT.themeEndings.forEach(function (e) {
       var seen = S.dex.endingsSeen.indexOf(e.id) >= 0;
-      h += '<div class="dex-cell ' + (seen ? 'got' : 'locked') + '"><span><span class="tier-tag tier-' + e.tier + '">' + tierLabel(e.tier) + '</span><span class="nm" style="display:block">' + (seen ? esc(e.title) : '???') + '</span><span class="meta" style="display:block">' + (seen ? esc(e.bookLine || '') : '조건을 쌓아 열어요') + '</span></span></div>';
+      h += '<div class="dex-cell ' + (seen ? 'got' : 'locked') + '"><span><span class="tier-tag tier-' + e.tier + '">' + tierLabel(e.tier) + '</span><span class="nm" style="display:block">' + (seen ? endingTitleHtml(e.title) : '???') + '</span><span class="meta" style="display:block">' + (seen ? esc(e.bookLine || '') : '조건을 쌓아 열어요') + '</span></span></div>';
     });
     h += '</div>';
 
@@ -1644,6 +1987,7 @@
       }).join('');
     }
     el.innerHTML = h;
+    var rb = $('#record-back', el); if (rb) rb.addEventListener('click', function () { audioPlay('click'); show(recordReturn); });
   }
 
   /* ────────────────────────────── 거점 의뢰소 (팩 데이터 GR.mapshop · null이면 없음) ────────────────────────────── */
@@ -1678,7 +2022,7 @@
     var MS = GR.mapshop;
     if (!MS) {
       el.innerHTML = '<div class="card"><div class="card-title">거점 의뢰소</div><div class="card-sub">이 테마에는 거점 의뢰소가 없어요.</div>' +
-        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">모험 지도로</button></div></div>';
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">항해도로</button></div></div>';
       var gm0 = $('#ms-go-map', el); if (gm0) gm0.addEventListener('click', function () { show('map'); });
       return;
     }
@@ -1687,7 +2031,7 @@
       el.innerHTML = '<div class="card"><div class="card-title">' + esc((MS.kicker || '거점 의뢰소') + ' · 「' + MS.name + '」') + '</div><div class="card-sub">' + esc(lk.place || '') + '</div>' +
         '<div class="mapshop-hero" style="margin-top:10px"><div class="msfg"><h2>' + esc(lk.title || MS.name) + '</h2><div class="sign">' + esc(lk.sign || '') + '</div></div></div>' +
         '<p class="narr" style="margin-top:10px">' + esc(lk.note || '시험 문제 0 · 타이머 0 · 정답/오답 0 — 해도 조각 세 장 중 한 장을 고르면 그 조각이 오늘의 항로가 됩니다.') + '</p>' +
-        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">모험 지도로</button></div></div>';
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">항해도로</button></div></div>';
       var gm = $('#ms-go-map', el); if (gm) gm.addEventListener('click', function () { show('map'); });
       return;
     }
@@ -1720,9 +2064,9 @@
       var cls = 'paper ' + pcls + (clickable ? '' : ' locked');
       h += '<button type="button" class="' + cls + '" data-job="' + (clickable ? b.job : '') + '" ' + (clickable ? '' : 'disabled') + '>' +
         '<span class="pp">' + esc(b.paper) + '</span><span class="pt">' + esc(b.title) + '</span><span class="pm">' + esc(b.pm || note) + '</span>' +
-        '<span class="pstate">' + (clickable ? '톡 — 떼어 가기 →' : (state === 'done' ? '오늘은 마쳤어요' : (state === 'reserved' ? '예약 슬롯' : note))) + '</span></button>';
+        '<span class="pstate">' + (clickable ? '톡 — 떼어 가기 →' : (state === 'done' ? '오늘은 마쳤어요' : (state === 'reserved' ? '준비 중' : note))) + '</span></button>';
     });
-    if (msStampsLeft() <= 0) h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-nextday">시연용 · 내일로 (오늘의 의뢰 도장 새로고침)</button></div>';
+    if (msStampsLeft() <= 0) h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-nextday">다음 날 아침으로 → (오늘의 의뢰 도장 새로고침)</button></div>';
     h += '</div>';
 
     /* 작업대(공작소) · 행상인 · 소문 */
@@ -1733,7 +2077,7 @@
     var need = (MS.magnet && MS.magnet.need) || {};
     var needTxt = MS.fragments.filter(function (f) { return need[f.key]; }).map(function (f) { return f.name + ' ' + need[f.key]; }).join(' · ');
     h += '<div class="card-sub" style="margin-top:6px">대성공이면 공작소 조각을 얻어요. 「' + esc(MS.magnet.name) + '」 = ' + esc(needTxt) + '.</div>';
-    if (S.mapshop.magnet) h += '<div class="chip violet" style="margin-top:8px">완성 · ' + esc(MS.magnet.name) + ' (2층 전시관에 붙일 수 있어요)</div>';
+    if (S.mapshop.magnet) h += '<div class="chip violet" style="margin-top:8px">완성 · ' + esc(MS.magnet.name) + ' — 공작소 진열대에 걸어 두었어요</div>';
     else {
       var canCraft = Object.keys(need).every(function (k) { return (S.mapshop.frags[k] || 0) >= need[k]; });
       h += '<div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="ms-craft" ' + (canCraft ? '' : 'disabled') + '>공작소에서 융합하기</button></div>';
@@ -1741,7 +2085,7 @@
     h += '</div>';
 
     var ped = MS.peddlers[dayIndex() % MS.peddlers.length];
-    h += '<div class="card"><div class="card-title">오늘의 떠돌이 행상인 · ' + esc(ped.name) + '</div><div class="card-sub">아바타 탭 앞마당에 불시 방문한 문지기 행상인 · 제안: ' + esc(ped.offer) + '</div><div class="bubble" style="margin-top:8px">' + esc(ped.line) + '</div></div>';
+    h += '<div class="card"><div class="card-title">오늘의 떠돌이 행상인 · ' + esc(ped.name) + '</div><div class="card-sub">해도 상점에 들른 문지기 행상인 · 제안: ' + esc(ped.offer) + '</div><div class="bubble" style="margin-top:8px">' + esc(ped.line) + '</div></div>';
 
     if (S.mapshop.rumors.length) {
       h += '<div class="card"><div class="card-title">소문 쪽지 (' + S.mapshop.rumors.length + ')</div>' + S.mapshop.rumors.map(function (r) { return '<div class="bubble" style="margin-top:6px">' + esc(r.line) + '</div>'; }).join('') + '</div>';
@@ -1810,7 +2154,7 @@
     $$('[data-mschoice]', el).forEach(function (b) {
       b.addEventListener('click', function () { msChoose(+b.dataset.mschoice); });
     });
-    var nd = $('#ms-nextday', el); if (nd) nd.addEventListener('click', function () { S.mapshop.stampsDate = ''; S.mapshop.stampsUsed = 0; save(); renderMapshop(); toast('내일이 되었어요 — 도장 2칸이 새로 찼어요'); });
+    var nd = $('#ms-nextday', el); if (nd) nd.addEventListener('click', function () { S.mapshop.stampsDate = ''; S.mapshop.stampsUsed = 0; save(); renderMapshop(); toast('다음 날 아침이 밝았어요 — 도장 2칸이 새로 찼어요'); });
     var craft = $('#ms-craft', el); if (craft) craft.addEventListener('click', function () {
       var MS = GR.mapshop, need = (MS.magnet && MS.magnet.need) || {}, keys = Object.keys(need);
       var needTxt = MS.fragments.filter(function (f) { return need[f.key]; }).map(function (f) { return f.name + ' ' + need[f.key]; }).join(' · ');
@@ -1898,7 +2242,7 @@
     branchNeedOk: function (id) { var b = GR.branches.filter(function (x) { return x.id === id; })[0]; return b ? branchNeedOk(b) : false; },
     slotSrc: slotSrc, slotReady: slotReady,
     /* 검증용: 결투가 뽑을 문항 유형만 미리 보기(건수 n) — 상태에는 S.asked 만 쌓인다 */
-    duelPreview: function (n) { return pickDuelQuestions(null, n).map(function (q) { return { t: q.t, s: q.s, d: q.d }; }); }
+    duelPreview: function (n) { return pickDuelQuestions(null, n).map(function (q) { return { t: q.t, s: q.s, d: q.d, topic: q.topic }; }); }
   };
   window.ANGAE_APP = window.ANGAE_ENGINE; /* v0.2 QA 스크립트 호환 */
   boot();
