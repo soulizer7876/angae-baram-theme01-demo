@@ -303,13 +303,14 @@
   /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
      · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
-     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
   /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (천문도 배경 좌표) ── */
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
     constellation_01_compass: 'img/constellations/bg_constellation_01_compass.webp',
     constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp',
-    constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp'
+    constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp',
+    constellation_04_key: 'img/constellations/bg_constellation_04_key.webp'
   };
   /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
   var CONS_BG_MISS = {};
@@ -365,6 +366,23 @@
       hg += '<circle class="sm-hg-grain" cx="' + (cx - 34) + '" cy="' + (cy - 114) + '" r="4.4"/><circle class="sm-hg-grain" cx="' + (cx + 30) + '" cy="' + (cy - 124) + '" r="3.4"/><circle class="sm-hg-grain" cx="' + (cx + 4) + '" cy="' + (cy - 102) + '" r="2.8"/>';
       hg += '</g>';
       return hg;
+    }
+    if (motif === 'key') {
+      /* 열쇠의 별 문양 — 가운데 별 위 둥근 고리(보우: 금선 고리 + 점선 안고리 + 4각 별빛 구슬 + 좌우 장식점)와
+         별 아래로 내려온 황동 자루(칼라 마디 2줄) + 오른쪽 두 칸 이빨(비트) + 작은 별가루.
+         가운데 별의 링(r66)과 이름표 칩이 가운데를 덮으므로, 고리는 별 위 빈 창(cy−116)에, 자루·이빨은 칩 아래(cy+146~+270)에 읽히게 배치했다. */
+      var k = '<g class="sm-key" aria-hidden="true">';
+      k += '<circle class="sm-key-bow" cx="' + cx + '" cy="' + (cy - 116) + '" r="46"/>';
+      k += '<circle class="sm-key-bow-in" cx="' + cx + '" cy="' + (cy - 116) + '" r="23"/>';
+      k += '<path class="sm-key-gem" d="' + spark4Path(cx, cy - 116, 14, 8) + '"/>';
+      k += '<circle class="sm-key-knob" cx="' + (cx - 52) + '" cy="' + (cy - 116) + '" r="6.5"/><circle class="sm-key-knob" cx="' + (cx + 52) + '" cy="' + (cy - 116) + '" r="6.5"/>';
+      k += '<rect class="sm-key-shaft" x="' + (cx - 7) + '" y="' + (cy - 74) + '" width="14" height="344" rx="7"/>';
+      k += '<path class="sm-key-collar" d="M' + (cx - 21) + ' ' + (cy + 146) + ' H' + (cx + 21) + ' M' + (cx - 15) + ' ' + (cy + 160) + ' H' + (cx + 15) + '"/>';
+      k += '<path class="sm-key-bit" d="M' + (cx + 7) + ' ' + (cy + 176) + ' H' + (cx + 68) + ' V' + (cy + 206) + ' H' + (cx + 44) + ' V' + (cy + 222) + ' H' + (cx + 68) + ' V' + (cy + 262) + ' H' + (cx + 7) + ' Z"/>';
+      k += '<path class="sm-key-spark" d="' + spark4Path(cx - 76, cy - 144, 11, 6) + '"/>';
+      k += '<circle class="sm-key-dot" cx="' + (cx + 74) + '" cy="' + (cy - 150) + '" r="4.4"/><circle class="sm-key-dot" cx="' + (cx - 64) + '" cy="' + (cy - 92) + '" r="3.2"/><circle class="sm-key-dot" cx="' + (cx - 46) + '" cy="' + (cy + 230) + '" r="4"/><circle class="sm-key-dot" cx="' + (cx - 60) + '" cy="' + (cy + 182) + '" r="2.8"/>';
+      k += '</g>';
+      return k;
     }
     if (motif === 'seed') {
       /* 씨앗의 별 문양 — 가운데 별을 감싸는 씨앗 껍질(금선) + 위로 돋는 새싹 잎 두 장 + 씨앗 점 */
@@ -1302,11 +1320,36 @@
   /* 기억의 문 잠금/개방 — 팩 데이터 g.memory.open 조건 DSL 평가기 (엔진은 테마를 모른다)
      · has.scope: souvenir = 현재 테마 기념품 ∪ PROFILE.souvenirs · theme = 현재 테마 S.sheet.flags
                   world = PROFILE.worldFlags(∪ 재항해 플래그) · clue = 현재 테마 단서
-     · minFlags · rareClues · branchSuccess · companions · worldKeysAtLeast · themeCleared · revoyage · cleared(n)
+     · minFlags · rareClues · branchSuccess · companions · worldKeysAtLeast(± worldKeyArc/worldKeyPrefix) · themeCleared · revoyage · cleared(n)
      · any / all / not 중첩 가능 · 잠김 문구는 open.why(없으면 memory.cond) */
-  function worldKeyCount() {
+  /* 대륙 열쇠 세기 — PROFILE.worldFlags 중 arc{n}_key_* 를 센다 (제1~4성좌 공통).
+     · 선택 인자 없음 → 모든 부(arc\d+_key_)의 대륙 열쇠를 합쳐 센다
+     · 숫자/문자열 선택 → 그 부의 열쇠만 센다: 4 · '4' · 'arc4' · 'arc4_key_' · 'arc4_key_truth_camera'
+     · 배열 선택 → 나열한 prefix 중 하나에 맞는 열쇠만 센다 (예: ['arc1_key_', 'arc4_key_'])
+     · 조건 DSL 노드에서는 worldKeysAtLeast 와 함께 worldKeyArc(부 번호/이름) 또는 worldKeyPrefix(문자열/배열)로 범위를 좁힌다.
+       예) 제4성좌 19-09 “제4부 대륙 열쇠 4종 중 2종 이상” → { worldKeysAtLeast: 2, worldKeyArc: 4 } */
+  function worldKeySelector(sel) {
+    if (sel == null || sel === '') return null;
+    if (Array.isArray(sel)) {
+      var list = sel.map(worldKeySelector).filter(function (x) { return !!x; });
+      return list.length ? list : null;
+    }
+    var p = String(sel).trim();
+    if (!p) return null;
+    var m = /^arc\s*(\d+)$/i.exec(p) || /^(\d+)$/.exec(p);
+    if (m) return 'arc' + m[1] + '_key_';
+    if (/^arc\d+_key_/.test(p)) return p;
+    return p;
+  }
+  function worldKeyCount(sel) {
     var w = (PROFILE && PROFILE.worldFlags) || [];
-    return w.filter(function (f) { return String(f).indexOf('arc1_key_') === 0; }).length;
+    var s = worldKeySelector(sel);
+    return w.filter(function (f) {
+      f = String(f);
+      if (Array.isArray(s)) return s.some(function (p) { return f.indexOf(p) === 0; });
+      if (s) return f.indexOf(s) === 0;
+      return /^arc\d+_key_/.test(f);
+    }).length;
   }
   function evalOpenNode(node) {
     if (node == null || typeof node !== 'object') return false;
@@ -1326,7 +1369,10 @@
     if (node.rareClues != null) hit = hit && rareClueCount() >= node.rareClues;
     if (node.branchSuccess != null) hit = hit && S.branchSuccess >= node.branchSuccess;
     if (node.companions != null) hit = hit && S.sheet.companions.length >= node.companions;
-    if (node.worldKeysAtLeast != null) hit = hit && worldKeyCount() >= node.worldKeysAtLeast;
+    if (node.worldKeysAtLeast != null) {
+      var wkSel = (node.worldKeyPrefix != null) ? node.worldKeyPrefix : node.worldKeyArc;
+      hit = hit && worldKeyCount(wkSel) >= node.worldKeysAtLeast;
+    }
     if (node.themeCleared) hit = hit && !!S.themeCleared;
     if (node.revoyage) hit = hit && !!S.revoyage;
     if (node.cleared != null) hit = hit && !!S.cleared[(node.cleared | 0) - 1];
@@ -2530,6 +2576,7 @@
     pSuccess: pSuccess,
     fmtMathHtml: fmtMathHtml,
     evalOpen: evalOpen,
+    worldKeyCount: worldKeyCount,
     memoryGateState: function (no) { return memoryGateState(gate(no)); },
     branchNeedOk: function (id) { var b = GR.branches.filter(function (x) { return x.id === id; })[0]; return b ? branchNeedOk(b) : false; },
     slotSrc: slotSrc, slotReady: slotReady,

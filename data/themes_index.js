@@ -3,12 +3,13 @@
    · 성좌 추가 = THEME_CONSTELLATIONS에 한 줄 + THEME_INDEX에 그 성좌의 테마 줄들 (로비 탭·성좌 미니맵 자동 생성)
    · enabled:false / state:'coming-soon' 슬롯은 표지에서 '준비 중' 실루엣으로만 보이고, 파일을 요청하지 않는다.
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
-   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15
-   · 01~15 · 3개 성좌 전량 열림 (15/15) */
+   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20
+   · 01~20 · 4개 성좌 전량 열림 (20/20 · 제4성좌 〈열쇠의 별〉 16~20 open) */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
   { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
-  { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' }
+  { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' },
+  { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -28,5 +29,11 @@ window.THEME_INDEX = [
   { slot: '12', no: '21', origThemeNo: '21', key: 'ancient_egypt',     label: '고대 이집트',  chapterTitle: '태양 고양이의 긴 그림자', constellation: 'constellation_03_hourglass', order: 2, displayOrder: '12', file: 'themes/theme12.js', base: 'themes/12/img/', enabled: true,  state: 'open', saveKey: 'angae_theme12_v1' },
   { slot: '13', no: '08', origThemeNo: '08', key: 'medieval_knights',  label: '중세 기사',    chapterTitle: '결투장에 핀 데이지',      constellation: 'constellation_03_hourglass', order: 3, displayOrder: '13', file: 'themes/theme13.js', base: 'themes/13/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme13_v1' },
   { slot: '14', no: '09', origThemeNo: '09', key: 'joseon_era',        label: '조선시대',     chapterTitle: '그림 밖으로 나온 까치',    constellation: 'constellation_03_hourglass', order: 4, displayOrder: '14', file: 'themes/theme14.js', base: 'themes/14/img/', enabled: true,  state: 'open',        saveKey: 'angae_theme14_v1' },
-  { slot: '15', no: '22', origThemeNo: '22', key: 'time_travel',       label: '시간 여행',    chapterTitle: '도망친 1분과 안개바람의 밤', constellation: 'constellation_03_hourglass', order: 5, displayOrder: '15', file: 'themes/theme15.js', base: 'themes/15/img/', enabled: true, state: 'open', saveKey: 'angae_theme15_v1' }
+  { slot: '15', no: '22', origThemeNo: '22', key: 'time_travel',       label: '시간 여행',    chapterTitle: '도망친 1분과 안개바람의 밤', constellation: 'constellation_03_hourglass', order: 5, displayOrder: '15', file: 'themes/theme15.js', base: 'themes/15/img/', enabled: true, state: 'open', saveKey: 'angae_theme15_v1' },
+
+  { slot: '16', no: '04', origThemeNo: '04', key: 'detective_club',    label: '탐정단',    chapterTitle: '그림자를 훔친 사진사',   constellation: 'constellation_04_key', order: 1, displayOrder: '16', file: 'themes/theme16.js', base: 'themes/16/img/', enabled: true, state: 'open', saveKey: 'angae_theme16_v1' },
+  { slot: '17', no: '03', origThemeNo: '03', key: 'magic_school',      label: '마법학교',  chapterTitle: '수요일이 도망쳤다',     constellation: 'constellation_04_key', order: 2, displayOrder: '17', file: 'themes/theme17.js', base: 'themes/17/img/', enabled: true, state: 'open', saveKey: 'angae_theme17_v1' },
+  { slot: '18', no: '10', origThemeNo: '10', key: 'halloween_event',   label: '핼러윈',    chapterTitle: '열세 번째 종소리',     constellation: 'constellation_04_key', order: 3, displayOrder: '18', file: 'themes/theme18.js', base: 'themes/18/img/', enabled: true, state: 'open', saveKey: 'angae_theme18_v1' },
+  { slot: '19', no: '11', origThemeNo: '11', key: 'santa_event',       label: '크리스마스', chapterTitle: '선물 상자에 갇힌 내일', constellation: 'constellation_04_key', order: 4, displayOrder: '19', file: 'themes/theme19.js', base: 'themes/19/img/', enabled: true, state: 'open', saveKey: 'angae_theme19_v1' },
+  { slot: '20', no: '19', origThemeNo: '19', key: 'fairy_tale_kingdom', label: '동화 왕국', chapterTitle: '악당이 달아난 책',     constellation: 'constellation_04_key', order: 5, displayOrder: '20', file: 'themes/theme20.js', base: 'themes/20/img/', enabled: true, state: 'open', saveKey: 'angae_theme20_v1' }
 ];
