@@ -382,7 +382,7 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 }
 .starmap-svg{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;}
 
-/* 중심 문양 — 나침반 장미 · 씨앗 껍질 · 모래시계의 별 · 열쇠의 별(금선 잉크) */
+/* 중심 문양 — 나침반 장미 · 씨앗 껍질 · 모래시계의 별 · 열쇠의 별 · 톱니의 별(금선 잉크) */
 .starmap-svg .sm-glowbg{opacity:0;transition:opacity .8s ease;}
 .starmap-svg .sm-rose path{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.36);stroke-width:1.8;stroke-linejoin:round;}
 .starmap-svg .sm-rose-ring{fill:none;stroke:rgba(230,194,122,.24);stroke-width:1.4;stroke-dasharray:3 12;stroke-linecap:round;}
@@ -406,6 +406,14 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap-svg .sm-key .sm-key-bit{fill:rgba(230,194,122,.06);stroke:rgba(230,194,122,.46);stroke-width:2.4;stroke-linejoin:round;}
 .starmap-svg .sm-key .sm-key-spark{fill:rgba(255,226,160,.46);}
 .starmap-svg .sm-key .sm-key-dot{fill:rgba(255,226,160,.55);}
+.starmap-svg .sm-gear .sm-gear-ring{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.46);stroke-width:2.6;stroke-linejoin:round;}
+.starmap-svg .sm-gear .sm-gear-rim{fill:none;stroke:rgba(230,194,122,.30);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;}
+.starmap-svg .sm-gear .sm-gear-rivet{fill:rgba(255,226,160,.42);stroke:rgba(230,194,122,.30);stroke-width:1;}
+.starmap-svg .sm-gear .sm-gear-small{fill:rgba(230,194,122,.06);stroke:rgba(230,194,122,.42);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-gear .sm-gear-pin{fill:rgba(230,194,122,.045);stroke:rgba(230,194,122,.40);stroke-width:1.8;}
+.starmap-svg .sm-gear .sm-gear-pin-dot{fill:rgba(255,226,160,.55);}
+.starmap-svg .sm-gear .sm-gear-spark{fill:rgba(255,226,160,.46);}
+.starmap-svg .sm-gear .sm-gear-dot{fill:rgba(255,226,160,.55);}
 .starmap-svg .sm-hub{fill:rgba(230,194,122,.55);}
 
 /* 별자리 궤적 — 꺼짐: 별가루 점선 아크 / 켜짐: 이중 금빛 실선 + 별가루 글로우 */
@@ -487,6 +495,14 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap.full .sm-key .sm-key-bit{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
 .starmap.full .sm-key .sm-key-spark{fill:#f6cf7c;}
 .starmap.full .sm-key .sm-key-dot{fill:#f6cf7c;}
+.starmap.full .sm-gear .sm-gear-ring{fill:rgba(242,197,107,.10);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-gear .sm-gear-rim{stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-gear .sm-gear-rivet{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-gear .sm-gear-small{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-gear .sm-gear-pin{fill:rgba(242,197,107,.10);stroke:rgba(242,197,107,.60);}
+.starmap.full .sm-gear .sm-gear-pin-dot{fill:#f6cf7c;}
+.starmap.full .sm-gear .sm-gear-spark{fill:#f6cf7c;}
+.starmap.full .sm-gear .sm-gear-dot{fill:#f6cf7c;}
 .starmap.full .sm-hub{fill:#f6cf7c;}
 .starmap.full .sm-halo-wide{opacity:.85;}
 @keyframes smBreath{0%,100%{opacity:.62;}50%{opacity:1;}}
@@ -540,6 +556,7 @@ body{background:radial-gradient(1200px 800px at 80% -10%, #1b505b 0%, #0d2b33 46
 .cover-mode{background:rgba(6,20,30,.56);border-color:rgba(230,194,122,.22);}
 .cover-links{display:flex;gap:6px;margin-top:2px;}
 .cover-links .btn.small{flex:1 1 0;min-width:0;min-height:44px;padding:6px 10px;font-size:12.5px;border-radius:12px;background:rgba(5,17,27,.58);border:1px solid rgba(230,194,122,.30);color:#f1e7d0;box-shadow:inset 0 1px 0 rgba(255,232,180,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cover-links #btn-go-mapshop{flex-grow:1.25;} /* 고정 라벨 '의뢰소 미리 보기'도 320 폭 3열에서 넉넉히 */
 .cover-links .btn.small:hover{background:rgba(242,197,107,.15);border-color:rgba(242,197,107,.58);color:#fff0cb;}
 @media(max-width:959px){ .cover-links .btn.small{padding:6px 5px;font-size:11.5px;} }
 @media(max-width:380px){ .cover-links .btn.small{padding:6px 4px;font-size:11px;} }

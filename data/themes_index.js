@@ -3,13 +3,14 @@
    · 성좌 추가 = THEME_CONSTELLATIONS에 한 줄 + THEME_INDEX에 그 성좌의 테마 줄들 (로비 탭·성좌 미니맵 자동 생성)
    · enabled:false / state:'coming-soon' 슬롯은 표지에서 '준비 중' 실루엣으로만 보이고, 파일을 요청하지 않는다.
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
-   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20
-   · 01~20 · 4개 성좌 전량 열림 (20/20 · 제4성좌 〈열쇠의 별〉 16~20 open) */
+   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20 · 성좌 5 〈톱니의 별〉 21~25 (미래와 기계의 궤도 · 13·20·07·02·32)
+   · 01~25 · 5개 성좌 전량 열림 (25/25) — 제1~5성좌 25테마 모두 open */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
   { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
   { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' },
-  { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' }
+  { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' },
+  { id: 'constellation_05_gear', order: 5, name: '제5성좌 〈톱니의 별〉', star: '✦', motif: 'gear', state: 'open', bg: 'img/constellations/bg_constellation_05_gear.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -35,5 +36,11 @@ window.THEME_INDEX = [
   { slot: '17', no: '03', origThemeNo: '03', key: 'magic_school',      label: '마법학교',  chapterTitle: '수요일이 도망쳤다',     constellation: 'constellation_04_key', order: 2, displayOrder: '17', file: 'themes/theme17.js', base: 'themes/17/img/', enabled: true, state: 'open', saveKey: 'angae_theme17_v1' },
   { slot: '18', no: '10', origThemeNo: '10', key: 'halloween_event',   label: '핼러윈',    chapterTitle: '열세 번째 종소리',     constellation: 'constellation_04_key', order: 3, displayOrder: '18', file: 'themes/theme18.js', base: 'themes/18/img/', enabled: true, state: 'open', saveKey: 'angae_theme18_v1' },
   { slot: '19', no: '11', origThemeNo: '11', key: 'santa_event',       label: '크리스마스', chapterTitle: '선물 상자에 갇힌 내일', constellation: 'constellation_04_key', order: 4, displayOrder: '19', file: 'themes/theme19.js', base: 'themes/19/img/', enabled: true, state: 'open', saveKey: 'angae_theme19_v1' },
-  { slot: '20', no: '19', origThemeNo: '19', key: 'fairy_tale_kingdom', label: '동화 왕국', chapterTitle: '악당이 달아난 책',     constellation: 'constellation_04_key', order: 5, displayOrder: '20', file: 'themes/theme20.js', base: 'themes/20/img/', enabled: true, state: 'open', saveKey: 'angae_theme20_v1' }
+  { slot: '20', no: '19', origThemeNo: '19', key: 'fairy_tale_kingdom', label: '동화 왕국', chapterTitle: '악당이 달아난 책',     constellation: 'constellation_04_key', order: 5, displayOrder: '20', file: 'themes/theme20.js', base: 'themes/20/img/', enabled: true, state: 'open', saveKey: 'angae_theme20_v1' },
+
+  { slot: '21', no: '13', origThemeNo: '13', key: 'steampunk',         label: '스팀펑크',   chapterTitle: '시간표에 없는 0번 열차',     constellation: 'constellation_05_gear', order: 1, displayOrder: '21', file: 'themes/theme21.js', base: 'themes/21/img/', enabled: true, state: 'open', saveKey: 'angae_theme21_v1' },
+  { slot: '22', no: '20', origThemeNo: '20', key: 'robot_city',       label: '로봇 도시',  chapterTitle: '로봇들의 첫 쉬는 시간',     constellation: 'constellation_05_gear', order: 2, displayOrder: '22', file: 'themes/theme22.js', base: 'themes/22/img/', enabled: true, state: 'open', saveKey: 'angae_theme22_v1' },
+  { slot: '23', no: '07', origThemeNo: '07', key: 'cyber_future',     label: '사이버 미래', chapterTitle: '도시에서 사라진 0번 버스', constellation: 'constellation_05_gear', order: 3, displayOrder: '23', file: 'themes/theme23.js', base: 'themes/23/img/', enabled: true, state: 'open', saveKey: 'angae_theme23_v1' },
+  { slot: '24', no: '02', origThemeNo: '02', key: 'space_2027',       label: '우주 탐험',  chapterTitle: '두 번째 달이 부화한다',     constellation: 'constellation_05_gear', order: 4, displayOrder: '24', file: 'themes/theme24.js', base: 'themes/24/img/', enabled: true, state: 'open', saveKey: 'angae_theme24_v1' },
+  { slot: '25', no: '32', origThemeNo: '32', key: 'celestial_kingdom', label: '천공 왕국', chapterTitle: '거꾸로 내리는 비와 그 방의 창문', constellation: 'constellation_05_gear', order: 5, displayOrder: '25', file: 'themes/theme25.js', base: 'themes/25/img/', enabled: true, state: 'open', saveKey: 'angae_theme25_v1' }
 ];

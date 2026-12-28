@@ -303,14 +303,15 @@
   /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
      · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
-     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
   /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (천문도 배경 좌표) ── */
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
     constellation_01_compass: 'img/constellations/bg_constellation_01_compass.webp',
     constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp',
     constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp',
-    constellation_04_key: 'img/constellations/bg_constellation_04_key.webp'
+    constellation_04_key: 'img/constellations/bg_constellation_04_key.webp',
+    constellation_05_gear: 'img/constellations/bg_constellation_05_gear.webp'
   };
   /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
   var CONS_BG_MISS = {};
@@ -366,6 +367,40 @@
       hg += '<circle class="sm-hg-grain" cx="' + (cx - 34) + '" cy="' + (cy - 114) + '" r="4.4"/><circle class="sm-hg-grain" cx="' + (cx + 30) + '" cy="' + (cy - 124) + '" r="3.4"/><circle class="sm-hg-grain" cx="' + (cx + 4) + '" cy="' + (cy - 102) + '" r="2.8"/>';
       hg += '</g>';
       return hg;
+    }
+    if (motif === 'gear') {
+      /* 톱니의 별 문양 — 가운데 별을 감싸 도는 황동 톱니바퀴(12니 · 바깥 r122 · 이뿌리 r90) + 이뿌리 안쪽 점선 테두리 링(r80) + 이 사이 리벳 점 12 +
+         오른쪽 아래 기대 선 작은 톱니(8니 · 바깥 r40 · 이뿌리 r27 · 축 핀) + 4각 별가루·점.
+         가운데 별(링 r66·눈금 r77)과 이름표 칩이 가운데를 덮으므로, 큰 톱니는 별 링 바깥 띠(90~122)로,
+         작은 톱니는 가운데 칩 오른쪽 빈칸(칩 끝 907u ~ 이웃 별 링 1038u)에 읽히게 배치했다. */
+      function cogPath(gx, gy, rTip, rRoot, teeth, tipHalf, rootHalf) {
+        var st = 2 * Math.PI / teeth, d = '', i;
+        function pt(r, ang) { return (gx + Math.cos(ang) * r).toFixed(1) + ' ' + (gy + Math.sin(ang) * r).toFixed(1); }
+        for (i = 0; i < teeth; i++) {
+          var b = i * st - Math.PI / 2, nb = (i + 1) * st - Math.PI / 2;
+          if (i === 0) d += 'M' + pt(rRoot, b - rootHalf * st);
+          d += ' L' + pt(rTip, b - tipHalf * st);
+          d += ' A' + rTip + ' ' + rTip + ' 0 0 1 ' + pt(rTip, b + tipHalf * st);
+          d += ' L' + pt(rRoot, b + rootHalf * st);
+          d += ' A' + rRoot + ' ' + rRoot + ' 0 0 1 ' + pt(rRoot, nb - rootHalf * st);
+        }
+        return d + ' Z';
+      }
+      var sx2 = cx + 214, sy2 = cy + 96; /* 작은 톱니 중심 (982·566u) */
+      var gr = '<g class="sm-gear" aria-hidden="true">';
+      gr += '<path class="sm-gear-ring" d="' + cogPath(cx, cy, 122, 90, 12, 0.17, 0.29) + '"/>';
+      gr += '<circle class="sm-gear-rim" cx="' + cx + '" cy="' + cy + '" r="80"/>';
+      for (var ri = 0; ri < 12; ri++) {
+        var ra = ri * Math.PI / 6 + Math.PI / 12;
+        gr += '<circle class="sm-gear-rivet" cx="' + (cx + Math.cos(ra) * 85.3).toFixed(1) + '" cy="' + (cy + Math.sin(ra) * 85.3).toFixed(1) + '" r="2.6"/>';
+      }
+      gr += '<path class="sm-gear-small" d="' + cogPath(sx2, sy2, 40, 27, 8, 0.18, 0.31) + '"/>';
+      gr += '<circle class="sm-gear-pin" cx="' + sx2 + '" cy="' + sy2 + '" r="11"/>';
+      gr += '<circle class="sm-gear-pin-dot" cx="' + sx2 + '" cy="' + sy2 + '" r="4"/>';
+      gr += '<path class="sm-gear-spark" d="' + spark4Path(sx2 - 26, sy2 - 58, 12, 7) + '"/>';
+      gr += '<circle class="sm-gear-dot" cx="' + (cx - 28) + '" cy="' + (cy - 148) + '" r="4"/><circle class="sm-gear-dot" cx="' + (cx + 32) + '" cy="' + (cy - 144) + '" r="3"/><circle class="sm-gear-dot" cx="' + (sx2 + 44) + '" cy="' + (sy2 + 28) + '" r="3.6"/><circle class="sm-gear-dot" cx="' + (sx2 - 16) + '" cy="' + (sy2 + 50) + '" r="2.6"/>';
+      gr += '</g>';
+      return gr;
     }
     if (motif === 'key') {
       /* 열쇠의 별 문양 — 가운데 별 위 둥근 고리(보우: 금선 고리 + 점선 안고리 + 4각 별빛 구슬 + 좌우 장식점)와
@@ -650,7 +685,9 @@
     html += '<span class="chip">기념품 ' + S.sheet.items.length + ' / ' + IT.souvenirs.length + '</span>';
     html += '<span class="chip">동료 ' + S.sheet.companions.length + ' / ' + IT.companions.length + '</span>';
     html += '</div>';
-    html += '<div class="cover-links"><button type="button" class="btn small cover-link" id="btn-go-record">여정 기록</button>' + (ms ? '<button type="button" class="btn small cover-link" id="btn-go-mapshop">' + esc(ms.name) + ' ' + (S.themeCleared ? '열기' : '미리 보기') + '</button>' : '') + '<button type="button" class="btn small cover-link" id="btn-go-lobby">테마 목록</button></div>';
+    /* 의뢰소 이름은 길 수 있어(예: 시계탑 역 소포 접수대) 좁은 폭 3열 버튼에 넣으면 잘린다 — 라벨은 짧은 고정 문구, 전체 이름은 aria-label·title로 */
+    var msLbl = '의뢰소 ' + (S.themeCleared ? '열기' : '미리 보기');
+    html += '<div class="cover-links"><button type="button" class="btn small cover-link" id="btn-go-record">여정 기록</button>' + (ms ? '<button type="button" class="btn small cover-link" id="btn-go-mapshop" aria-label="' + esc('거점 의뢰소 ' + ms.name + ' ' + (S.themeCleared ? '열기' : '미리 보기')) + '" title="' + esc('거점 의뢰소 · ' + ms.name) + '">' + esc(msLbl) + '</button>' : '') + '<button type="button" class="btn small cover-link" id="btn-go-lobby">테마 목록</button></div>';
     html += '</div></div>';
     el.innerHTML = html;
 
