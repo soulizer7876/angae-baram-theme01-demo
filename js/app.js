@@ -249,7 +249,7 @@
     if (!G || name === 'lobby') {
       document.title = '안개바람 — 성좌의 항로';
       if (bt) bt.textContent = '안개바람 · 성좌의 항로';
-      if (bs) bs.textContent = '테마를 고르면 항해가 시작돼요 · 독립판';
+      if (bs) bs.textContent = '테마를 고르면 모험이 시작돼요';
       return;
     }
     var m = G.meta, cons = (window.ANGAE && ANGAE.constellations ? ANGAE.constellations() : []) || [];
@@ -257,7 +257,7 @@
     var cname = m.constellationName || (c && c.name) || '';
     document.title = '안개바람' + (cname ? ' — ' + cname : '') + ' · ' + m.themeNo + ' ' + m.label;
     if (bt) bt.textContent = '안개바람 · ' + m.themeNo + ' ' + m.label;
-    if (bs) bs.textContent = m.chapterTitle + ' · 독립판';
+    if (bs) bs.textContent = m.chapterTitle;
   }
   function show(name) {
     if (!G && name !== 'lobby') name = 'lobby';
@@ -287,7 +287,7 @@
   }
   $$('.tabbar .tab').forEach(function (b) {
     b.addEventListener('click', function () {
-      if (b.getAttribute('aria-disabled') === 'true') { toast('이 독립 시연본은 모험 탭만 열려 있어요'); return; }
+      if (b.getAttribute('aria-disabled') === 'true') { toast('지금은 모험 탭만 열려 있어요'); return; }
       if (!G) { show('lobby'); return; }
       if (S.run && S.run.phase !== 'done' && !S.run.bad && S.run.step < 99) {
         /* 진행 중인 관문이 있으면 게임북으로 */
@@ -298,12 +298,18 @@
   });
   $('#btn-sheetmap').addEventListener('click', function () { if (G) openSheetMap(); });
   $('#btn-settings').addEventListener('click', function () { if (G) openSettings(); });
+  /* 왼쪽 위 나침반(.brand-mark) = 어느 화면에서든 성좌 홈(테마 목록)으로 — 이미 홈이면 맨 위로만 */
+  var brandHome = $('#brand-home');
+  if (brandHome) brandHome.addEventListener('click', function () {
+    if (curScreen === 'lobby') { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
+    audioPlay('click'); show('lobby');
+  });
 
   /* ────────────────────────────── 테마 선택(로비 · 성좌 N개 자동) ────────────────────────────── */
   /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
      · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
-     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별 · 'crown' 왕관 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
   /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (천문도 배경 좌표) ── */
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
@@ -311,7 +317,8 @@
     constellation_02_seed: 'img/constellations/bg_constellation_02_seed.webp',
     constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp',
     constellation_04_key: 'img/constellations/bg_constellation_04_key.webp',
-    constellation_05_gear: 'img/constellations/bg_constellation_05_gear.webp'
+    constellation_05_gear: 'img/constellations/bg_constellation_05_gear.webp',
+    constellation_06_crown: 'img/constellations/bg_constellation_06_crown.webp'
   };
   /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
   var CONS_BG_MISS = {};
@@ -401,6 +408,34 @@
       gr += '<circle class="sm-gear-dot" cx="' + (cx - 28) + '" cy="' + (cy - 148) + '" r="4"/><circle class="sm-gear-dot" cx="' + (cx + 32) + '" cy="' + (cy - 144) + '" r="3"/><circle class="sm-gear-dot" cx="' + (sx2 + 44) + '" cy="' + (sy2 + 28) + '" r="3.6"/><circle class="sm-gear-dot" cx="' + (sx2 - 16) + '" cy="' + (sy2 + 50) + '" r="2.6"/>';
       gr += '</g>';
       return gr;
+    }
+    if (motif === 'crown') {
+      /* 왕관의 별 문양 — 가운데 별을 감싸는 금선 왕관 둘레띠(밴드 r93 · 안쪽 점선 테두리 r81 · 보석 5 · 장식 점 4) +
+         위로 솟는 뿔 다섯(바깥 뿔 2 · 안쪽 뿔 2 · 가운데 긴 첨탑 1, 끝마다 진주 알) + 4각 별가루 3 · 점 2.
+         가운데 별(링 r66·눈금 r77)과 이름표 칩, 위쪽 이웃 별 두 개(600·370 / 936·370)의 이름표 칩(칩 27 오른끝 747~733u · 칩 29 왼끝 769~783u,
+         y 231~300)이 위쪽을 막으므로, 둘레띠는 별 링 바깥 띠(81~99)로, 뿔은 이웃 별·칩과 닿지 않는 빈 통로(|dx|≤95 · y≥300)로 잡고,
+         가운데 첨탑만 두 칩 사이 실제 틈(가운데 cx−10 = 758u · 폭 13u)을 지나 위로 길게(cx−10 · cy−248) 뻗게 했다. */
+      var cr = '<g class="sm-crown" aria-hidden="true">';
+      cr += '<circle class="sm-crown-band" cx="' + cx + '" cy="' + cy + '" r="93"/>';
+      cr += '<circle class="sm-crown-rim" cx="' + cx + '" cy="' + cy + '" r="81"/>';
+      cr += '<path class="sm-crown-spike" d="M' + (cx - 86) + ' ' + (cy - 56) + ' Q' + (cx - 84) + ' ' + (cy - 98) + ' ' + (cx - 84) + ' ' + (cy - 140) + ' Q' + (cx - 72) + ' ' + (cy - 98) + ' ' + (cx - 60) + ' ' + (cy - 58) + ' Z"/>';
+      cr += '<path class="sm-crown-spike" d="M' + (cx + 86) + ' ' + (cy - 56) + ' Q' + (cx + 84) + ' ' + (cy - 98) + ' ' + (cx + 84) + ' ' + (cy - 140) + ' Q' + (cx + 72) + ' ' + (cy - 98) + ' ' + (cx + 60) + ' ' + (cy - 58) + ' Z"/>';
+      cr += '<path class="sm-crown-spike" d="M' + (cx - 56) + ' ' + (cy - 82) + ' Q' + (cx - 52) + ' ' + (cy - 118) + ' ' + (cx - 54) + ' ' + (cy - 154) + ' Q' + (cx - 40) + ' ' + (cy - 118) + ' ' + (cx - 26) + ' ' + (cy - 84) + ' Z"/>';
+      cr += '<path class="sm-crown-spike" d="M' + (cx + 56) + ' ' + (cy - 82) + ' Q' + (cx + 52) + ' ' + (cy - 118) + ' ' + (cx + 54) + ' ' + (cy - 154) + ' Q' + (cx + 40) + ' ' + (cy - 118) + ' ' + (cx + 26) + ' ' + (cy - 84) + ' Z"/>';
+      cr += '<path class="sm-crown-spire" d="M' + (cx - 25) + ' ' + (cy - 84) + ' Q' + (cx - 19) + ' ' + (cy - 140) + ' ' + (cx - 10) + ' ' + (cy - 248) + ' Q' + (cx - 1) + ' ' + (cy - 140) + ' ' + (cx + 5) + ' ' + (cy - 84) + ' Z"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + cx + '" cy="' + (cy - 93) + '" r="5.8"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + (cx - 59) + '" cy="' + (cy - 72) + '" r="5.2"/><circle class="sm-crown-gem" cx="' + (cx + 59) + '" cy="' + (cy - 72) + '" r="5.2"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + (cx - 84) + '" cy="' + (cy - 39) + '" r="5.2"/><circle class="sm-crown-gem" cx="' + (cx + 84) + '" cy="' + (cy - 39) + '" r="5.2"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + (cx - 10) + '" cy="' + (cy - 252) + '" r="7"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + (cx - 54) + '" cy="' + (cy - 157) + '" r="4.8"/><circle class="sm-crown-gem" cx="' + (cx + 54) + '" cy="' + (cy - 157) + '" r="4.8"/>';
+      cr += '<circle class="sm-crown-gem" cx="' + (cx - 84) + '" cy="' + (cy - 144) + '" r="5"/><circle class="sm-crown-gem" cx="' + (cx + 84) + '" cy="' + (cy - 144) + '" r="5"/>';
+      cr += '<path class="sm-crown-spark" d="' + spark4Path(cx - 10, cy - 282, 13, 7) + '"/>';
+      cr += '<path class="sm-crown-spark" d="' + spark4Path(cx - 116, cy - 264, 11, 6) + '"/><path class="sm-crown-spark" d="' + spark4Path(cx + 116, cy - 264, 11, 6) + '"/>';
+      cr += '<circle class="sm-crown-dot" cx="' + (cx - 91) + '" cy="' + (cy - 19) + '" r="2.8"/><circle class="sm-crown-dot" cx="' + (cx + 91) + '" cy="' + (cy - 19) + '" r="2.8"/>';
+      cr += '<circle class="sm-crown-dot" cx="' + (cx - 91) + '" cy="' + (cy + 19) + '" r="2.8"/><circle class="sm-crown-dot" cx="' + (cx + 91) + '" cy="' + (cy + 19) + '" r="2.8"/>';
+      cr += '<circle class="sm-crown-dot" cx="' + (cx - 148) + '" cy="' + (cy - 286) + '" r="3.8"/><circle class="sm-crown-dot" cx="' + (cx + 148) + '" cy="' + (cy - 286) + '" r="3.8"/>';
+      cr += '</g>';
+      return cr;
     }
     if (motif === 'key') {
       /* 열쇠의 별 문양 — 가운데 별 위 둥근 고리(보우: 금선 고리 + 점선 안고리 + 4각 별빛 구슬 + 좌우 장식점)와
@@ -600,7 +635,7 @@
     var items = consItems(c, list), st = consStats(c, items, P);
     var h = starMapHtml(c, items);
     h += '<div class="card"><div class="section-h"><h3>' + esc(c.name) + '</h3><span class="n">' + (st.open ? '열린 테마 ' + st.openN + ' / ' + items.length : '준비 중 · 열린 테마 ' + st.openN + ' / ' + items.length) + '</span></div>';
-    if (!st.open) h += '<div class="card-sub">이 성좌는 아직 준비 중이에요 — 별 다섯이 차례로 깨어나면 여기에서 항해를 시작할 수 있어요.</div>';
+    if (!st.open) h += '<div class="card-sub">이 성좌는 아직 준비 중이에요 — 별 다섯이 차례로 깨어나면 여기에서 모험을 시작할 수 있어요.</div>';
     h += '<div class="lobby-grid">';
     items.forEach(function (t) {
       var enabled = t.enabled !== false;
@@ -644,7 +679,7 @@
     /* 전체 요약 */
     var openAll = list.filter(function (t) { return t.enabled !== false; }).length;
     var soonAll = list.length - openAll;
-    h += '<div class="card soft"><div class="card-title">안개바람 · 성좌의 항로</div><div class="card-sub">성좌 <b>' + cons.length + '개</b> · 테마 <b>' + list.length + '개</b> — 테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 프로필에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
+    h += '<div class="card soft"><div class="card-title">안개바람 · 성좌의 항로</div><div class="card-sub">성좌 <b>' + cons.length + '개</b> · 테마 <b>' + list.length + '개</b> — 테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 보관함에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
     el.innerHTML = h;
     $$('.cons-tab', el).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -664,7 +699,7 @@
     var m = G.meta, cp = m.copy || {};
     var ms = GR.mapshop;
     var ng = nextGateNo();
-    var startLabel = hasRun ? ('이어서 항해하기' + (S.run ? ' — ' + gate(S.run.gateNo).place : (ng ? ' — ' + gate(ng).place : ' — 완주'))) : '항해를 시작한다';
+    var startLabel = hasRun ? ('이어서 모험하기' + (S.run ? ' — ' + gate(S.run.gateNo).place : (ng ? ' — ' + gate(ng).place : ' — 완주'))) : '모험을 시작한다';
     var seen = S.dex.endingsSeen.length;
     var coverLine = G.gates.length + '관문 · 관문 결말 ' + IT.endings.length + ' · 대결말 ' + IT.themeEndings.length + (ms ? ' · 거점 의뢰소 「' + ms.name + '」' : '');
     var html = '';
@@ -673,11 +708,11 @@
     html += '<h1 class="cover-title">' + (cp.coverTitleHtml || esc(m.chapterTitle)) + '</h1>';
     html += '<div class="cover-chapter">' + esc(coverLine) + '</div>';
     html += '<p class="cover-hook"><span class="hook-full">' + storyHtml(m.hook) + '</span><span class="hook-short">' + storyHtml(m.hook51 || m.hook) + '</span></p>';
-    html += '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치를 주제로 한 객관식·OX 문항으로 겨뤄요</span></div>';
+    html += '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치 주제의 객관식·OX 문항</span></div>';
     html += '<div class="cover-actions">';
     html += '<button type="button" class="btn primary" id="btn-start">' + esc(startLabel) + ' →</button>';
-    if (hasRun) html += '<button type="button" class="btn" id="btn-fresh">처음부터 새 항해</button>';
-    if (S.themeCleared) html += '<button type="button" class="btn" id="btn-revoyage">' + esc(cp.revoyageLabel || '재항해 (다시 걷기)') + '</button>';
+    if (hasRun) html += '<button type="button" class="btn" id="btn-fresh">처음부터 새 모험</button>';
+    if (S.themeCleared) html += '<button type="button" class="btn" id="btn-revoyage">' + esc(cp.revoyageLabel || '다시 걷기') + '</button>';
     html += '</div>';
     html += '<div class="cover-stats">';
     html += '<span class="chip teal">관문 ' + clearedCount() + ' / 10</span>';
@@ -705,29 +740,29 @@
     enterGate(ng);
   }
   function confirmFresh() {
-    openModal('<div class="modal-h"><h3>처음부터 새 항해</h3><button class="btn small" data-close="1">닫기</button></div>' +
-      '<p class="narr">지금 항해(등불·체력·단서·동료·관문 진행)를 새로 시작할 거예요. <b>여정 기록(결말 도감)은 그대로 남아요.</b></p>' +
-      '<div class="btn-row"><button class="btn primary" id="m-yes">새 항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m) {
+    openModal('<div class="modal-h"><h3>처음부터 새 모험</h3><button class="btn small" data-close="1">닫기</button></div>' +
+      '<p class="narr">지금 모험(등불·체력·단서·동료·관문 진행)을 새로 시작할 거예요. <b>여정 기록(결말 도감)은 그대로 남아요.</b></p>' +
+      '<div class="btn-row"><button class="btn primary" id="m-yes">새 모험 시작</button><button class="btn" data-close="1">취소</button></div>', function (m) {
         $('#m-yes', m).addEventListener('click', function () {
           var dex = S.dex, sound = S.sound, ms = S.mapshop;
           S = blankState(dex); S.sound = sound; S.mapshop = ms;
-          save(); closeModal(); show('cover'); toast('새 항해를 준비했어요');
+          save(); closeModal(); show('cover'); toast('새 모험을 준비했어요');
         });
       });
   }
   function confirmRevoyage() {
     var m = G.meta;
     var wkn = m.worldKeyName || m.worldKey || '대륙 열쇠';
-    openModal('<div class="modal-h"><h3>재항해 — ' + esc(m.label) + ' 다시 걷기</h3><button class="btn small" data-close="1">닫기</button></div>' +
+    openModal('<div class="modal-h"><h3>다시 걷기 — ' + esc(m.label) + '</h3><button class="btn small" data-close="1">닫기</button></div>' +
       '<p class="narr">대륙 열쇠 <b>' + esc(wkn) + '</b>을 품고 ' + esc(m.label) + '을 다시 걷습니다. 등불·체력·신뢰·단서·동료·기념품과 관문 진행은 새로 시작하고, <b>' + esc(G.meta.themeNo) + '-01의 잠긴 기억의 문</b>이 이번에는 대륙 열쇠로 열려요. 여정 기록' + (GR.mapshop ? '과 의뢰소' : '') + '는 그대로 남습니다.</p>' +
-      '<div class="btn-row"><button class="btn primary" id="m-yes">재항해 시작</button><button class="btn" data-close="1">취소</button></div>', function (m2) {
+      '<div class="btn-row"><button class="btn primary" id="m-yes">다시 걷기 시작</button><button class="btn" data-close="1">취소</button></div>', function (m2) {
         $('#m-yes', m2).addEventListener('click', function () {
           var dex = S.dex, sound = S.sound, ms = S.mapshop;
           S = blankState(dex); S.sound = sound; S.mapshop = ms;
           S.themeCleared = true; S.revoyage = true;
           if (m.worldKey) { S.sheet.flags.push(m.worldKey); if (PROFILE) ANGAE.pushUnique(PROFILE.worldFlags, m.worldKey); }
           if (PROFILE && ANGAE.saveProfile) ANGAE.saveProfile();
-          save(); closeModal(); show('map'); toast('재항해 — ' + wkn + '을 품고 다시 출발!');
+          save(); closeModal(); show('map'); toast('다시 걷기 — ' + wkn + '을 품고 다시 출발!');
         });
       });
   }
@@ -737,9 +772,9 @@
     openModal('<div class="modal-h"><h3>설정</h3><button class="btn small" data-close="1">닫기</button></div>' +
       '<div class="cover-mode"><span class="mode-badge">교양·문화·상식 탐험</span><span class="mode-note">역사·세계 문화·생활 과학·가치 문항을 섞어 풀어요.</span></div>' +
       '<div class="setup-row"><div class="setup-label"><span>소리</span></div><div class="seg" id="set-sound"><button type="button" data-v="1" aria-pressed="' + (!!S.sound) + '">켜기</button><button type="button" data-v="0" aria-pressed="' + (!S.sound) + '">끄기</button></div></div>' +
-      '<div class="btn-row"><button type="button" class="btn" id="set-fresh">처음부터 다시 항해</button>' +
-      (S.themeCleared ? '<button type="button" class="btn" id="set-revoyage">재항해</button>' : '') + '<button type="button" class="btn" id="set-lobby">테마 목록으로</button></div>' +
-      '<p class="card-sub">독립 시연본 — 저장은 이 브라우저에만 남아요. 다른 화면과 분리된 단독 체험이에요.</p>', function (m) {
+      '<div class="btn-row"><button type="button" class="btn" id="set-fresh">처음부터 다시 모험</button>' +
+      (S.themeCleared ? '<button type="button" class="btn" id="set-revoyage">다시 모험하기</button>' : '') + '<button type="button" class="btn" id="set-lobby">테마 목록으로</button></div>' +
+      '<p class="card-sub">저장한 기록은 이 브라우저에만 남아요. 브라우저 기록을 지우면 함께 사라져요.</p>', function (m) {
         $$('#set-sound button', m).forEach(function (b) { b.addEventListener('click', function () { S.sound = b.dataset.v === '1'; save(); $$('#set-sound button', m).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
         $('#set-fresh', m).addEventListener('click', function () { closeModal(); confirmFresh(); });
         var rv = $('#set-revoyage', m); if (rv) rv.addEventListener('click', function () { closeModal(); confirmRevoyage(); });
@@ -816,6 +851,9 @@
     $$('[data-mapshop]', root).forEach(function (b) { b.addEventListener('click', function () { closeModal(); show('mapshop'); }); });
   }
 
+  /* 비트 코드(B1~B7) → 플레이어용 장면 이름 — 개발용 코드는 화면에 내보내지 않는다 */
+  var BEAT_LABEL = { B1: '현장', B2: '첫 판정', B3: '상식 결투', B4: '반전', B5: '이야기 갈림길', B6: '마음 거울', B7: '관문 결말' };
+  function beatLabel(ph) { return BEAT_LABEL[ph] || ''; }
   /* ────────────────────────────── 모험 지도 화면 ────────────────────────────── */
   function renderMap() {
     var el = $('#scr-map');
@@ -823,10 +861,11 @@
     var active = runActive();
     var runGate = active ? gate(S.run.gateNo) : null;
     var runPh = active ? runGate.rhythm[Math.min(S.run.step, runGate.rhythm.length - 1)] : '';
+    var runPhLabel = beatLabel(runPh);
     var html = '';
     if (active) {
-      html += '<div class="card inprog"><div class="section-h"><h3>진행 중 — ' + pad2(S.run.gateNo) + '. ' + esc(runGate.place) + '</h3><span class="n">' + esc(runPh) + ' · ' + Math.min(S.run.step + 1, runGate.rhythm.length) + ' / ' + runGate.rhythm.length + '</span></div>' +
-        '<div class="card-sub">항해도를 잠깐 봐도 걷던 길(선택·단서·주사위)이 그대로 남아 있어요. 이어서 걸어가거나, 처음부터 다시 시작할 수 있어요.</div>' +
+      html += '<div class="card inprog"><div class="section-h"><h3>진행 중 — ' + pad2(S.run.gateNo) + '. ' + esc(runGate.place) + '</h3><span class="n">' + esc(runPhLabel) + ' · ' + Math.min(S.run.step + 1, runGate.rhythm.length) + ' / ' + runGate.rhythm.length + '</span></div>' +
+        '<div class="card-sub">지도를 잠깐 봐도 걷던 길(선택·단서·주사위)이 그대로 남아 있어요. 이어서 걸어가거나, 처음부터 다시 시작할 수 있어요.</div>' +
         '<div class="btn-row" style="margin-top:8px"><button class="btn primary" type="button" id="map-resume">이어서 하기 →</button><button class="btn" type="button" id="map-restart-gate">처음부터 다시</button></div></div>';
     }
     html += '<div class="card"><div class="section-h"><h3>별빛 항해도</h3><span class="n">관문 ' + clearedCount() + ' / 10 완주</span></div>';
@@ -838,7 +877,7 @@
     if (S.themeCleared && S.themeEnding) {
       html += '<div class="card soft"><div class="card-title">' + esc(G.meta.chapterLabel + ' 대결말') + ' — ' + endingTitleHtml(S.themeEnding.title, true) + '</div><div class="card-sub">' + esc(S.themeEnding.summary) + '</div>' +
         '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button class="btn primary" type="button" id="map-goto-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') +
-        '<button class="btn" type="button" id="map-goto-revoyage">재항해</button><button class="btn" type="button" id="map-goto-record">여정 기록</button></div></div>';
+        '<button class="btn" type="button" id="map-goto-revoyage">다시 걷기</button><button class="btn" type="button" id="map-goto-record">여정 기록</button></div></div>';
     }
 
     html += '<div class="section-h"><h3>관문 목록</h3><span class="n">' + esc(G.meta.label) + ' · ' + esc(G.meta.chapterTitle) + '</span></div>';
@@ -859,7 +898,7 @@
       } else {
         tierHtml = '<span class="tierdots">' + TIERS.map(function (t) { return '<i class="tierdot ' + t + '" title="' + tierLabel(t) + ' · 아직"></i>'; }).join('') + '</span>';
       }
-      var subState = done ? (res ? '완료 — ' + esc(endingTitlePlain(res.title)) : '완료') : (inRun ? '진행 중 — ' + esc(runPh) + ' ' + Math.min(S.run.step + 1, g.rhythm.length) + '/' + g.rhythm.length : (avail ? '도전 가능' : '앞 관문을 지나야 열려요'));
+      var subState = done ? (res ? '완료 — ' + esc(endingTitlePlain(res.title)) : '완료') : (inRun ? '진행 중 — ' + esc(runPhLabel) + ' ' + Math.min(S.run.step + 1, g.rhythm.length) + '/' + g.rhythm.length : (avail ? '도전 가능' : '앞 관문을 지나야 열려요'));
       html += '<button type="button" class="' + cls + '" data-gate="' + no + '" ' + ((!done && !avail) ? 'disabled' : '') + '>' +
         '<span class="gnum">' + pad2(no) + '</span>' +
         '<span><span class="gname">' + esc(g.place) + ' <small style="font-weight:600;color:var(--shell-muted)">《' + esc(g.title) + '》</small></span>' +
@@ -899,7 +938,7 @@
         (endingTitleParts(res ? res.title : e.title).chip ? '<span class="ending-prefix">✦ ' + esc(endingTitleParts(res ? res.title : e.title).chip) + '</span>' : '') + '</div>' +
         '<div class="ending-title">' + esc(endingTitlePlain(res ? res.title : e.title)) + '</div><div class="ending-sum">' + storyHtml(e.summary) + '</div></div>' +
         '<div class="card-sub">기념품 · ' + esc(g.souvenir.name) + ' · 문지기 ' + esc(g.keeper.name) + '</div>' +
-        '<div class="btn-row"><button class="btn" id="m-replay" data-close="1">이 관문 다시 걸어보기</button><button class="btn primary" data-close="1">항해도로</button></div>', function (m) {
+        '<div class="btn-row"><button class="btn" id="m-replay" data-close="1">이 관문 다시 걸어보기</button><button class="btn primary" data-close="1">지도로</button></div>', function (m) {
           $('#m-replay', m).addEventListener('click', function () { closeModal(); enterGate(no, true); });
         });
       return;
@@ -926,7 +965,7 @@
   function onBranchPin(id) {
     var br = GR.branches.filter(function (b) { return b.id === id; })[0]; if (!br) return;
     var st = S.branches[id];
-    if (st) { toast(st.ok ? '이미 성공한 거점이에요 — ' + br.name : '이번 항해에서는 이미 지나간 거점이에요'); return; }
+    if (st) { toast(st.ok ? '이미 성공한 거점이에요 — ' + br.name : '이번 모험에서는 이미 지나간 거점이에요'); return; }
     /* 조건 확인 (팩 데이터 branch.need) */
     if (!branchNeedOk(br)) { toast((br.need && br.need.why) || br.needText || '아직 조건이 맞지 않아요'); return; }
     openBranch(br);
@@ -1057,7 +1096,7 @@
   /* ────────────────────────────── 관문 게임북 엔진 ────────────────────────────── */
   function travelFx(fromName, toName, n, cb) {
     var d = document.createElement('div'); d.className = 'travelfx';
-    d.innerHTML = '<div class="tf-kicker">항로를 잇는다</div><svg class="tf-svg" viewBox="0 0 300 60" aria-hidden="true"><path class="tf-path" d="M14 46 C 80 10, 200 70, 286 16"/><circle class="tf-boat" r="6" cx="14" cy="46"/></svg><div class="tf-names">' + esc(fromName) + ' → ' + esc(toName) + '</div><div class="tf-sub">항로 ' + n + '번째 섬 · 탭하면 건너뛰어요</div>';
+    d.innerHTML = '<div class="tf-kicker">길을 잇는다</div><svg class="tf-svg" viewBox="0 0 300 60" aria-hidden="true"><path class="tf-path" d="M14 46 C 80 10, 200 70, 286 16"/><circle class="tf-boat" r="6" cx="14" cy="46"/></svg><div class="tf-names">' + esc(fromName) + ' → ' + esc(toName) + '</div><div class="tf-sub">관문 ' + n + ' · 탭하면 건너뛰어요</div>';
     document.body.appendChild(d);
     var done = false;
     function finish() { if (done) return; done = true; d.remove(); if (cb) cb(); }
@@ -1079,16 +1118,25 @@
   function phase() { var g = gate(S.run.gateNo); return g.rhythm[Math.min(S.run.step, g.rhythm.length - 1)]; }
   function advance() { S.run.step++; save(); renderStory(); }
 
+  /* HUD 6칸 이름 옆 인라인 SVG 아이콘 — 등불·체력·신뢰·상처·단서·동료 (텍스트만으로 읽던 칸을 한눈에) */
+  var HUD_ICO = {
+    lantern: '<svg class="hico hico-lantern" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 3.6h5"/><path d="M12 3.6v2"/><path d="M8 6.4h8l1 11.1a2 2 0 0 1-2 2.2h-6a2 2 0 0 1-2-2.2z"/><path d="M12 10.4c1.3 1.5 2 2.5 2 3.5a2 2 0 0 1-4 0c0-1 .7-2 2-3.5z" fill="currentColor" stroke="none"/></svg>',
+    hp: '<svg class="hico hico-hp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 20.2s-7.2-4.5-7.2-9.7A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.2 2.8c0 5.2-7.2 9.7-7.2 9.7z"/></svg>',
+    trust: '<svg class="hico hico-trust" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2 5.2 5.6.3-4.4 3.5 1.5 5.4L12 15l-4.7 3 1.5-5.4L4.4 9.1 10 8.8z"/></svg>',
+    wound: '<svg class="hico hico-wound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="rotate(-45 12 12)"><rect x="2.6" y="8.8" width="18.8" height="6.4" rx="3.2"/><rect x="8.6" y="9.8" width="6.8" height="4.4" rx="1.1"/><path d="M5.4 12h.01M7.6 12h.01M16.4 12h.01M18.6 12h.01"/></g></svg>',
+    clue: '<svg class="hico hico-clue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.4" cy="10.4" r="6.2"/><path d="M15.2 15.2 20.4 20.4"/></svg>',
+    companion: '<svg class="hico hico-companion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19.4a5.6 5.6 0 0 1 11.2 0"/><circle cx="17.2" cy="10" r="2.4"/><path d="M15.4 19.4a4.4 4.4 0 0 1 5.9-3.7"/></svg>'
+  };
   function hudHtml(g) {
     var sh = S.sheet;
     function pips(n, max, cls) { var o = ''; for (var i = 0; i < max; i++) o += '<i class="pip ' + (i < n ? 'on ' + cls : '') + '"></i>'; return '<span class="pips">' + o + '</span>'; }
     var h = '<div class="hud">';
-    h += '<span class="hud-stat" title="등불"><span class="lbl">등불</span>' + pips(sh.lantern, R.start.lanternMax, 'lantern') + '<b>' + sh.lantern + '</b></span>';
-    h += '<span class="hud-stat" title="체력"><span class="lbl">체력</span>' + pips(sh.hp, R.start.hpMax, 'hp') + '<b>' + sh.hp + '</b></span>';
-    h += '<span class="hud-stat" title="신뢰"><span class="lbl">신뢰</span>' + pips(sh.trust, 5, 'trust') + '<b>' + sh.trust + '</b></span>';
-    h += '<span class="hud-stat" title="상처"><span class="lbl">상처</span>' + pips(sh.wounds.length, R.start.wounds, 'wound') + '<b>' + sh.wounds.length + '</b></span>';
-    h += '<button type="button" class="hud-badge" id="hud-clues" title="단서 목록"><span>단서</span><b>' + sh.clues.length + '</b></button>';
-    h += '<button type="button" class="hud-badge" id="hud-comp" title="동료 목록"><span>동료</span><b>' + sh.companions.length + '</b></button>';
+    h += '<span class="hud-stat" title="등불"><span class="lbl">' + HUD_ICO.lantern + '등불</span>' + pips(sh.lantern, R.start.lanternMax, 'lantern') + '<b>' + sh.lantern + '</b></span>';
+    h += '<span class="hud-stat" title="체력"><span class="lbl">' + HUD_ICO.hp + '체력</span>' + pips(sh.hp, R.start.hpMax, 'hp') + '<b>' + sh.hp + '</b></span>';
+    h += '<span class="hud-stat" title="신뢰"><span class="lbl">' + HUD_ICO.trust + '신뢰</span>' + pips(sh.trust, 5, 'trust') + '<b>' + sh.trust + '</b></span>';
+    h += '<span class="hud-stat" title="상처"><span class="lbl">' + HUD_ICO.wound + '상처</span>' + pips(sh.wounds.length, R.start.wounds, 'wound') + '<b>' + sh.wounds.length + '</b></span>';
+    h += '<button type="button" class="hud-badge" id="hud-clues" title="단서 목록"><span class="lbl">' + HUD_ICO.clue + '단서</span><b>' + sh.clues.length + '</b></button>';
+    h += '<button type="button" class="hud-badge" id="hud-comp" title="동료 목록"><span class="lbl">' + HUD_ICO.companion + '동료</span><b>' + sh.companions.length + '</b></button>';
     h += '</div>';
     return h;
   }
@@ -1288,10 +1336,10 @@
     var view = g.view || [50, 50, 1.6];
     var ph = (r.bad ? 'BAD' : (r.step >= g.rhythm.length ? 'DONE' : phase()));
     var html = '<div class="stage">';
-    html += '<div class="stage-art" data-vx="' + view[0] + '" data-vy="' + view[1] + '" data-vz="' + view[2] + '" style="background-position:' + view[0] + '% ' + view[1] + '%"></div>';
+    html += '<div class="stage-art stage-bg" data-vx="' + view[0] + '" data-vy="' + view[1] + '" data-vz="' + view[2] + '" style="background-position:' + view[0] + '% ' + view[1] + '%"></div>';
     html += '<div class="stage-top"><div class="stage-toprow"><div class="gate-tag">' + pad2(g.no) + ' · ' + esc(g.place) + '<small>《' + esc(g.title) + '》</small></div>' +
-      '<button type="button" class="mini-chip" id="story-sheetmap" title="별빛 항해도를 펼쳐 보기">항해도 펼치기</button>' +
-      '<button type="button" class="mini-chip" id="hud-back" title="항해도 화면으로" aria-label="항해도 화면으로">항해도로</button></div>' + hudHtml(g) + '</div>';
+      '<button type="button" class="mini-chip" id="story-sheetmap" title="별빛 항해도를 펼쳐 보기">지도 펼치기</button>' +
+      '<button type="button" class="mini-chip" id="hud-back" title="지도 화면으로" aria-label="지도 화면으로">지도로</button></div>' + hudHtml(g) + '</div>';
     html += '<div class="stage-show"><div class="keeper"><span class="keeper-box imgbox-host">' + imgBox(g.keeper.img, 'keeper-box', g.keeper.short) + '</span><span class="keeper-name">' + esc(g.keeper.name) + '</span></div></div>';
     html += '<div class="panel" id="story-panel"><div class="panel-scroll" id="story-scroll">' + beatHtml(g, ph) + '</div></div>';
     html += '<div class="actionbar" id="story-actionbar"></div>';
@@ -1454,7 +1502,7 @@
     var r = S.run, h = '';
     var narrow = isNarrow();
     var page = narrow ? clamp(r.b1Page || 0, 0, 2) : 2;
-    h += beatTag('B1 · 현장');
+    h += beatTag('현장');
     /* 모바일: 긴 대사를 3장(현장 설명 → 문지기 대사 → 선택지)으로 나눠 스크롤 없이 한 장씩 */
     if (!narrow || page === 0) h += '<p class="narr">' + storyHtml(g.narration) + '</p>';
     if (!narrow || page === 1) h += keeperLineHtml(g);
@@ -1485,11 +1533,11 @@
   function b2Html(g) {
     var r = S.run;
     if (r.choiceKey === 'M') {
-      return beatTag('B2 · 기억의 문') + '<div class="quote">' + storyHtml(g.memory.text) + '</div>' + effHtml([eff('clue', '단서 · ' + g.clues.M), eff('trust', '신뢰 +1')]) + '<div class="btn-row"><button class="btn primary" id="b2-next">계속 →</button></div>';
+      return beatTag('기억의 문') + '<div class="quote">' + storyHtml(g.memory.text) + '</div>' + effHtml([eff('clue', '단서 · ' + g.clues.M), eff('trust', '신뢰 +1')]) + '<div class="btn-row"><button class="btn primary" id="b2-next">계속 →</button></div>';
     }
     if (!r.first || !r.first.resolved) {
       var c = g.choices.filter(function (x) { return x.key === r.choiceKey; })[0];
-      var h = beatTag('B2 · 첫 판정') + '<p class="narr"><strong>' + esc(r.choiceKey) + '</strong> · ' + storyHtml(c.label) + '</p>';
+      var h = beatTag('첫 판정') + '<p class="narr"><strong>' + esc(r.choiceKey) + '</strong> · ' + storyHtml(c.label) + '</p>';
       if (r.choiceKey === 'C') {
         var bonus = 1 + companionBonus() + (r.duelBonus || 0) + (r.lanternBurn ? 1 : 0) - woundPenalty();
         h += diceBoxHtml({ target: g.b5Target, bonus: bonus, where: 'first', idPrefix: 'first' });
@@ -1503,7 +1551,7 @@
     }
     var f = r.first;
     var fx = (r.fx && r.fx.where === 'first') ? (' fx-' + (f.ok ? (f.crit ? 'crit' : 'ok') : (f.fumble ? 'fumble' : 'no'))) : '';
-    var out = beatTag('B2 · 첫 판정 결과');
+    var out = beatTag('첫 판정');
     if (f.d) {
       out += '<div class="dice-box result-dice' + fx + '"><div class="dice-row"><div class="die landed" aria-hidden="true">' + dieFace(f.d) + '</div><div><div class="out-main ' + (f.ok ? 'ok' : 'no') + '">' + (f.ok ? (f.crit ? '별빛이 번뜩! 성공!' : '성공!') : (f.fumble ? '풍덩! 상처 1칸' : '아쉬워요 — 다음엔 돼요')) + '</div><div class="dice-sub">주사위 ' + f.d + '</div>' +
         (f.crit ? '<span class="badge crit">6 · 별빛 한 점</span>' : '') + (f.fumble ? '<span class="badge fumble">1 · 풍덩!</span>' : '') + '</div></div>' + fxHtml(f.ok, f.crit) + '</div>';
@@ -1676,7 +1724,7 @@
   }
   function b3Html(g) {
     var r = S.run, du = ensureDuel(g);
-    var h = beatTag('B3 · 교양 상식 결투 — ' + (g.boss ? '보스 ' : '') + du.qs.length + '문항');
+    var h = beatTag('상식 결투 · ' + (g.boss ? '보스 ' : '') + du.qs.length + '문항');
     if (!du.done) {
       var q = du.qs[du.idx];
       if (du.idx === 0 && !du.answered) h += '<p class="narr crisis">' + storyHtml(g.crisis.text) + '</p>';
@@ -1726,8 +1774,8 @@
     var effs = [];
     if (perfect) { effs.push(eff('gain', '다음 주사위 든든 ↑↑'), eff('clue', '단서 · 결투에서 얻은 통찰')); }
     else if (pass) { effs.push(eff('', '통과 — 보너스 없음')); }
-    else { effs.push(eff('loss', '등불 −1'), eff('', '우회 전개 (Fail-Forward)')); }
-    h += '<div class="qcard"><div class="qmeta"><span class="chip gold">' + c + ' / ' + n + ' 정답</span>' + (perfect ? '<span class="chip teal">완벽한 결투!</span>' : (pass ? '<span class="chip">아슬아슬 통과</span>' : '<span class="chip red">우회 전개</span>')) + '</div>';
+    else { effs.push(eff('loss', '등불 −1'), eff('', '다른 길로 돌아가기')); }
+    h += '<div class="qcard"><div class="qmeta"><span class="chip gold">' + c + ' / ' + n + ' 정답</span>' + (perfect ? '<span class="chip teal">완벽한 결투!</span>' : (pass ? '<span class="chip">아슬아슬 통과</span>' : '<span class="chip red">다른 길로</span>')) + '</div>';
     h += '<p class="narr">' + storyHtml(perfect || pass ? g.crisis.success : g.crisis.fail) + '</p>' + effHtml(effs) +
       '<div class="btn-row"><button type="button" class="btn primary" id="b3-next">계속 →</button></div></div>';
     return h;
@@ -1760,7 +1808,7 @@
 
   /* ── B4 반전 ── */
   function b4Html(g) {
-    var h = beatTag('B4 · 반전');
+    var h = beatTag('반전');
     h += '<div class="twist-banner">반전!</div>';
     h += '<p class="narr">' + storyHtml(g.twist) + '</p>';
     if (g.quote) h += '<div class="quote">' + storyHtml(g.quote) + '</div>';
@@ -1777,7 +1825,7 @@
   function b5Html(g) {
     var r = S.run;
     var narrow = isNarrow();
-    var h = beatTag('B5 · 갈림 판정');
+    var h = beatTag('이야기 갈림길');
     if (!r.fork) {
       var bonus = forkBonus(g);
       h += '<div class="fork-head">' + chanceHtml(g.b5Target, bonus) + '<div class="dice-tags">' + diceTagsHtml('fork') + '</div>' +
@@ -1908,13 +1956,13 @@
     if (!r.mirror) { r.mirror = { q: pickV5(g), picked: null, tag: null, bias: null }; save(); }
     var m = r.mirror, q = m.q;
     var narrow = isNarrow();
-    var h = beatTag('B6 · 마음 거울');
+    var h = beatTag('마음 거울');
     var ctx = '<div class="mirror-ctx"><span class="mirror-ctx-k">관문의 한 줄 성찰</span><span class="mirror-ctx-q">' + esc(g.mirror.question) + '</span></div>';
     var cardHead = '<div class="mirror-card-h"><span class="mirror-card-k">✦ 마음 거울 카드</span><span class="mirror-card-note">정답은 없어요 — 방금 장면에 비춰 본 내 마음에 더 가까운 쪽을 골라 봐</span></div>';
     var short = isShortScreen();
     if (m.picked !== null) {
       var reply = g.mirror.replies[m.bias] || '';
-      var biasLabel = { hidden: '숨은 마음 (히든 성향)', special: '뜨거운 마음 (특별 성향)', normal: '차분한 마음 (일반 성향)' }[m.bias];
+      var biasLabel = { hidden: '숨은 마음', special: '뜨거운 마음', normal: '차분한 마음' }[m.bias];
       if (!short) h += ctx; /* 아주 짧은 화면에서는 성찰 줄을 생략해 한 화면 유지 */
       var cardHeadP = '<div class="mirror-card-h"><span class="mirror-card-k">✦ 마음 거울 카드</span></div>';
       h += '<div class="mirror-card picked">' + (short ? cardHeadP : cardHead) + '<div class="v5q">' + fmtMathHtml(q.q) + '</div>' +
@@ -2102,7 +2150,7 @@
   function endingHtml(g) {
     var r = S.run, e = r.ending;
     if (!e) { finalizeEnding(g); e = r.ending; }
-    var h = beatTag('B7 · 엔딩 카드 — ' + pad2(g.no) + ' ' + g.place);
+    var h = beatTag('관문 결말 — ' + pad2(g.no) + ' ' + g.place);
     var cpx = G.meta.copy || {};
     var cliff = (IMG && IMG.slots && IMG.slots.climax) || '';
     if (g.no === 10 && S.themeEnding && cliff) {
@@ -2114,7 +2162,7 @@
       (ep.chip ? '<span class="ending-prefix">✦ ' + esc(ep.chip) + '</span>' : '') + '</div>';
     h += '<div class="ending-title">' + esc(ep.text) + '</div>';
     h += '<div class="ending-sum">' + storyHtml(e.summary) + '</div>';
-    if (e.bookLine) h += '<div class="ending-book">항해일지 · ' + storyHtml(e.bookLine) + '</div>';
+    if (e.bookLine) h += '<div class="ending-book">모험 일지 · ' + storyHtml(e.bookLine) + '</div>';
     h += '<div class="ending-rewards"><span class="reward-item"><span class="ri">' + imgBox(g.souvenir.img, 'ri', g.souvenir.name.slice(0, 2)) + '</span>기념품 · ' + esc(g.souvenir.name) + '</span>';
     if (e.tier === 'special') h += '<span class="chip violet">신뢰 +1</span>';
     if (g.no <= 9 && hasCompanion(g.no)) h += '<span class="chip teal">동료 합류 · ' + esc(g.keeper.short) + '</span>';
@@ -2136,24 +2184,24 @@
       }
       var nx = G.meta.next;
       if (nx) {
-        h += '<div class="card soft"><div class="card-title">다음 항로 — ' + esc(nx.themeNo + ' ' + nx.label + ' 《' + nx.chapterTitle + '》') + '</div><div class="card-sub">' + storyHtml(nx.teaser || '') + '</div>' +
-          '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button type="button" class="btn primary" id="end-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') + '<button type="button" class="btn" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">항해도</button></div></div>';
+        h += '<div class="card soft"><div class="card-title">다음 모험 — ' + esc(nx.themeNo + ' ' + nx.label + ' 《' + nx.chapterTitle + '》') + '</div><div class="card-sub">' + storyHtml(nx.teaser || '') + '</div>' +
+          '<div class="btn-row" style="margin-top:10px">' + (GR.mapshop ? '<button type="button" class="btn primary" id="end-mapshop">' + esc(GR.mapshop.name) + ' 열기 →</button>' : '') + '<button type="button" class="btn" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">지도</button></div></div>';
       } else {
-        h += '<div class="btn-row"><button type="button" class="btn primary" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">항해도</button></div>';
+        h += '<div class="btn-row"><button type="button" class="btn primary" id="end-record">여정 기록</button><button type="button" class="btn" id="end-map">지도</button></div>';
       }
     } else {
       var nx = g.no + 1;
-      h += '<div class="btn-row"><button type="button" class="btn primary" id="end-next">다음 관문 — ' + pad2(nx) + ' ' + esc(gate(nx).place) + ' →</button><button type="button" class="btn" id="end-map">항해도로</button></div>';
+      h += '<div class="btn-row"><button type="button" class="btn primary" id="end-next">다음 관문 — ' + pad2(nx) + ' ' + esc(gate(nx).place) + ' →</button><button type="button" class="btn" id="end-map">지도로</button></div>';
       if (S.branches['b' + g.no] === undefined) {
         var br = GR.branches.filter(function (b) { return b.after === g.no; })[0];
-        if (br) h += '<div class="dice-sub">떠나기 전에 항해도에서 분기 거점 「' + esc(br.name) + '」을 살펴볼 수 있어요 (' + esc(br.needText) + ').</div>';
+        if (br) h += '<div class="dice-sub">떠나기 전에 지도에서 분기 거점 「' + esc(br.name) + '」을 살펴볼 수 있어요 (' + esc(br.needText) + ').</div>';
       }
     }
     return h;
   }
   function badHtml(kind) {
     var bt = (G.meta.copy && G.meta.copy.badTitles) || {};
-    var title = kind === 'lantern' ? (bt.lantern || '안개에 삼켜진 등불') : (bt.hp || '지친 항해사');
+    var title = kind === 'lantern' ? (bt.lantern || '안개에 삼켜진 등불') : (bt.hp || '지친 모험가');
     var txt = kind === 'lantern'
       ? '등불이 모두 꺼지자 하얀 안개가 사방을 덮쳤다. 앞이 보이지 않는다… 잠시 숨을 고르고 다시 불을 붙여야 한다.'
       : '체력이 바닥나 무릎이 꺾였다. 파도 소리마저 멀게 들린다… 잠시 숨을 고르고 다시 일어서야 한다.';
@@ -2312,7 +2360,7 @@
     var h = '';
     var cp = G.meta.copy || {};
     var mt = IT.titles.filter(function (t) { return t.key === S.mainTitle; })[0];
-    var backLbl = { map: '항해도로', story: '게임북으로', cover: '표지로', mapshop: '의뢰소로', lobby: '테마 목록으로' }[recordReturn] || '항해도로';
+    var backLbl = { map: '지도로', story: '게임북으로', cover: '표지로', mapshop: '의뢰소로', lobby: '테마 목록으로' }[recordReturn] || '지도로';
     h += '<div class="rec-top"><button type="button" class="btn small" id="record-back">← ' + esc(backLbl) + '</button></div>';
     h += '<div class="card"><div class="section-h"><h3>여정 기록</h3><span class="n">관문 ' + clearedCount() + ' / 10 · 결말 ' + S.dex.endingsSeen.length + ' / ' + IT.endings.length + '</span></div>';
     h += '<div class="cover-stats" style="margin-top:6px"><span class="chip gold">칭호 · ' + esc(mt ? mt.label : '아직 없음') + '</span><span class="chip">기념품 ' + S.sheet.items.length + '/' + IT.souvenirs.length + '</span><span class="chip">동료 ' + S.sheet.companions.length + '/' + IT.companions.length + '</span><span class="chip">신뢰 ' + S.sheet.trust + '/5</span><span class="chip">통과한 상식 ' + (S.dex.correct || 0) + ' / ' + (S.dex.answered || 0) + '</span><span class="chip">' + esc(cp.voyageWord || '여정') + ' ' + (S.dex.runs || 0) + '회 완주</span></div></div>';
@@ -2403,7 +2451,7 @@
     var MS = GR.mapshop;
     if (!MS) {
       el.innerHTML = '<div class="card"><div class="card-title">거점 의뢰소</div><div class="card-sub">이 테마에는 거점 의뢰소가 없어요.</div>' +
-        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">항해도로</button></div></div>';
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">지도로</button></div></div>';
       var gm0 = $('#ms-go-map', el); if (gm0) gm0.addEventListener('click', function () { show('map'); });
       return;
     }
@@ -2411,8 +2459,8 @@
       var lk = MS.locked || {};
       el.innerHTML = '<div class="card"><div class="card-title">' + esc((MS.kicker || '거점 의뢰소') + ' · 「' + MS.name + '」') + '</div><div class="card-sub">' + esc(lk.place || '') + '</div>' +
         '<div class="mapshop-hero" style="margin-top:10px"><div class="msfg"><h2>' + esc(lk.title || MS.name) + '</h2><div class="sign">' + esc(lk.sign || '') + '</div></div></div>' +
-        '<p class="narr" style="margin-top:10px">' + esc(lk.note || '시험 문제 0 · 타이머 0 · 정답/오답 0 — 해도 조각 세 장 중 한 장을 고르면 그 조각이 오늘의 항로가 됩니다.') + '</p>' +
-        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">항해도로</button></div></div>';
+        '<p class="narr" style="margin-top:10px">' + esc(lk.note || '시험 문제 0 · 타이머 0 · 정답/오답 0 — 해도 조각 세 장 중 한 장을 고르면 그 조각이 오늘의 길이 됩니다.') + '</p>' +
+        '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn" id="ms-go-map">지도로</button></div></div>';
       var gm = $('#ms-go-map', el); if (gm) gm.addEventListener('click', function () { show('map'); });
       return;
     }

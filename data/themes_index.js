@@ -3,14 +3,15 @@
    · 성좌 추가 = THEME_CONSTELLATIONS에 한 줄 + THEME_INDEX에 그 성좌의 테마 줄들 (로비 탭·성좌 미니맵 자동 생성)
    · enabled:false / state:'coming-soon' 슬롯은 표지에서 '준비 중' 실루엣으로만 보이고, 파일을 요청하지 않는다.
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
-   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20 · 성좌 5 〈톱니의 별〉 21~25 (미래와 기계의 궤도 · 13·20·07·02·32)
-   · 01~25 · 5개 성좌 전량 열림 (25/25) — 제1~5성좌 25테마 모두 open */
+   · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20 · 성좌 5 〈톱니의 별〉 21~25 (미래와 기계의 궤도 · 13·20·07·02·32) · 성좌 6 〈왕관의 별〉 26~30 (원소와 전설의 대륙 〈불꽃과 서리의 왕좌〉 · 23·24·25·26·28)
+   · 01~30 · 6개 성좌 전량 열림 (30/30) — 제1~6성좌 30테마 모두 open */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
   { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
   { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' },
   { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' },
-  { id: 'constellation_05_gear', order: 5, name: '제5성좌 〈톱니의 별〉', star: '✦', motif: 'gear', state: 'open', bg: 'img/constellations/bg_constellation_05_gear.webp' }
+  { id: 'constellation_05_gear', order: 5, name: '제5성좌 〈톱니의 별〉', star: '✦', motif: 'gear', state: 'open', bg: 'img/constellations/bg_constellation_05_gear.webp' },
+  { id: 'constellation_06_crown', order: 6, name: '제6성좌 〈왕관의 별〉', star: '✦', motif: 'crown', state: 'open', bg: 'img/constellations/bg_constellation_06_crown.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -42,5 +43,11 @@ window.THEME_INDEX = [
   { slot: '22', no: '20', origThemeNo: '20', key: 'robot_city',       label: '로봇 도시',  chapterTitle: '로봇들의 첫 쉬는 시간',     constellation: 'constellation_05_gear', order: 2, displayOrder: '22', file: 'themes/theme22.js', base: 'themes/22/img/', enabled: true, state: 'open', saveKey: 'angae_theme22_v1' },
   { slot: '23', no: '07', origThemeNo: '07', key: 'cyber_future',     label: '사이버 미래', chapterTitle: '도시에서 사라진 0번 버스', constellation: 'constellation_05_gear', order: 3, displayOrder: '23', file: 'themes/theme23.js', base: 'themes/23/img/', enabled: true, state: 'open', saveKey: 'angae_theme23_v1' },
   { slot: '24', no: '02', origThemeNo: '02', key: 'space_2027',       label: '우주 탐험',  chapterTitle: '두 번째 달이 부화한다',     constellation: 'constellation_05_gear', order: 4, displayOrder: '24', file: 'themes/theme24.js', base: 'themes/24/img/', enabled: true, state: 'open', saveKey: 'angae_theme24_v1' },
-  { slot: '25', no: '32', origThemeNo: '32', key: 'celestial_kingdom', label: '천공 왕국', chapterTitle: '거꾸로 내리는 비와 그 방의 창문', constellation: 'constellation_05_gear', order: 5, displayOrder: '25', file: 'themes/theme25.js', base: 'themes/25/img/', enabled: true, state: 'open', saveKey: 'angae_theme25_v1' }
+  { slot: '25', no: '32', origThemeNo: '32', key: 'celestial_kingdom', label: '천공 왕국', chapterTitle: '거꾸로 내리는 비와 그 방의 창문', constellation: 'constellation_05_gear', order: 5, displayOrder: '25', file: 'themes/theme25.js', base: 'themes/25/img/', enabled: true, state: 'open', saveKey: 'angae_theme25_v1' },
+
+  { slot: '26', no: '23', origThemeNo: '23', key: 'ice_kingdom', label: '얼음 왕국', chapterTitle: '눈송이 안의 왕국', constellation: 'constellation_06_crown', order: 1, displayOrder: '26', file: 'themes/theme26.js', base: 'themes/26/img/', enabled: true, state: 'open', saveKey: 'angae_theme26_v1' },
+  { slot: '27', no: '24', origThemeNo: '24', key: 'fire_kingdom', label: '불의 왕국', chapterTitle: '불사조의 두 번째 생일', constellation: 'constellation_06_crown', order: 2, displayOrder: '27', file: 'themes/theme27.js', base: 'themes/27/img/', enabled: true, state: 'open', saveKey: 'angae_theme27_v1' },
+  { slot: '28', no: '25', origThemeNo: '25', key: 'elf_forest', label: '엘프의 숲', chapterTitle: '숲이 이사 가는 밤', constellation: 'constellation_06_crown', order: 3, displayOrder: '28', file: 'themes/theme28.js', base: 'themes/28/img/', enabled: true, state: 'open', saveKey: 'angae_theme28_v1' },
+  { slot: '29', no: '26', origThemeNo: '26', key: 'dwarf_kingdom', label: '드워프 왕국', chapterTitle: '0번 수레의 비밀', constellation: 'constellation_06_crown', order: 4, displayOrder: '29', file: 'themes/theme29.js', base: 'themes/29/img/', enabled: true, state: 'open', saveKey: 'angae_theme29_v1' },
+  { slot: '30', no: '28', origThemeNo: '28', key: 'dragon_kingdom', label: '드래곤 왕국', chapterTitle: '그림자 비행단', constellation: 'constellation_06_crown', order: 5, displayOrder: '30', file: 'themes/theme30.js', base: 'themes/30/img/', enabled: true, state: 'open', saveKey: 'angae_theme30_v1' }
 ];
