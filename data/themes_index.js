@@ -4,14 +4,16 @@
    · enabled:false / state:'coming-soon' 슬롯은 표지에서 '준비 중' 실루엣으로만 보이고, 파일을 요청하지 않는다.
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
    · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20 · 성좌 5 〈톱니의 별〉 21~25 (미래와 기계의 궤도 · 13·20·07·02·32) · 성좌 6 〈왕관의 별〉 26~30 (원소와 전설의 대륙 〈불꽃과 서리의 왕좌〉 · 23·24·25·26·28)
-   · 01~30 · 6개 성좌 전량 열림 (30/30) — 제1~6성좌 30테마 모두 open */
+   · 성좌 7 〈등불의 별〉 31~35 (제7부 · 작고 달콤한 경이의 대륙 〈손바닥 위의 왕국들〉 · 정본 29·33·34·35·36)
+   · 01~35 · 7개 성좌 전량 열림 (35/35) — 제1~7성좌 35테마 모두 open */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
   { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
   { id: 'constellation_03_hourglass', order: 3, name: '제3성좌 〈모래시계의 별〉', star: '✦', motif: 'hourglass', state: 'open', bg: 'img/constellations/bg_constellation_03_hourglass.webp' },
   { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' },
   { id: 'constellation_05_gear', order: 5, name: '제5성좌 〈톱니의 별〉', star: '✦', motif: 'gear', state: 'open', bg: 'img/constellations/bg_constellation_05_gear.webp' },
-  { id: 'constellation_06_crown', order: 6, name: '제6성좌 〈왕관의 별〉', star: '✦', motif: 'crown', state: 'open', bg: 'img/constellations/bg_constellation_06_crown.webp' }
+  { id: 'constellation_06_crown', order: 6, name: '제6성좌 〈왕관의 별〉', star: '✦', motif: 'crown', state: 'open', bg: 'img/constellations/bg_constellation_06_crown.webp' },
+  { id: 'constellation_07_lantern', order: 7, name: '제7성좌 〈등불의 별〉', star: '✦', motif: 'lantern', state: 'open', bg: 'img/constellations/bg_constellation_07_lantern.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -49,5 +51,11 @@ window.THEME_INDEX = [
   { slot: '27', no: '24', origThemeNo: '24', key: 'fire_kingdom', label: '불의 왕국', chapterTitle: '불사조의 두 번째 생일', constellation: 'constellation_06_crown', order: 2, displayOrder: '27', file: 'themes/theme27.js', base: 'themes/27/img/', enabled: true, state: 'open', saveKey: 'angae_theme27_v1' },
   { slot: '28', no: '25', origThemeNo: '25', key: 'elf_forest', label: '엘프의 숲', chapterTitle: '숲이 이사 가는 밤', constellation: 'constellation_06_crown', order: 3, displayOrder: '28', file: 'themes/theme28.js', base: 'themes/28/img/', enabled: true, state: 'open', saveKey: 'angae_theme28_v1' },
   { slot: '29', no: '26', origThemeNo: '26', key: 'dwarf_kingdom', label: '드워프 왕국', chapterTitle: '0번 수레의 비밀', constellation: 'constellation_06_crown', order: 4, displayOrder: '29', file: 'themes/theme29.js', base: 'themes/29/img/', enabled: true, state: 'open', saveKey: 'angae_theme29_v1' },
-  { slot: '30', no: '28', origThemeNo: '28', key: 'dragon_kingdom', label: '드래곤 왕국', chapterTitle: '그림자 비행단', constellation: 'constellation_06_crown', order: 5, displayOrder: '30', file: 'themes/theme30.js', base: 'themes/30/img/', enabled: true, state: 'open', saveKey: 'angae_theme30_v1' }
+  { slot: '30', no: '28', origThemeNo: '28', key: 'dragon_kingdom', label: '드래곤 왕국', chapterTitle: '그림자 비행단', constellation: 'constellation_06_crown', order: 5, displayOrder: '30', file: 'themes/theme30.js', base: 'themes/30/img/', enabled: true, state: 'open', saveKey: 'angae_theme30_v1' },
+
+  { slot: '31', no: '29', origThemeNo: '29', key: 'fairy_kingdom', label: '요정 왕국', chapterTitle: '초대장보다 작은 손님', constellation: 'constellation_07_lantern', order: 1, displayOrder: '31', file: 'themes/theme31.js', base: 'themes/31/img/', enabled: true, state: 'open', saveKey: 'angae_theme31_v1' },
+  { slot: '32', no: '33', origThemeNo: '33', key: 'mushroom_kingdom', label: '버섯 왕국', chapterTitle: '밤마다 이사 가는 집', constellation: 'constellation_07_lantern', order: 2, displayOrder: '32', file: 'themes/theme32.js', base: 'themes/32/img/', enabled: true, state: 'open', saveKey: 'angae_theme32_v1' },
+  { slot: '33', no: '34', origThemeNo: '34', key: 'insect_kingdom', label: '곤충 왕국', chapterTitle: '등번호 없는 선수', constellation: 'constellation_07_lantern', order: 3, displayOrder: '33', file: 'themes/theme33.js', base: 'themes/33/img/', enabled: true, state: 'open', saveKey: 'angae_theme33_v1' },
+  { slot: '34', no: '35', origThemeNo: '35', key: 'toy_kingdom', label: '장난감 왕국', chapterTitle: '0번 방의 장난감', constellation: 'constellation_07_lantern', order: 4, displayOrder: '34', file: 'themes/theme34.js', base: 'themes/34/img/', enabled: true, state: 'open', saveKey: 'angae_theme34_v1' },
+  { slot: '35', no: '36', origThemeNo: '36', key: 'dessert_kingdom', label: '디저트 왕국', chapterTitle: '사라진 한 입', constellation: 'constellation_07_lantern', order: 5, displayOrder: '35', file: 'themes/theme35.js', base: 'themes/35/img/', enabled: true, state: 'open', saveKey: 'angae_theme35_v1' }
 ];

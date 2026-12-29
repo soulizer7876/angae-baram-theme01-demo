@@ -309,8 +309,8 @@
   /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
      · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
-     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별 · 'crown' 왕관 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
-  /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (천문도 배경 좌표) ── */
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별 · 'crown' 왕관 별 · 'lantern' 등불 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+  /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (README_CONSTELLATION_ART §4 좌표) ── */
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
     constellation_01_compass: 'img/constellations/bg_constellation_01_compass.webp',
@@ -318,7 +318,8 @@
     constellation_03_hourglass: 'img/constellations/bg_constellation_03_hourglass.webp',
     constellation_04_key: 'img/constellations/bg_constellation_04_key.webp',
     constellation_05_gear: 'img/constellations/bg_constellation_05_gear.webp',
-    constellation_06_crown: 'img/constellations/bg_constellation_06_crown.webp'
+    constellation_06_crown: 'img/constellations/bg_constellation_06_crown.webp',
+    constellation_07_lantern: 'img/constellations/bg_constellation_07_lantern.webp'
   };
   /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
   var CONS_BG_MISS = {};
@@ -436,6 +437,31 @@
       cr += '<circle class="sm-crown-dot" cx="' + (cx - 148) + '" cy="' + (cy - 286) + '" r="3.8"/><circle class="sm-crown-dot" cx="' + (cx + 148) + '" cy="' + (cy - 286) + '" r="3.8"/>';
       cr += '</g>';
       return cr;
+    }
+    if (motif === 'lantern') {
+      /* 등불의 별 문양 — 가운데 별을 등불 심지로 품는 금선 등불: 고리(cy−131) + 줄 + 지붕(모자) + 유리 등몸통(둥근 사각) + 세로 살 2 + 빛살 6 + 4각 별가루 4 + 지붕 구슬 2.
+         가운데 별(링 r66·눈금 r77)과 이름표 칩이 가운데를 덮으므로, 등몸통은 별 링 바깥 띠(최소 반경 85u)로 감싸고 아래 가장자리(cy+86)는 가운데 별 아래 칩 뒤로 숨는다.
+         위쪽 이웃 별 두 개(600·370 / 936·370)와 위 칩(32·34, y 231~301) 사이 빈 통로에 고리를 두고(간극 ≥29u), 빛살은 좌우 12°·0°·−12°(r100→116~118), 별가루는 지붕 어깨(250°·290° r124)과 몸통 아래 양옆(205°·335° r104, 가운데 칩 위)에 놓았다. */
+      var ln = '<g class="sm-lantern" aria-hidden="true">';
+      ln += '<circle class="sm-lantern-hook" cx="' + cx + '" cy="' + (cy - 131) + '" r="9"/>';
+      ln += '<path class="sm-lantern-cord" d="M' + cx + ' ' + (cy - 122) + ' V' + (cy - 112) + '"/>';
+      ln += '<path class="sm-lantern-cap" d="M' + (cx - 36) + ' ' + (cy - 112) + ' Q' + cx + ' ' + (cy - 118) + ' ' + (cx + 36) + ' ' + (cy - 112) + ' L' + (cx + 62) + ' ' + (cy - 86) + ' Q' + cx + ' ' + (cy - 84) + ' ' + (cx - 62) + ' ' + (cy - 86) + ' Z"/>';
+      ln += '<path class="sm-lantern-body" d="M' + (cx - 54) + ' ' + (cy - 86) + ' C' + (cx - 98) + ' ' + (cy - 56) + ' ' + (cx - 104) + ' ' + (cy + 56) + ' ' + (cx - 54) + ' ' + (cy + 86) + ' L' + (cx + 54) + ' ' + (cy + 86) + ' C' + (cx + 104) + ' ' + (cy + 56) + ' ' + (cx + 98) + ' ' + (cy - 56) + ' ' + (cx + 54) + ' ' + (cy - 86) + ' Z"/>';
+      ln += '<path class="sm-lantern-rib" d="M' + (cx - 78) + ' ' + (cy - 44) + ' C' + (cx - 88) + ' ' + (cy - 18) + ' ' + (cx - 88) + ' ' + (cy + 18) + ' ' + (cx - 78) + ' ' + (cy + 44) + '"/>';
+      ln += '<path class="sm-lantern-rib" d="M' + (cx + 78) + ' ' + (cy - 44) + ' C' + (cx + 88) + ' ' + (cy - 18) + ' ' + (cx + 88) + ' ' + (cy + 18) + ' ' + (cx + 78) + ' ' + (cy + 44) + '"/>';
+      [-1, 1].forEach(function (sd) {
+        [[12, 116], [0, 118], [-12, 116]].forEach(function (rd) {
+          var a = rd[0] * Math.PI / 180, r0 = 100, r1 = rd[1];
+          ln += '<path class="sm-lantern-ray" d="M' + (cx + sd * r0 * Math.cos(a)).toFixed(1) + ' ' + (cy + r0 * Math.sin(a)).toFixed(1) + ' L' + (cx + sd * r1 * Math.cos(a)).toFixed(1) + ' ' + (cy + r1 * Math.sin(a)).toFixed(1) + '"/>';
+        });
+      });
+      [[250, 124, 8], [290, 124, 8], [205, 104, 9], [335, 104, 9]].forEach(function (sp) {
+        var sa = sp[0] * Math.PI / 180, sr = sp[1], sL = sp[2];
+        ln += '<path class="sm-lantern-spark" d="' + spark4Path(+(cx + sr * Math.cos(sa)).toFixed(1), +(cy + sr * Math.sin(sa)).toFixed(1), sL, +(sL * 0.56).toFixed(1)) + '"/>';
+      });
+      ln += '<circle class="sm-lantern-bead" cx="' + (cx - 38) + '" cy="' + (cy - 104) + '" r="4.2"/><circle class="sm-lantern-bead" cx="' + (cx + 38) + '" cy="' + (cy - 104) + '" r="4.2"/>';
+      ln += '</g>';
+      return ln;
     }
     if (motif === 'key') {
       /* 열쇠의 별 문양 — 가운데 별 위 둥근 고리(보우: 금선 고리 + 점선 안고리 + 4각 별빛 구슬 + 좌우 장식점)와

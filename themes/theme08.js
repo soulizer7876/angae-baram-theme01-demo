@@ -1,5 +1,5 @@
-/* 안개바람 테마팩 · slot 08 · 14 desert_expedition 「사막 탐험」 */
-/* schema angae.theme-pack/v1 */
+/* 안개바람 테마팩 · slot 08 · 정본 14 desert_expedition 「사막 탐험」 (제2성좌 〈씨앗의 별〉 3/5) — 원문 무수정 · 규칙 층만 부가 */
+/* schema angae.theme-pack/v1 · 빌드: work/beta_adventure_theme08_build/build_theme08.py · 검증: tools/validate_theme_pack.py */
 (window.ANGAE_THEMES = window.ANGAE_THEMES || {})['08'] = {
  "schema": "angae.theme-pack/v1",
  "meta": {

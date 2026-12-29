@@ -1,10 +1,11 @@
-/* 「안개바람」 — 셸(4탭 · HUD · 지도 · 도감 · 의뢰소) */
+/* 「안개바람」 01 대항해시대 독립판 — 셸(Y 시스템 토큰 · 4탭 · HUD · 지도 · 도감 · 의뢰소)
+   디자인 토큰: work/ysystem/src/styles/tokens.css · themes/ocean.css 계승 */
 
 @font-face{font-family:'Pretendard';src:url('../fonts/PretendardVariable.woff2') format('woff2');font-weight:45 920;font-display:swap;}
 @font-face{font-family:'SUITE';src:url('../fonts/SUITE-Variable.woff2') format('woff2');font-weight:400 900;font-display:swap;}
 
 :root{
-  /* 디자인 토큰 */
+  /* Y 시스템 토큰 */
   --c-ink-900:#14263a; --c-ink-800:#1d3550; --c-ink-700:#2b4763; --c-ink-600:#3f5a75; --c-ink-500:#5b7089; --c-ink-400:#8698ab; --c-ink-300:#b6c2cf;
   --c-blue-700:#2b5c86; --c-blue-600:#34688f; --c-blue-100:#e7f0f7;
   --c-teal-800:#155a4e; --c-teal-700:#1b6f5f; --c-teal-600:#22806e; --c-teal-100:#e2f2ee;
@@ -14,7 +15,7 @@
   --font-sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
   --font-display:'SUITE','Pretendard','Apple SD Gothic Neo',system-ui,sans-serif;
 
-  /* 셸(밖) — 바다 톤 */
+  /* 셸(밖) — Y 시스템 바다 톤 */
   --shell-bg:#0e2b33;
   --shell-bg-2:#123a43;
   --shell-surface:#14414b;
@@ -429,6 +430,14 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap-svg .sm-crown .sm-crown-gem{fill:rgba(255,226,160,.55);stroke:rgba(230,194,122,.34);stroke-width:1.2;}
 .starmap-svg .sm-crown .sm-crown-dot{fill:rgba(255,226,160,.55);}
 .starmap-svg .sm-crown .sm-crown-spark{fill:rgba(255,226,160,.46);}
+.starmap-svg .sm-lantern .sm-lantern-hook{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.48);stroke-width:3;}
+.starmap-svg .sm-lantern .sm-lantern-cord{fill:none;stroke:rgba(230,194,122,.46);stroke-width:2.6;stroke-linecap:round;}
+.starmap-svg .sm-lantern .sm-lantern-cap{fill:rgba(230,194,122,.06);stroke:rgba(230,194,122,.46);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-lantern .sm-lantern-body{fill:rgba(230,194,122,.045);stroke:rgba(230,194,122,.44);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-lantern .sm-lantern-rib{fill:none;stroke:rgba(230,194,122,.34);stroke-width:1.8;stroke-linecap:round;}
+.starmap-svg .sm-lantern .sm-lantern-ray{fill:none;stroke:rgba(255,226,160,.46);stroke-width:2.6;stroke-linecap:round;}
+.starmap-svg .sm-lantern .sm-lantern-spark{fill:rgba(255,226,160,.46);}
+.starmap-svg .sm-lantern .sm-lantern-bead{fill:rgba(255,226,160,.55);stroke:rgba(230,194,122,.34);stroke-width:1.2;}
 .starmap-svg .sm-hub{fill:rgba(230,194,122,.55);}
 
 /* 별자리 궤적 — 꺼짐: 별가루 점선 아크 / 켜짐: 이중 금빛 실선 + 별가루 글로우 */
@@ -525,6 +534,14 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap.full .sm-crown .sm-crown-gem{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
 .starmap.full .sm-crown .sm-crown-dot{fill:#f6cf7c;}
 .starmap.full .sm-crown .sm-crown-spark{fill:#f6cf7c;}
+.starmap.full .sm-lantern .sm-lantern-hook{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-lantern .sm-lantern-cord{stroke:rgba(242,197,107,.68);}
+.starmap.full .sm-lantern .sm-lantern-cap{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-lantern .sm-lantern-body{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.68);}
+.starmap.full .sm-lantern .sm-lantern-rib{stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-lantern .sm-lantern-ray{stroke:#f6cf7c;}
+.starmap.full .sm-lantern .sm-lantern-spark{fill:#f6cf7c;}
+.starmap.full .sm-lantern .sm-lantern-bead{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
 .starmap.full .sm-hub{fill:#f6cf7c;}
 .starmap.full .sm-halo-wide{opacity:.85;}
 @keyframes smBreath{0%,100%{opacity:.62;}50%{opacity:1;}}

@@ -1,5 +1,5 @@
-/* 안개바람 테마팩 · slot 29 · 26 dwarf_kingdom 「드워프 왕국」 */
-/* schema angae.theme-pack/v1 */
+/* 안개바람 테마팩 · slot 29 · 정본 26 dwarf_kingdom 「드워프 왕국」 (제6성좌 〈왕관의 별〉 4/5장) — 원문 무수정 · 규칙 층만 부가 */
+/* schema angae.theme-pack/v1 · 빌드: work/beta_adventure_theme29_build/build_theme29.py · 검증: tools/validate_theme_pack.py */
 (window.ANGAE_THEMES = window.ANGAE_THEMES || {})['29'] = {
  "schema": "angae.theme-pack/v1",
  "meta": {

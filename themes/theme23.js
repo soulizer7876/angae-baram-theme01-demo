@@ -1,5 +1,5 @@
-/* 안개바람 테마팩 · slot 23 · 07 cyber_future 「사이버 미래」 */
-/* schema angae.theme-pack/v1 */
+/* 안개바람 테마팩 · slot 23 · 정본 07 cyber_future 「사이버 미래」 (제5성좌 〈톱니의 별〉 3/5장) — 원문 무수정 · 규칙 층만 부가 */
+/* schema angae.theme-pack/v1 · 빌드: work/beta_adventure_theme23_build/build_theme23.py · 검증: tools/validate_theme_pack.py */
 (window.ANGAE_THEMES = window.ANGAE_THEMES || {})['23'] = {
  "schema": "angae.theme-pack/v1",
  "meta": {

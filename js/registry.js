@@ -4,7 +4,7 @@
    · 저장은 두 겹이다.
        ① 테마별 진행  localStorage[pack.meta.saveKey]                 ← ANGAE.adapter.loadTheme/saveTheme
        ② 성좌 공용     localStorage['angae_profile_v1']  (PROFILE)    ← ANGAE.adapter.loadProfile/saveProfile
-     (저장 백엔드 교체 시 ANGAE.adapter의 네 함수만 갈아 끼운다.) */
+     (Supabase 이식 시 ANGAE.adapter의 네 함수만 갈아 끼운다. §3.2 어댑터 계약.) */
 (function () {
   'use strict';
 
@@ -60,7 +60,7 @@
   }
   function isEnabled(slot) { var e = entry(slot); return !!(e && e.enabled !== false); }
 
-  /* ────────────────────────────── 팩 최소 검증 ────────────────────────────── */
+  /* ────────────────────────────── 팩 최소 검증 (정식 스키마 검증은 tools/validate_theme_pack.py) ────────────────────────────── */
   function validate(pack) {
     var errs = [];
     if (!pack || typeof pack !== 'object') return { ok: false, errors: ['pack 없음'] };
