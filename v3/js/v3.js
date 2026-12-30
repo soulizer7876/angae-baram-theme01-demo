@@ -1,0 +1,66 @@
+(()=>{
+const T=ANGAE_THEMES['01'],G=T.gates,B='themes/01/img/',I=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)'),K='angae_v3_demo_v1',S={seen:0,sel:1,cons:0,cl:[0,0],mute:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const pd=n=>n<10?'0'+n:''+n;
+const EC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+const es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>EC[c]);
+const md=s=>es(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<b>$1</b>');
+const CS=THEME_CONSTELLATIONS.map(c=>({id:c.id,name:c.name,ts:THEME_INDEX.filter(t=>t.constellation===c.id).sort((a,b)=>a.order-b.order)}));
+const SH={1:{A:'거품 간격을 살펴본다',B:'루아에게 살짝 묻는다',C:'난간을 톡톡 두드린다',D:'조개 거울로 반짝인다'},2:{A:'물방울 방향을 쫓는다',B:'여관 주인을 묻는다',C:'손수건 달고 돌진한다',D:'밧줄 진동으로 잰다'}};
+const SU={1:"방금 딱총새우가 집게를 '딱!' 하고 튕겼는데 아무 소리도 안 났어.",2:'방금 내 코앞을 유리병 하나가 지나갔어!'};
+const RW={1:{s:'산호초 만의 무음 미로를 뚫고 유리병의 첫 단서를 찾았어요!',u:"02관문 '안개 해협'의 ✨ 기억의 문을 열 때 써요!"},2:{s:'안개 해협의 유령선 여관에서 유리병의 다음 행방을 찾았어요!',u:"03관문 '바닷새 절벽'의 ✨ 기억의 문을 열 때 써요!"}};
+const IC={observe:'🔍',talk:'💬',action:'✋',wit:'💡'};
+let AC=null;
+const un=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext);if(AC.state==='suspended')AC.resume()}catch(e){}};
+const tn=(f,t,d,ty,v)=>{if(!AC||S.mute)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v||.14,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d+.03)};
+const tp=()=>{un();tn(660,0,.08,'sine',.05)};
+const ch=()=>{un();[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tn(f,i*.09,.55,'triangle',.14));tn(261.63,0,.8,'sine',.07)};
+const sy=()=>{document.querySelectorAll('[data-snd]').forEach(e=>{e.textContent=S.mute?'🔇':'🔊';e.setAttribute('aria-pressed',String(!S.mute))})};
+document.addEventListener('pointerdown',un,{once:1});
+document.addEventListener('click',e=>{if(e.target.closest('[data-snd]')){S.mute=!S.mute;sv();sy();if(!S.mute)tp()}});
+(()=>{let h='';for(let i=0;i<16;i++)h+=`<i style="--x:${(i*37+5)%100}%;--y:${10+(i*53)%80}%;--s:${3+i%4}px;--t:${2.6+(i%5)*.5}s;--dl:${(i%7)*.45}s;--o:${.35+(i%4)*.15}"></i>`;I('sd').innerHTML=h})();
+const SC={};['so','sh','sg','sr','sv','sm'].forEach(k=>SC[k]=I(k));
+const go=n=>{for(const k in SC)SC[k].hidden=k!==n};
+let gn=1,lc=null,rwn=1,tvt,tt;
+const home=()=>{const n=+S.sel||1,co=CS[(n-1)/5|0],t=co.ts[(n-1)%5];I('hb').style.backgroundImage=`url(img/constellations/bg_${co.id}.webp)`;I('hc').textContent=co.name;I('ht').textContent=pd(n)+' '+t.label;
+if(n===1){const k=S.cl[0]?2:1,g=G[k-1];I('he').textContent='이어하기';I('hs').textContent='별빛 우편선과 소리를 삼킨 유리병';I('hp').textContent=`${pd(k)}관문 · ${g.place} — ${g.title}`;I('hg').textContent=k===1?'이어서 모험하기 →':'02관문으로 출발 →'}
+else{I('he').textContent='준비 중 · 다른 성좌';I('hs').textContent='이 시연판은 제1성좌 01 대항해시대만 실자산 연결 — 본체에선 같은 영화형 흐름으로 열려요';I('hp').textContent=`${pd(n)} 테마 · ${t.label} · 10관문`;I('hg').textContent='01 대항해시대 체험하기 →'}};
+const sheet=()=>{const sc=S.cons||0,sn=+S.sel||1;I('kl').innerHTML=CS.map((c,i)=>`<div class="cc${i===sc?' on':''}"><button class="ct" data-con="${i}"><img src="img/constellations/bg_${c.id}.webp" alt=""><span><b>${es(c.name)}</b><small>${c.ts[0].slot}~${c.ts[4].slot} · ${es(c.ts.map(t=>t.label).join(' · '))}</small></span></button>${i===sc?`<div class="th">${c.ts.map(t=>`<button class="tb${+t.slot===sn?' on':''}" data-pick="${t.slot}">${t.slot} ${es(t.label)}</button>`).join('')}</div>`:''}</div>`).join('')};
+const openK=()=>{S.cons=((+S.sel||1)-1)/5|0;sheet();I('kt').hidden=0;I('hm').setAttribute('aria-expanded','true')};
+const closeK=()=>{I('kt').hidden=1;I('hm').setAttribute('aria-expanded','false')};
+const av=a=>{a=a||{};const h=I('hr'),f=I('hf');f.innerHTML='';if(a.img){const im=document.createElement('img');im.src=a.img;f.appendChild(im)}else f.textContent=a.emoji||'🧒';if(a.sizePx)h.style.setProperty('--av',Math.max(32,Math.min(128,+a.sizePx||64))+'px');I('hn').textContent=a.name||'나';h.dataset.name=a.name||'탐험가';h.setAttribute('aria-label',(a.name||'탐험가')+' 탐험가');return h};
+const rx=ic=>{if(!ic)return;const a=I('ha'),h=I('hr'),k=I('ke');a.textContent=ic;[a,h,k].forEach(e=>e.classList.remove('p','l','h'));void a.offsetWidth;a.classList.add('p');h.classList.add('l');k.classList.add('h');clearTimeout(rx.t);rx.t=setTimeout(()=>h.classList.remove('l'),430)};
+const prog=n=>{let h='<span>01</span>';for(let i=1;i<=10;i++)h+=`<i class="${i===n?'c':(S.cl[i-1]||i<n?'d':'')}"></i>`;const p=I('pg');p.innerHTML=h+'<span>10</span>';p.setAttribute('aria-label',`관문 ${pd(n)} / 10`)};
+const gate=n=>{gn=n;const g=G[n-1],a=I('ar');a.style.backgroundImage=`url(${B}cover.webp)`;a.style.backgroundPosition=`${g.view[0]}% ${g.view[1]}%`;a.style.setProperty('--ox',g.view[0]+'%');a.style.setProperty('--oy',g.view[1]+'%');a.style.setProperty('--z',g.view[2]);I('ki').src=B+g.keeper.img;I('ki').alt=g.keeper.name;I('kn').textContent=g.keeper.name;I('gb').onclick=()=>{tp();if(gn===1){go('sh');home()}else{go('sm');map()}};av(window.ANGAE_V3_AVATAR||null);prog(n);story(g);go('sg');I('pa').scrollTop=0};
+const story=g=>{const n=g.no,p=I('pa');
+p.innerHTML=`<p class="su"><b>${es(g.keeperLine.speaker)} — ${es(g.place)}</b>“${es(SU[n])}”</p><button class="tg" id="tg" aria-expanded="false">이야기 원문 펼치기 ▾</button><div class="ob" id="ob" hidden><p><b>${es(g.place)} 《${es(g.title)}》</b> · ${es(g.genre)}</p><p>${es(g.narration)}</p><p><b>${es(g.keeperLine.speaker)}</b> ${es(g.keeperLine.text)}</p></div><div class="cd" id="cd">${g.choices.map(c=>{const ic=IC[c.axis]||'✨';return `<button class="ca" data-k="${c.key}" data-ic="${ic}"><span class="ch"><span class="ci">${ic}</span><span class="cl">${es(SH[n][c.key])}</span></span><span class="co">${es(c.label)}</span></button>`}).join('')}</div>`;
+p.scrollTop=0;
+I('tg').onclick=function(){const b=I('ob');b.hidden=!b.hidden;this.setAttribute('aria-expanded',String(!b.hidden));this.textContent=b.hidden?'이야기 원문 펼치기 ▾':'이야기 원문 접기 ▴'};
+const cs=I('cd');
+cs.onclick=e=>{const c=e.target.closest('.ca');if(c)pick(c.dataset.k)};
+cs.addEventListener('pointerover',e=>{const c=e.target.closest('.ca');if(c&&c!==lc){lc=c;rx(c.dataset.ic)}});
+cs.addEventListener('pointerout',e=>{const c=e.target.closest('.ca');if(c&&!c.contains(e.relatedTarget))lc=null});
+cs.addEventListener('focusin',e=>{const c=e.target.closest('.ca');if(c)rx(c.dataset.ic)})};
+const pick=k=>{const g=G[gn-1],c=g.choices.find(x=>x.key===k);if(!c)return;tp();rx(IC[c.axis]||'✨');const p=I('pa');p.innerHTML=`<div class="rz"><span class="rk">${IC[c.axis]||'✨'} ${es(c.axisLabel)} · ${es(SH[g.no][k])}</span><p class="rt">${md(c.result)}</p>${c.marker?`<p class="rm">${md(c.marker)}</p>`:''}</div><button class="bt c w" id="rn">관문 마치기 →</button>`;p.scrollTop=0;I('rn').onclick=()=>{tp();S.cl[g.no-1]=1;sv();reward(g.no)}};
+const reward=n=>{rwn=n;const g=G[n-1],e=g.endings[0],r=RW[n];let sp='';for(let i=0;i<14;i++){const a=i*25.7+(i%2)*9,d=92+(i%4)*22;sp+=`<i style="--dx:${Math.round(Math.cos(a*Math.PI/180)*d)}px;--dy:${Math.round(Math.sin(a*Math.PI/180)*d)}px;--dl:${(i%5)*.05}s"></i>`}
+I('rp').textContent=`관문 ${pd(n)} 클리어!`;I('rim').src=B+g.souvenir.img;I('rim').alt=g.souvenir.name;I('rtt').textContent=e.title;I('rln').textContent=e.bookLine;I('r1').textContent=r.s;I('r2').textContent=g.souvenir.name;I('r3').textContent=r.u;I('rwx').innerHTML=sp;
+const s=SC.sr;s.classList.remove('on');go('sr');void s.offsetWidth;s.classList.add('on');
+I('rok').onclick=()=>{tp();if(rwn===1)travel();else{go('sm');map()}};ch()};
+const travel=()=>{const g=G[1],s=SC.sv;I('tvi').src=B+g.marker;I('tvn').textContent='02 '+g.place;I('ae').textContent='도착! 02관문 · '+g.place;I('at').textContent=g.place+' · '+g.title;I('as').textContent=`${g.genre} — ${g.keeper.name}가 기다리고 있어요.`;s.classList.remove('arrived','run');go('sv');void s.offsetWidth;clearTimeout(tvt);if(RM.matches)s.classList.add('arrived');else{s.classList.add('run');tvt=setTimeout(()=>s.classList.add('arrived'),2200)}};
+const map=()=>{const cn=S.cl[0]?2:1;I('mx').innerHTML=T.graph.gates.map(x=>`<button class="mk${S.cl[x.no-1]?' d':x.no===cn?' c':x.no>2?' l':''}" data-g="${x.no}" style="left:${(x.x/16.72).toFixed(1)}%;top:${(x.y/9.41).toFixed(1)}%" aria-label="${pd(x.no)} ${es(x.place)}"><img src="${B}${x.marker}" alt=""><b>${pd(x.no)} ${es(x.place)}</b></button>`).join('');I('mg').textContent=pd(cn)+'관문으로 출발 →';I('mg').onclick=()=>{tp();gate(cn)};I('mb').onclick=()=>{tp();go('sh');home()}};
+const ts=m=>{const t=I('ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+I('jx').onclick=I('og').onclick=()=>{tp();S.seen=1;sv();go('sh');home()};
+I('re').onclick=()=>{tp();go('so')};
+I('hg').onclick=()=>{tp();if((+S.sel)!==1){S.sel=1;sv();home();return}gate(S.cl[0]?2:1)};
+I('hm').onclick=()=>{tp();openK()};
+I('kb').onclick=I('kx').onclick=closeK;
+I('kl').onclick=e=>{const c=e.target.closest('[data-con]'),p=e.target.closest('[data-pick]');if(c){S.cons=+c.dataset.con;sheet();return}if(p){tp();const n=+p.dataset.pick;S.sel=n;sv();closeK();home();if(n!==1)ts(`선택: ${CS[(n-1)/5|0].ts[(n-1)%5].label} — 이 시연판은 01 대항해시대만 실자산 연결돼요`)}};
+I('mx').addEventListener('click',e=>{const m=e.target.closest('[data-g]');if(!m)return;const n=+m.dataset.g;tp();if(n===1)gate(1);else if(n===2&&S.cl[0])gate(2);else ts('시연판은 01→02관문까지 열려 있어요 · 본체에선 10관문이 이어져요')});
+I('ag').onclick=()=>{tp();gate(2)};
+I('am').onclick=()=>{tp();go('sm');map()};
+/* 아바타 계약: renderHeroAvatar({img,name,sizePx,fullBody}) ← 본체 YSYS_ANGAE_HOST.getAvatar() → fullAvatar(64) 투명 PNG Data URL | null */
+window.ANGAE_V3_AVATAR=window.ANGAE_V3_AVATAR||null;
+window.ANGAE_V3={state:()=>S,renderHeroAvatar:av,openGate:gate,showReward:reward,startTravel:travel,renderHome:home,renderMap:map,go:go};
+sy();av(window.ANGAE_V3_AVATAR||null);if(S.seen){go('sh');home();ts('다시 오셨네요! 오프닝은 위 🎬 오프닝 버튼으로 다시 볼 수 있어요')}else go('so');
+})();
