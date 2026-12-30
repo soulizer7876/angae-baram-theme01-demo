@@ -5,7 +5,8 @@
    · saveKey: 그 테마의 localStorage 진행 키 (테마팩 meta.saveKey와 같은 값) · motif: 로비 성좌 미니맵 중심 문양
    · 성좌 1 〈나침반의 별〉 01~05 · 성좌 2 〈씨앗의 별〉 06~10 · 성좌 3 〈모래시계의 별〉 11~15 · 성좌 4 〈열쇠의 별〉 16~20 · 성좌 5 〈톱니의 별〉 21~25 (미래와 기계의 궤도 · 13·20·07·02·32) · 성좌 6 〈왕관의 별〉 26~30 (원소와 전설의 대륙 〈불꽃과 서리의 왕좌〉 · 23·24·25·26·28)
    · 성좌 7 〈등불의 별〉 31~35 (제7부 · 작고 달콤한 경이의 대륙 〈손바닥 위의 왕국들〉 · 정본 29·33·34·35·36)
-   · 01~35 · 7개 성좌 전량 열림 (35/35) — 제1~7성좌 35테마 모두 open */
+   · 성좌 8 〈거울의 별〉 36~40 (제8부 · 메아리와 꿈의 대륙 〈기억이 돌아오는 궁전〉 · 정본 30·37·27·39·40 · motif mirror)
+   · 01~40 · 8개 성좌 전량 열림 (40/40) — 제1~8성좌 40테마 완주판! */
 window.THEME_CONSTELLATIONS = [
   { id: 'constellation_01_compass', order: 1, name: '제1성좌 〈나침반의 별〉', star: '✦', motif: 'compass', state: 'open' },
   { id: 'constellation_02_seed',    order: 2, name: '제2성좌 〈씨앗의 별〉',   star: '✦', motif: 'seed',    state: 'open' },
@@ -13,7 +14,8 @@ window.THEME_CONSTELLATIONS = [
   { id: 'constellation_04_key', order: 4, name: '제4성좌 〈열쇠의 별〉', star: '✦', motif: 'key', state: 'open', bg: 'img/constellations/bg_constellation_04_key.webp' },
   { id: 'constellation_05_gear', order: 5, name: '제5성좌 〈톱니의 별〉', star: '✦', motif: 'gear', state: 'open', bg: 'img/constellations/bg_constellation_05_gear.webp' },
   { id: 'constellation_06_crown', order: 6, name: '제6성좌 〈왕관의 별〉', star: '✦', motif: 'crown', state: 'open', bg: 'img/constellations/bg_constellation_06_crown.webp' },
-  { id: 'constellation_07_lantern', order: 7, name: '제7성좌 〈등불의 별〉', star: '✦', motif: 'lantern', state: 'open', bg: 'img/constellations/bg_constellation_07_lantern.webp' }
+  { id: 'constellation_07_lantern', order: 7, name: '제7성좌 〈등불의 별〉', star: '✦', motif: 'lantern', state: 'open', bg: 'img/constellations/bg_constellation_07_lantern.webp' },
+  { id: 'constellation_08_mirror', order: 8, name: '제8성좌 〈거울의 별〉', star: '✦', motif: 'mirror', state: 'open', bg: 'img/constellations/bg_constellation_08_mirror.webp' }
 ];
 
 window.THEME_INDEX = [
@@ -57,5 +59,11 @@ window.THEME_INDEX = [
   { slot: '32', no: '33', origThemeNo: '33', key: 'mushroom_kingdom', label: '버섯 왕국', chapterTitle: '밤마다 이사 가는 집', constellation: 'constellation_07_lantern', order: 2, displayOrder: '32', file: 'themes/theme32.js', base: 'themes/32/img/', enabled: true, state: 'open', saveKey: 'angae_theme32_v1' },
   { slot: '33', no: '34', origThemeNo: '34', key: 'insect_kingdom', label: '곤충 왕국', chapterTitle: '등번호 없는 선수', constellation: 'constellation_07_lantern', order: 3, displayOrder: '33', file: 'themes/theme33.js', base: 'themes/33/img/', enabled: true, state: 'open', saveKey: 'angae_theme33_v1' },
   { slot: '34', no: '35', origThemeNo: '35', key: 'toy_kingdom', label: '장난감 왕국', chapterTitle: '0번 방의 장난감', constellation: 'constellation_07_lantern', order: 4, displayOrder: '34', file: 'themes/theme34.js', base: 'themes/34/img/', enabled: true, state: 'open', saveKey: 'angae_theme34_v1' },
-  { slot: '35', no: '36', origThemeNo: '36', key: 'dessert_kingdom', label: '디저트 왕국', chapterTitle: '사라진 한 입', constellation: 'constellation_07_lantern', order: 5, displayOrder: '35', file: 'themes/theme35.js', base: 'themes/35/img/', enabled: true, state: 'open', saveKey: 'angae_theme35_v1' }
+  { slot: '35', no: '36', origThemeNo: '36', key: 'dessert_kingdom', label: '디저트 왕국', chapterTitle: '사라진 한 입', constellation: 'constellation_07_lantern', order: 5, displayOrder: '35', file: 'themes/theme35.js', base: 'themes/35/img/', enabled: true, state: 'open', saveKey: 'angae_theme35_v1' },
+
+  { slot: '36', no: '30', origThemeNo: '30', key: 'giant_kingdom', label: '거인 왕국', chapterTitle: '산이 일어나는 아침', constellation: 'constellation_08_mirror', order: 1, displayOrder: '36', file: 'themes/theme36.js', base: 'themes/36/img/', enabled: true, state: 'open', saveKey: 'angae_theme36_v1' },
+  { slot: '37', no: '37', origThemeNo: '37', key: 'crystal_cave', label: '크리스털 동굴', chapterTitle: '거울 속의 열한 번째 나', constellation: 'constellation_08_mirror', order: 2, displayOrder: '37', file: 'themes/theme37.js', base: 'themes/37/img/', enabled: true, state: 'open', saveKey: 'angae_theme37_v1' },
+  { slot: '38', no: '27', origThemeNo: '27', key: 'spirit_world', label: '정령의 세계', chapterTitle: '파란색이 숨은 곳과 안개바람의 이름', constellation: 'constellation_08_mirror', order: 3, displayOrder: '38', file: 'themes/theme38.js', base: 'themes/38/img/', enabled: true, state: 'open', saveKey: 'angae_theme38_v1' },
+  { slot: '39', no: '39', origThemeNo: '39', key: 'music_kingdom', label: '음악 왕국', chapterTitle: '한 박자짜리 도둑과 마흔 화음의 밤', constellation: 'constellation_08_mirror', order: 4, displayOrder: '39', file: 'themes/theme39.js', base: 'themes/39/img/', enabled: true, state: 'open', saveKey: 'angae_theme39_v1' },
+  { slot: '40', no: '40', origThemeNo: '40', key: 'dream_world', label: '꿈속 세계', chapterTitle: '도망친 아침을 찾아서: 기억이 머무는 방', constellation: 'constellation_08_mirror', order: 5, displayOrder: '40', file: 'themes/theme40.js', base: 'themes/40/img/', enabled: true, state: 'open', saveKey: 'angae_theme40_v1' }
 ];

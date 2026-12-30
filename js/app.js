@@ -309,7 +309,7 @@
   /* THEME_CONSTELLATIONS(N개) × THEME_INDEX 테마 목록으로 성좌 탭과 실시간 성좌 SVG 미니맵을 그린다.
      · 완주한 테마(slot)의 별은 금빛 점등 · 이웃한 두 별이 모두 켜지면 그 별자리 선이 빛난다
      · 전부 완주 시 성좌 전체 점등(정적 radial glow + 가벼운 opacity 호흡만 · 무한 blur 없음)
-     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별 · 'crown' 왕관 별 · 'lantern' 등불 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
+     · 중심 문양 = c.motif ('compass' 나침반 장미 · 'seed' 씨앗 별 · 'hourglass' 모래시계 별 · 'key' 열쇠 별 · 'gear' 톱니바퀴 별 · 'crown' 왕관 별 · 'lantern' 등불 별 · 'mirror' 거울 별) — 새 성좌는 THEME_CONSTELLATIONS에 한 줄 + motif */
   /* ── 성좌 대문 천문도 — 1536×864 수채화 천문도 배경 위에 금빛 보석 별·천문 궤적을 얹는다 (README_CONSTELLATION_ART §4 좌표) ── */
   var STAR_POS = [[430, 550], [600, 370], [768, 470], [936, 370], [1106, 550]];
   var CONS_BG = {
@@ -319,7 +319,8 @@
     constellation_04_key: 'img/constellations/bg_constellation_04_key.webp',
     constellation_05_gear: 'img/constellations/bg_constellation_05_gear.webp',
     constellation_06_crown: 'img/constellations/bg_constellation_06_crown.webp',
-    constellation_07_lantern: 'img/constellations/bg_constellation_07_lantern.webp'
+    constellation_07_lantern: 'img/constellations/bg_constellation_07_lantern.webp',
+    constellation_08_mirror: 'img/constellations/bg_constellation_08_mirror.webp'
   };
   /* 천문도 배경 파일이 아직 없으면(병렬 생성 중 등) 카드·판을 .no-bg 별가루 폴백으로 되돌린다 — 실패는 경로별 한 번만 기억 */
   var CONS_BG_MISS = {};
@@ -462,6 +463,40 @@
       ln += '<circle class="sm-lantern-bead" cx="' + (cx - 38) + '" cy="' + (cy - 104) + '" r="4.2"/><circle class="sm-lantern-bead" cx="' + (cx + 38) + '" cy="' + (cy - 104) + '" r="4.2"/>';
       ln += '</g>';
       return ln;
+    }
+    if (motif === 'mirror') {
+      /* 거울의 별 문양 — 가운데 별을 비추는 금선 손거울: 타원 테두리 띠(바깥 rx100·ry126 / 안 rx86·ry108 · evenodd) + 점선 띠(rx93·ry117) +
+         유리 왼편 대각 반사광 2줄 + 꼭대기 보석 1 + 어깨 구슬 2 + 좌우 빛살 6(r108→120 · ±12°·0°) + 4각 별가루 4(좌우 r140 · 어깨 240°·300° r142) +
+         좌우 점 2(r170) + 목 장식 + 손잡이(아래로 잦아드는 자루 · 마디 선 2 · 끝 구슬 · 매듭 점).
+         가운데 별(링 r66·눈금 r77)은 유리 안에 들어가고, 위쪽 이웃 별 37·39(600·370 / 936·370) 눈금(r77)과의 간극 ≥10u — 타원 꼭대기(y=344)는 위 칩(y≈231~301) 아래 43u 여유.
+         아래 타원 끝(cy+126)은 가운데 칩(38) 뒤로 숨고 손잡이(cy+146~250)는 칩 아래로 드러난다. */
+      function ell(e2x, e2y, rx, ry) {
+        return 'M' + (e2x - rx) + ' ' + e2y + ' A' + rx + ' ' + ry + ' 0 1 0 ' + (e2x + rx) + ' ' + e2y + ' A' + rx + ' ' + ry + ' 0 1 0 ' + (e2x - rx) + ' ' + e2y + ' Z';
+      }
+      var mr = '<g class="sm-mirror" aria-hidden="true">';
+      mr += '<path class="sm-mirror-frame" fill-rule="evenodd" d="' + ell(cx, cy, 100, 126) + ' ' + ell(cx, cy, 86, 108) + '"/>';
+      mr += '<ellipse class="sm-mirror-rim" cx="' + cx + '" cy="' + cy + '" rx="93" ry="117"/>';
+      mr += '<path class="sm-mirror-glint" d="M' + (cx - 62) + ' ' + (cy - 60) + ' L' + (cx - 44) + ' ' + (cy - 78) + ' M' + (cx - 74) + ' ' + (cy - 44) + ' L' + (cx - 64) + ' ' + (cy - 54) + '"/>';
+      mr += '<circle class="sm-mirror-gem" cx="' + cx + '" cy="' + (cy - 126) + '" r="5"/>';
+      mr += '<circle class="sm-mirror-bead" cx="' + (cx - 40) + '" cy="' + (cy - 111) + '" r="4"/><circle class="sm-mirror-bead" cx="' + (cx + 40) + '" cy="' + (cy - 111) + '" r="4"/>';
+      [-1, 1].forEach(function (sd) {
+        [[12, 120], [0, 122], [-12, 120]].forEach(function (rd) {
+          var a = rd[0] * Math.PI / 180, r0 = 108, r1 = rd[1];
+          mr += '<path class="sm-mirror-ray" d="M' + (cx + sd * r0 * Math.cos(a)).toFixed(1) + ' ' + (cy + r0 * Math.sin(a)).toFixed(1) + ' L' + (cx + sd * r1 * Math.cos(a)).toFixed(1) + ' ' + (cy + r1 * Math.sin(a)).toFixed(1) + '"/>';
+        });
+      });
+      [[180, 140, 12], [0, 140, 12], [240, 142, 9], [300, 142, 9]].forEach(function (sp) {
+        var sa = sp[0] * Math.PI / 180, sr = sp[1], sL = sp[2];
+        mr += '<path class="sm-mirror-spark" d="' + spark4Path(+(cx + sr * Math.cos(sa)).toFixed(1), +(cy + sr * Math.sin(sa)).toFixed(1), sL, +(sL * 0.56).toFixed(1)) + '"/>';
+      });
+      mr += '<circle class="sm-mirror-dot" cx="' + (cx - 170) + '" cy="' + cy + '" r="3.2"/><circle class="sm-mirror-dot" cx="' + (cx + 170) + '" cy="' + cy + '" r="3.2"/>';
+      mr += '<rect class="sm-mirror-neck" x="' + (cx - 22) + '" y="' + (cy + 118) + '" width="44" height="28" rx="10"/>';
+      mr += '<path class="sm-mirror-handle" d="M' + (cx - 16) + ' ' + (cy + 146) + ' L' + (cx + 16) + ' ' + (cy + 146) + ' L' + (cx + 11) + ' ' + (cy + 214) + ' Q' + cx + ' ' + (cy + 228) + ' ' + (cx - 11) + ' ' + (cy + 214) + ' Z"/>';
+      mr += '<path class="sm-mirror-grip" d="M' + (cx - 14) + ' ' + (cy + 172) + ' H' + (cx + 14) + ' M' + (cx - 13) + ' ' + (cy + 186) + ' H' + (cx + 13) + '"/>';
+      mr += '<circle class="sm-mirror-knob" cx="' + cx + '" cy="' + (cy + 238) + '" r="12"/>';
+      mr += '<circle class="sm-mirror-dot" cx="' + cx + '" cy="' + (cy + 262) + '" r="3.6"/>';
+      mr += '</g>';
+      return mr;
     }
     if (motif === 'key') {
       /* 열쇠의 별 문양 — 가운데 별 위 둥근 고리(보우: 금선 고리 + 점선 안고리 + 4각 별빛 구슬 + 좌우 장식점)와
@@ -1431,6 +1466,8 @@
   /* 기억의 문 잠금/개방 — 팩 데이터 g.memory.open 조건 DSL 평가기 (엔진은 테마를 모른다)
      · has.scope: souvenir = 현재 테마 기념품 ∪ PROFILE.souvenirs · theme = 현재 테마 S.sheet.flags
                   world = PROFILE.worldFlags(∪ 재항해 플래그) · clue = 현재 테마 단서
+                  constellation = 그 성좌가 완성(점등)되었는가 — PROFILE.constellations에 있거나(그 성좌 마지막 테마 완주 시 push)
+                                  THEME_INDEX의 그 성좌 테마 5개 전부 PROFILE.themes[slot].cleared (별 5/5 점등과 같은 규칙 · 제8성좌 40-08·40-10 기억의 문)
      · minFlags · rareClues · branchSuccess · companions · worldKeysAtLeast(± worldKeyArc/worldKeyPrefix) · themeCleared · revoyage · cleared(n)
      · any / all / not 중첩 가능 · 잠김 문구는 open.why(없으면 memory.cond) */
   /* 대륙 열쇠 세기 — PROFILE.worldFlags 중 arc{n}_key_* 를 센다 (제1~4성좌 공통).
@@ -1462,6 +1499,18 @@
       return /^arc\d+_key_/.test(f);
     }).length;
   }
+  /* 성좌 점등 여부 — has.scope:'constellation' 평가 (id = 'constellation_01_compass' … 'constellation_08_mirror')
+     · ① PROFILE.constellations에 그 성좌 id가 있으면 점등 (syncProfileClear가 meta.constellationOnClear를 push · QA driver 시드도 이 배열을 쓴다)
+     · ② 아니면 THEME_INDEX의 그 성좌 테마 전부가 PROFILE.themes[slot].cleared일 때 점등 (로비 성좌 미니맵 ‘별 5 / 5 · 완성’과 같은 규칙)
+     · 모르는 id·테마 0개는 false */
+  function constellationLit(id) {
+    if (!id) return false;
+    if (PROFILE && Array.isArray(PROFILE.constellations) && PROFILE.constellations.indexOf(id) >= 0) return true;
+    var list = (window.ANGAE && ANGAE.index ? ANGAE.index() : null) || (Array.isArray(window.THEME_INDEX) ? window.THEME_INDEX : []);
+    var items = list.filter(function (t) { return t.constellation === id; });
+    if (!items.length) return false;
+    return items.every(function (t) { var ts = PROFILE && PROFILE.themes && PROFILE.themes[String(t.slot)]; return !!(ts && ts.cleared); });
+  }
   function evalOpenNode(node) {
     if (node == null || typeof node !== 'object') return false;
     if (Array.isArray(node.any)) return node.any.some(evalOpenNode);
@@ -1474,6 +1523,7 @@
       else if (h.scope === 'theme') hit = hit && hasFlag(id);
       else if (h.scope === 'world') hit = hit && ((PROFILE && PROFILE.worldFlags.indexOf(id) >= 0) || hasFlag(id));
       else if (h.scope === 'clue') hit = hit && hasClue(id);
+      else if (h.scope === 'constellation') hit = hit && constellationLit(id);
       else hit = false;
     }
     if (node.minFlags != null) hit = hit && S.sheet.flags.length >= node.minFlags;

@@ -391,7 +391,7 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 }
 .starmap-svg{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;}
 
-/* 중심 문양 — 나침반 장미 · 씨앗 껍질 · 모래시계의 별 · 열쇠의 별 · 톱니의 별(금선 잉크) */
+/* 중심 문양 — 나침반 장미 · 씨앗 껍질 · 모래시계의 별 · 열쇠의 별 · 톱니의 별 · 왕관의 별 · 등불의 별 · 거울의 별(금선 잉크) */
 .starmap-svg .sm-glowbg{opacity:0;transition:opacity .8s ease;}
 .starmap-svg .sm-rose path{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.36);stroke-width:1.8;stroke-linejoin:round;}
 .starmap-svg .sm-rose-ring{fill:none;stroke:rgba(230,194,122,.24);stroke-width:1.4;stroke-dasharray:3 12;stroke-linecap:round;}
@@ -438,6 +438,18 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap-svg .sm-lantern .sm-lantern-ray{fill:none;stroke:rgba(255,226,160,.46);stroke-width:2.6;stroke-linecap:round;}
 .starmap-svg .sm-lantern .sm-lantern-spark{fill:rgba(255,226,160,.46);}
 .starmap-svg .sm-lantern .sm-lantern-bead{fill:rgba(255,226,160,.55);stroke:rgba(230,194,122,.34);stroke-width:1.2;}
+.starmap-svg .sm-mirror .sm-mirror-frame{fill:rgba(230,194,122,.055);stroke:rgba(230,194,122,.46);stroke-width:2.6;stroke-linejoin:round;}
+.starmap-svg .sm-mirror .sm-mirror-rim{fill:none;stroke:rgba(230,194,122,.30);stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;}
+.starmap-svg .sm-mirror .sm-mirror-glint{fill:none;stroke:rgba(255,226,160,.42);stroke-width:2.6;stroke-linecap:round;}
+.starmap-svg .sm-mirror .sm-mirror-gem{fill:rgba(255,226,160,.55);stroke:rgba(230,194,122,.36);stroke-width:1.2;}
+.starmap-svg .sm-mirror .sm-mirror-bead{fill:rgba(255,226,160,.42);stroke:rgba(230,194,122,.34);stroke-width:1.4;}
+.starmap-svg .sm-mirror .sm-mirror-ray{fill:none;stroke:rgba(255,226,160,.46);stroke-width:2.6;stroke-linecap:round;}
+.starmap-svg .sm-mirror .sm-mirror-spark{fill:rgba(255,226,160,.46);}
+.starmap-svg .sm-mirror .sm-mirror-dot{fill:rgba(255,226,160,.55);}
+.starmap-svg .sm-mirror .sm-mirror-neck{fill:rgba(230,194,122,.05);stroke:rgba(230,194,122,.46);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-mirror .sm-mirror-handle{fill:rgba(230,194,122,.055);stroke:rgba(230,194,122,.46);stroke-width:2.4;stroke-linejoin:round;}
+.starmap-svg .sm-mirror .sm-mirror-grip{fill:none;stroke:rgba(230,194,122,.36);stroke-width:1.8;stroke-linecap:round;}
+.starmap-svg .sm-mirror .sm-mirror-knob{fill:rgba(230,194,122,.055);stroke:rgba(230,194,122,.46);stroke-width:2.4;}
 .starmap-svg .sm-hub{fill:rgba(230,194,122,.55);}
 
 /* 별자리 궤적 — 꺼짐: 별가루 점선 아크 / 켜짐: 이중 금빛 실선 + 별가루 글로우 */
@@ -542,6 +554,18 @@ body[data-mounted="0"] main.view{padding-bottom:24px;}
 .starmap.full .sm-lantern .sm-lantern-ray{stroke:#f6cf7c;}
 .starmap.full .sm-lantern .sm-lantern-spark{fill:#f6cf7c;}
 .starmap.full .sm-lantern .sm-lantern-bead{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-mirror .sm-mirror-frame{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.68);}
+.starmap.full .sm-mirror .sm-mirror-rim{stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-mirror .sm-mirror-glint{stroke:#f6cf7c;}
+.starmap.full .sm-mirror .sm-mirror-gem{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-mirror .sm-mirror-bead{fill:#f6cf7c;stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-mirror .sm-mirror-ray{stroke:#f6cf7c;}
+.starmap.full .sm-mirror .sm-mirror-spark{fill:#f6cf7c;}
+.starmap.full .sm-mirror .sm-mirror-dot{fill:#f6cf7c;}
+.starmap.full .sm-mirror .sm-mirror-neck{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-mirror .sm-mirror-handle{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.66);}
+.starmap.full .sm-mirror .sm-mirror-grip{stroke:rgba(242,197,107,.50);}
+.starmap.full .sm-mirror .sm-mirror-knob{fill:rgba(242,197,107,.12);stroke:rgba(242,197,107,.68);}
 .starmap.full .sm-hub{fill:#f6cf7c;}
 .starmap.full .sm-halo-wide{opacity:.85;}
 @keyframes smBreath{0%,100%{opacity:.62;}50%{opacity:1;}}
