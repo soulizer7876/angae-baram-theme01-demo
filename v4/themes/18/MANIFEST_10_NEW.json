@@ -1,0 +1,1574 @@
+{
+  "theme": "안개바람 제4성좌 〈열쇠의 별〉 슬롯 18 · 10 핼러윈 《열세 번째 종소리》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_15_time_travel(수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/15 climax_22_10 화풍 참조",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/18/img/",
+  "source_dir": "work/beta_adventure_theme18_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_10_01.webp ~ keeper_10_10.webp (theme18.js gates[n].keeper.img)",
+    "souvenir": "souv_10_01.webp ~ souv_10_10.webp (theme18.js gates[n].souvenir.img)",
+    "climax": "climax_10_10.webp (10-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_10_halloween_event 수채화 배경)·isle_*.webp(관문 표식 10장, halloween_event/unit_01..10.png 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1566.5,
+  "files": [
+    {
+      "file": "keeper_10_01.webp",
+      "key": "keeper_10_01",
+      "group": "keeper",
+      "gate": "10-01 호박 등불 마을",
+      "title": "호박 등불 마을 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-01 호박 등불 마을 「호박 등불 마을 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_01.png",
+      "keeper": {
+        "name": "호박 등불 마을 안내자",
+        "short": "안내자",
+        "place": "호박 등불 마을",
+        "img": "keeper_10_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89940,
+      "sha256": "75d68dafd3b703a6c5bacd1ac592e8005e6846da71ec488e6983cf001a6e3151",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 49.5,
+        "opaque_pct": 34.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 39,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          123,
+          131,
+          916,
+          914
+        ],
+        "placed": [
+          46,
+          50,
+          676,
+          667
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.5,
+          6.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.5,
+        6.6
+      ]
+    },
+    {
+      "file": "keeper_10_02.webp",
+      "key": "keeper_10_02",
+      "group": "keeper",
+      "gate": "10-02 촛불 미로",
+      "title": "촛농벌레 왁시",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-02 촛불 미로 「촛농벌레 왁시(왁시)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_02.png",
+      "keeper": {
+        "name": "촛농벌레 왁시",
+        "short": "왁시",
+        "place": "촛불 미로",
+        "img": "keeper_10_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89084,
+      "sha256": "97cba00c27f1a77d53d1df82236eddb31ffd301987732ea71aa0cce70ba8170c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.2,
+        "opaque_pct": 29.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 91,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "content_bbox": [
+          398,
+          55,
+          925,
+          710
+        ],
+        "placed": [
+          112,
+          46,
+          544,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.6,
+          14.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.6,
+        14.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_03.webp",
+      "key": "keeper_10_03",
+      "group": "keeper",
+      "gate": "10-03 사탕 언덕",
+      "title": "사탕여우 콘",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-03 사탕 언덕 「사탕여우 콘(콘)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_03.png",
+      "keeper": {
+        "name": "사탕여우 콘",
+        "short": "콘",
+        "place": "사탕 언덕",
+        "img": "keeper_10_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89782,
+      "sha256": "10586c80f19f86abca1b6777d5a413642b9543cfac3eb83e252b1e7de7a6727a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.2,
+        "opaque_pct": 34.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          99,
+          922,
+          955
+        ],
+        "placed": [
+          60,
+          46,
+          647,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.8,
+          7.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.8,
+        7.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_04.webp",
+      "key": "keeper_10_04",
+      "group": "keeper",
+      "gate": "10-04 속삭이는 오두막",
+      "title": "다락부엉이 위스퍼",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-04 속삭이는 오두막 「다락부엉이 위스퍼(위스퍼)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_04.png",
+      "keeper": {
+        "name": "다락부엉이 위스퍼",
+        "short": "위스퍼",
+        "place": "속삭이는 오두막",
+        "img": "keeper_10_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89600,
+      "sha256": "140840de5bb74bf325739d81a86c06c1126b16c3a8bd88a7a4fe914a9fd1fa3f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.6,
+        "opaque_pct": 38.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 68,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          94,
+          106,
+          932,
+          961
+        ],
+        "placed": [
+          53,
+          46,
+          662,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.9,
+          6.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.9,
+        6.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_05.webp",
+      "key": "keeper_10_05",
+      "group": "keeper",
+      "gate": "10-05 안개 낀 묘지길",
+      "title": "묘지박쥐 녹트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-05 안개 낀 묘지길 「묘지박쥐 녹트(녹트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_05.png",
+      "keeper": {
+        "name": "묘지박쥐 녹트",
+        "short": "녹트",
+        "place": "안개 낀 묘지길",
+        "img": "keeper_10_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89934,
+      "sha256": "b8505d86f8a277d7e5ca5ce58f6b610a54370d82249263e53d43434f42263dbc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.2,
+        "opaque_pct": 34.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 66,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          73,
+          117,
+          954,
+          937
+        ],
+        "placed": [
+          46,
+          69,
+          676,
+          629
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.0,
+          9.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.0,
+        9.1
+      ]
+    },
+    {
+      "file": "keeper_10_06.webp",
+      "key": "keeper_10_06",
+      "group": "keeper",
+      "gate": "10-06 마녀의 다락방",
+      "title": "비뚤모자 마녀 모라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-06 마녀의 다락방 「비뚤모자 마녀 모라(모라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_06.png",
+      "keeper": {
+        "name": "비뚤모자 마녀 모라",
+        "short": "모라",
+        "place": "마녀의 다락방",
+        "img": "keeper_10_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89214,
+      "sha256": "316bfced668e112f48946b78e09338c766de2c3df65253134832eab3fdbf1335",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.2,
+        "opaque_pct": 29.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 62,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "content_bbox": [
+          393,
+          59,
+          967,
+          707
+        ],
+        "placed": [
+          84,
+          46,
+          599,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.9,
+          11.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.9,
+        11.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_07.webp",
+      "key": "keeper_10_07",
+      "group": "keeper",
+      "gate": "10-07 별빛 박쥐 동굴",
+      "title": "별나방 아스트라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-07 별빛 박쥐 동굴 「별나방 아스트라(아스트라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_07.png",
+      "keeper": {
+        "name": "별나방 아스트라",
+        "short": "아스트라",
+        "place": "별빛 박쥐 동굴",
+        "img": "keeper_10_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 89016,
+      "sha256": "69da0594e0c2ceccfba3cef6751622eb2b81ae3496f760ab470f04680fe78dc9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.5,
+        "opaque_pct": 36.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          70,
+          120,
+          952,
+          920
+        ],
+        "placed": [
+          46,
+          77,
+          676,
+          613
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          10.0,
+          10.2
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        10.0,
+        10.2
+      ]
+    },
+    {
+      "file": "keeper_10_08.webp",
+      "key": "keeper_10_08",
+      "group": "keeper",
+      "gate": "10-08 보름달 광장",
+      "title": "달빛악사 본즈",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-08 보름달 광장 「달빛악사 본즈(본즈)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_08.png",
+      "keeper": {
+        "name": "달빛악사 본즈",
+        "short": "본즈",
+        "place": "보름달 광장",
+        "img": "keeper_10_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.7,
+      "bytes": 87780,
+      "sha256": "b695641b43eecfa4f269e7445e8d9ae87d3d3095585e53af1ab89321a7f12b0a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.0,
+        "opaque_pct": 28.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          134,
+          96,
+          893,
+          949
+        ],
+        "placed": [
+          83,
+          46,
+          601,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.8,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.8,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_09.webp",
+      "key": "keeper_10_09",
+      "group": "keeper",
+      "gate": "10-09 달콤한 호박 쉼터",
+      "title": "호박잠 고양이 치코",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-09 달콤한 호박 쉼터 「호박잠 고양이 치코(치코)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_09.png",
+      "keeper": {
+        "name": "호박잠 고양이 치코",
+        "short": "치코",
+        "place": "달콤한 호박 쉼터",
+        "img": "keeper_10_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89500,
+      "sha256": "c2b26de18bc6b77a4814947bf68df6b6fc15c8f9fd3bf600d7c9e0237b1682e3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.6,
+        "opaque_pct": 37.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          129,
+          82,
+          876,
+          943
+        ],
+        "placed": [
+          91,
+          46,
+          586,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.8,
+          11.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.8,
+        11.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_10_10.webp",
+      "key": "keeper_10_10",
+      "group": "keeper",
+      "gate": "10-10 대축제의 호박 성",
+      "title": "호박마차령 카브",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 10-10 대축제의 호박 성 「호박마차령 카브(카브)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme18_img/src/keeper_10_10.png",
+      "keeper": {
+        "name": "호박마차령 카브",
+        "short": "카브",
+        "place": "대축제의 호박 성",
+        "img": "keeper_10_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89112,
+      "sha256": "9e555fb874f7cbd2bbfd283ae4f1e3fbe35e3338c3cc5591746a769a8c7abf6a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 53.7,
+        "opaque_pct": 40.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 33,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          90,
+          99,
+          934,
+          942
+        ],
+        "placed": [
+          46,
+          46,
+          676,
+          675
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.0,
+          6.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.0,
+        6.1
+      ]
+    },
+    {
+      "file": "souv_10_01.webp",
+      "key": "souv_10_01",
+      "group": "souv",
+      "gate": "10-01",
+      "title": "울보 호박 랜턴",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-01 「울보 호박 랜턴」 (adv_10_01_crybaby_pumpkin_lantern) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_01.png",
+      "item_id": "adv_10_01_crybaby_pumpkin_lantern",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33616,
+      "sha256": "2be6665909a679bb3db821acf228f0b9a9177f6a618f20f07a0e6b447d332c31",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_02.webp",
+      "key": "souv_10_02",
+      "group": "souv",
+      "gate": "10-02",
+      "title": "춤추는 양초",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-02 「춤추는 양초」 (adv_10_02_dancing_candle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_02.png",
+      "item_id": "adv_10_02_dancing_candle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32766,
+      "sha256": "2653fbc6f2a3d88a5a0b28a8618ba99b4ed678b9dd9da64a9e2d2c52237c9a13",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_03.webp",
+      "key": "souv_10_03",
+      "group": "souv",
+      "gate": "10-03",
+      "title": "소용돌이 사탕 핀",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-03 「소용돌이 사탕 핀」 (adv_10_03_swirl_candy_pin) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_03.png",
+      "item_id": "adv_10_03_swirl_candy_pin",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33256,
+      "sha256": "201197eba953f357caa4f089a6f89a211dfbd9c7ac804a5983349d70cfe76130",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_04.webp",
+      "key": "souv_10_04",
+      "group": "souv",
+      "gate": "10-04",
+      "title": "속삭임 찻주전자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-04 「속삭임 찻주전자」 (adv_10_04_whisper_teapot) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_04.png",
+      "item_id": "adv_10_04_whisper_teapot",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.2,
+      "bytes": 32994,
+      "sha256": "3db5f9a2b2818e76d0ccb99f8070aa382d1a0d3e8ec588af9739caea07d6ac75",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_05.webp",
+      "key": "souv_10_05",
+      "group": "souv",
+      "gate": "10-05",
+      "title": "안개 발자국 매트",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-05 「안개 발자국 매트」 (adv_10_05_mist_footprint_mat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_05.png",
+      "item_id": "adv_10_05_mist_footprint_mat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33540,
+      "sha256": "5e56135cfb5424dc9badb0d2c0ad7d4101c15af7dc52dcc4f9125480d037d080",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_06.webp",
+      "key": "souv_10_06",
+      "group": "souv",
+      "gate": "10-06",
+      "title": "보랏빛 다락 열쇠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-06 「보랏빛 다락 열쇠」 (adv_10_06_violet_attic_key) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_06.png",
+      "item_id": "adv_10_06_violet_attic_key",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.1,
+      "bytes": 33920,
+      "sha256": "578339500e5302956f3b540d75fd883a54ed38cc7ce82376e892883a70775d68",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_07.webp",
+      "key": "souv_10_07",
+      "group": "souv",
+      "gate": "10-07",
+      "title": "박쥐 별 브로치",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-07 「박쥐 별 브로치」 (adv_10_07_bat_star_brooch) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_07.png",
+      "item_id": "adv_10_07_bat_star_brooch",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33518,
+      "sha256": "8aced12e56fedf0693448f9d1c07ec121421669dbf00ba38f2b70686cea4d7b5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_08.webp",
+      "key": "souv_10_08",
+      "group": "souv",
+      "gate": "10-08",
+      "title": "보름달 손거울",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-08 「보름달 손거울」 (adv_10_08_fullmoon_hand_mirror) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_08.png",
+      "item_id": "adv_10_08_fullmoon_hand_mirror",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32832,
+      "sha256": "28fd45b606372045051223393584a8b00480ec0555bbf252dc60dfb451597a3c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_09.webp",
+      "key": "souv_10_09",
+      "group": "souv",
+      "gate": "10-09",
+      "title": "호박죽 냄비",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-09 「호박죽 냄비」 (adv_10_09_pumpkin_soup_pot) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_09.png",
+      "item_id": "adv_10_09_pumpkin_soup_pot",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32778,
+      "sha256": "d7bf9fe01015866448925d150c432b6c38d0917fbd84e070c3130b372f874068",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_10_10.webp",
+      "key": "souv_10_10",
+      "group": "souv",
+      "gate": "10-10",
+      "title": "유령의 은종",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 10-10 「유령의 은종」 (adv_10_10_ghost_silver_bell) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme18_img/src/souv_10_10.png",
+      "item_id": "adv_10_10_ghost_silver_bell",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31662,
+      "sha256": "1054fd6bb6814273c1fe1b869799c10403f5aa87ff394e1bb16503b1bbd62da2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_10_10.webp",
+      "key": "climax_10_10",
+      "group": "climax",
+      "gate": "10-10",
+      "title": "「열세 번째 종소리」 — 대축제의 호박 성·지하에서 열린 그림자 나라 가면무도회·열네 번째 유령 은종·호박 마차·아홉 문지기 친구와 그림자 짝꿍 댄스·보름달 속 고양이 귀 그림자",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "10-10 클라이맥스 — 대축제의 호박 성·그림자 나라 가면무도회·열네 번째 유령 은종·호박 마차·열 명의 친구·보름달 속 고양이 귀 그림자(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme18_img/src/climax_10_10.png",
+      "world_key": "arc4_key_fourteenth_ghost_bell",
+      "world_key_name": "열네 번째 유령 은종 (대륙 열쇠 15)",
+      "constellation": "constellation_04_key",
+      "next_slot": "19",
+      "next_theme": "11 크리스마스",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 371.3,
+      "bytes": 380230,
+      "sha256": "7d65f9a5d57bcdd8e95d1136808e076c80f4157a29e48219c2913e78103303d5",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

@@ -1,0 +1,1574 @@
+{
+  "theme": "안개바람 제4성좌 〈열쇠의 별〉 슬롯 19 · 11 크리스마스 《선물 상자에 갇힌 내일》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_19_santa_event(수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/18 climax_10_10 화풍 참조",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/19/img/",
+  "source_dir": "work/beta_adventure_theme19_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_11_01.webp ~ keeper_11_10.webp (theme19.js gates[n].keeper.img)",
+    "souvenir": "souv_11_01.webp ~ souv_11_10.webp (theme19.js gates[n].souvenir.img)",
+    "climax": "climax_11_10.webp (11-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_19_santa_event 수채화 배경)·isle_*.webp(관문 표식 10장, santa_event/unit_01..10.png 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1577.1,
+  "files": [
+    {
+      "file": "keeper_11_01.webp",
+      "key": "keeper_11_01",
+      "group": "keeper",
+      "gate": "11-01 눈송이 우체국",
+      "title": "우체새 로빈",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-01 눈송이 우체국 「우체새 로빈(로빈)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_01.png",
+      "keeper": {
+        "name": "우체새 로빈",
+        "short": "로빈",
+        "place": "눈송이 우체국",
+        "img": "keeper_11_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88678,
+      "sha256": "dd5e8c277f82f0659b56d4064c9791e61df9636f0499c7869f17e47e1f9b81f8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.9,
+        "opaque_pct": 33.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          107,
+          122,
+          909,
+          975
+        ],
+        "placed": [
+          66,
+          46,
+          635,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.6,
+          8.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.6,
+        8.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_02.webp",
+      "key": "keeper_11_02",
+      "group": "keeper",
+      "gate": "11-02 순록 외양간",
+      "title": "순록 스노르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-02 순록 외양간 「순록 스노르(스노르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_02.png",
+      "keeper": {
+        "name": "순록 스노르",
+        "short": "스노르",
+        "place": "순록 외양간",
+        "img": "keeper_11_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 88998,
+      "sha256": "394a9b273de561722346ab2488cc54189bd5e8f6e777a2df7dfb1d83bab2cdcd",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.2,
+        "opaque_pct": 29.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          136,
+          94,
+          883,
+          946
+        ],
+        "placed": [
+          87,
+          46,
+          593,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.3,
+          11.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.3,
+        11.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_03.webp",
+      "key": "keeper_11_03",
+      "group": "keeper",
+      "gate": "11-03 은방울 숲길",
+      "title": "방울담비 딩글",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-03 은방울 숲길 「방울담비 딩글(딩글)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_03.png",
+      "keeper": {
+        "name": "방울담비 딩글",
+        "short": "딩글",
+        "place": "은방울 숲길",
+        "img": "keeper_11_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89842,
+      "sha256": "8ebec48c98afb1ed26786a29e2de1c86878f914929f439526ae40980aabfb096",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.9,
+        "opaque_pct": 29.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 58,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          82,
+          71,
+          957,
+          951
+        ],
+        "placed": [
+          48,
+          46,
+          672,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.2,
+          6.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.2,
+        6.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_04.webp",
+      "key": "keeper_11_04",
+      "group": "keeper",
+      "gate": "11-04 장난감 포장실",
+      "title": "태엽병 토비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-04 장난감 포장실 「태엽병 토비(토비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_04.png",
+      "keeper": {
+        "name": "태엽병 토비",
+        "short": "토비",
+        "place": "장난감 포장실",
+        "img": "keeper_11_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89732,
+      "sha256": "baf37de1c9ad8746b17e11f43296eeddf05f62eeb77f06505b91b3b57b4c35d7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.1,
+        "opaque_pct": 24.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 63,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          141,
+          76,
+          888,
+          949
+        ],
+        "placed": [
+          95,
+          46,
+          578,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.4,
+          12.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.4,
+        12.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_05.webp",
+      "key": "keeper_11_05",
+      "group": "keeper",
+      "gate": "11-05 사탕 지팡이 골목",
+      "title": "사탕달팽이 스틱",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-05 사탕 지팡이 골목 「사탕달팽이 스틱(스틱)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_05.png",
+      "keeper": {
+        "name": "사탕달팽이 스틱",
+        "short": "스틱",
+        "place": "사탕 지팡이 골목",
+        "img": "keeper_11_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89490,
+      "sha256": "e1548f28088449a6d1333515ce3296e9ee4e5ddfa96b6cc9e65272d809c00474",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.2,
+        "opaque_pct": 34.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 62,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          114,
+          107,
+          917,
+          919
+        ],
+        "placed": [
+          50,
+          46,
+          668,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.5,
+          6.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.5,
+        6.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_06.webp",
+      "key": "keeper_11_06",
+      "group": "keeper",
+      "gate": "11-06 벽돌 굴뚝 지붕",
+      "title": "굴뚝청소부 재키",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-06 벽돌 굴뚝 지붕 「굴뚝청소부 재키(재키)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_06.png",
+      "keeper": {
+        "name": "굴뚝청소부 재키",
+        "short": "재키",
+        "place": "벽돌 굴뚝 지붕",
+        "img": "keeper_11_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89746,
+      "sha256": "1538e6201511c171aa75b0bcc966095e3b3d10986cfc061386d991eaed4e3954",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.4,
+        "opaque_pct": 29.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          153,
+          99,
+          810,
+          984
+        ],
+        "placed": [
+          133,
+          46,
+          502,
+          676
+        ],
+        "margin_lrtb_pct": [
+          17.3,
+          17.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        17.3,
+        17.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_07.webp",
+      "key": "keeper_11_07",
+      "group": "keeper",
+      "gate": "11-07 오로라 썰매길",
+      "title": "오로라썰매 노엘",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-07 오로라 썰매길 「오로라썰매 노엘(노엘)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_07.png",
+      "keeper": {
+        "name": "오로라썰매 노엘",
+        "short": "노엘",
+        "place": "오로라 썰매길",
+        "img": "keeper_11_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89414,
+      "sha256": "5796375de3cdefb90458f3170f9e51c4dcccdc9ae1bfdbc757ffbd7998dfe35d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.6,
+        "opaque_pct": 33.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          123,
+          106,
+          918,
+          956
+        ],
+        "placed": [
+          68,
+          46,
+          632,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.9,
+          8.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.9,
+        8.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_08.webp",
+      "key": "keeper_11_08",
+      "group": "keeper",
+      "gate": "11-08 거대 트리 광장",
+      "title": "전나무악사 피피",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-08 거대 트리 광장 「전나무악사 피피(피피)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_08.png",
+      "keeper": {
+        "name": "전나무악사 피피",
+        "short": "피피",
+        "place": "거대 트리 광장",
+        "img": "keeper_11_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89910,
+      "sha256": "bf626159af7bc7946af7ea8e88aa59380eb6259de3fd410999dbfc266dbdcdc5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.5,
+        "opaque_pct": 31.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 74,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          131,
+          103,
+          910,
+          943
+        ],
+        "placed": [
+          70,
+          46,
+          627,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.1,
+          9.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.1,
+        9.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_09.webp",
+      "key": "keeper_11_09",
+      "group": "keeper",
+      "gate": "11-09 따뜻한 코코아 오두막",
+      "title": "코코아곰 코코",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-09 따뜻한 코코아 오두막 「코코아곰 코코(코코)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_09.png",
+      "keeper": {
+        "name": "코코아곰 코코",
+        "short": "코코",
+        "place": "따뜻한 코코아 오두막",
+        "img": "keeper_11_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88324,
+      "sha256": "ed57626e681bd7a53d1f36e9d193fa40499cc7c56a39992225de9ae2284294f7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.2,
+        "opaque_pct": 33.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          164,
+          93,
+          860,
+          953
+        ],
+        "placed": [
+          110,
+          46,
+          547,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.3,
+          14.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.3,
+        14.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_11_10.webp",
+      "key": "keeper_11_10",
+      "group": "keeper",
+      "gate": "11-10 산타의 선물 대공장",
+      "title": "선물공장 산타 클라우스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 11-10 산타의 선물 대공장 「선물공장 산타 클라우스(산타 클라우스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme19_img/src/keeper_11_10.png",
+      "keeper": {
+        "name": "선물공장 산타 클라우스",
+        "short": "산타 클라우스",
+        "place": "산타의 선물 대공장",
+        "img": "keeper_11_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89582,
+      "sha256": "19da0fff99aca0ba67094cec7280ca857a0edb265647de19612022b9918deb5f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.0,
+        "opaque_pct": 31.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          123,
+          93,
+          889,
+          946
+        ],
+        "placed": [
+          80,
+          46,
+          607,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.4,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.4,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_11_01.webp",
+      "key": "souv_11_01",
+      "group": "souv",
+      "gate": "11-01",
+      "title": "눈송이 우편함",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-01 「눈송이 우편함」 (adv_11_01_snowflake_mailbox) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_01.png",
+      "item_id": "adv_11_01_snowflake_mailbox",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33406,
+      "sha256": "f0bb1a0cfadb6cd687f7761552ac855ee8573a63cd0b3d22cf125e129b435e78",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_02.webp",
+      "key": "souv_11_02",
+      "group": "souv",
+      "gate": "11-02",
+      "title": "빨간 코 방울",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-02 「빨간 코 방울」 (adv_11_02_red_nose_bell) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_02.png",
+      "item_id": "adv_11_02_red_nose_bell",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32802,
+      "sha256": "94a046da2d6e545806acf006b3e6a0ad235523b1d18e2fa9303b534b87e3c728",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_03.webp",
+      "key": "souv_11_03",
+      "group": "souv",
+      "gate": "11-03",
+      "title": "은방울 팔찌",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-03 「은방울 팔찌」 (adv_11_03_silver_bell_bracelet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_03.png",
+      "item_id": "adv_11_03_silver_bell_bracelet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32298,
+      "sha256": "5d1fcd109d64f5017a3815f7833de32538aac56a845d90a5bf9bf1753be1f029",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_04.webp",
+      "key": "souv_11_04",
+      "group": "souv",
+      "gate": "11-04",
+      "title": "두 겹 리본 머리띠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-04 「두 겹 리본 머리띠」 (adv_11_04_double_ribbon_headband) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_04.png",
+      "item_id": "adv_11_04_double_ribbon_headband",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32770,
+      "sha256": "31860fa67b69e8a068ca0d6fbca5f7243c89a8eca54deb9804cd5d0732c6975c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_05.webp",
+      "key": "souv_11_05",
+      "group": "souv",
+      "gate": "11-05",
+      "title": "줄무늬 지팡이",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-05 「줄무늬 지팡이」 (adv_11_05_striped_candy_cane) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_05.png",
+      "item_id": "adv_11_05_striped_candy_cane",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32762,
+      "sha256": "444b3870d2f4367b0f29c5ba11c50536766fae63d73ee93aa0e6da5d01b1a63b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_06.webp",
+      "key": "souv_11_06",
+      "group": "souv",
+      "gate": "11-06",
+      "title": "벽돌집 오르골",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-06 「벽돌집 오르골」 (adv_11_06_brick_house_music_box) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_06.png",
+      "item_id": "adv_11_06_brick_house_music_box",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33368,
+      "sha256": "e522b05a94c7b498d89238310c7dac77a05e9a708cef2071f2d79eaa6a209378",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_07.webp",
+      "key": "souv_11_07",
+      "group": "souv",
+      "gate": "11-07",
+      "title": "오로라 망토",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-07 「오로라 망토」 (adv_11_07_aurora_cloak) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_07.png",
+      "item_id": "adv_11_07_aurora_cloak",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.4,
+      "bytes": 34190,
+      "sha256": "b963503de6dd459a0afbfd2da14180a63dc1c1b769c5b73002be90ae733c0383",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_08.webp",
+      "key": "souv_11_08",
+      "group": "souv",
+      "gate": "11-08",
+      "title": "태양 트리 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-08 「태양 트리 장식」 (adv_11_08_sun_tree_ornament) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_08.png",
+      "item_id": "adv_11_08_sun_tree_ornament",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33266,
+      "sha256": "7cb2f79dd4bb79e553bb8fd5a0e2f2704f694ff66c729da4b7f654285d4449be",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_09.webp",
+      "key": "souv_11_09",
+      "group": "souv",
+      "gate": "11-09",
+      "title": "마시멜로 컵",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-09 「마시멜로 컵」 (adv_11_09_marshmallow_cup) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_09.png",
+      "item_id": "adv_11_09_marshmallow_cup",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.0,
+      "bytes": 31724,
+      "sha256": "78832e06cf63cbfbec1d757863428dc8ff33696dd2676f24e7634ad18d5c76e5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_11_10.webp",
+      "key": "souv_11_10",
+      "group": "souv",
+      "gate": "11-10",
+      "title": "황금 태엽 인형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 11-10 「황금 태엽 인형」 (adv_11_10_golden_clockwork_doll) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme19_img/src/souv_11_10.png",
+      "item_id": "adv_11_10_golden_clockwork_doll",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.6,
+      "bytes": 34420,
+      "sha256": "586526dfda468293f4d9a5b810919cd266511293340945b4914d83f9ca084290",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_11_10.webp",
+      "key": "climax_11_10",
+      "group": "climax",
+      "gate": "11-10",
+      "title": "「선물 상자에 갇힌 내일」 — 산타의 선물 대공장·북극 하늘로 쏘아 올린 거대한 빨간 선물 상자·온 마을 굴뚝에 쏟아진 첫 햇살·긴 식탁의 꼬마 눈사람과 첫 아침밥·첫 햇살에 비친 동화책과 날아오르는 사직서",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "11-10 클라이맥스 — 산타의 선물 대공장·첫 햇살·눈사람과 첫 아침밥·동화책에서 날아오르는 사직서(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme19_img/src/climax_11_10.png",
+      "world_key": "arc4_key_first_sunlight_ribbon",
+      "world_key_name": "첫 햇살 리본 (대륙 열쇠 16)",
+      "constellation": "constellation_04_key",
+      "next_slot": "20",
+      "next_theme": "19 동화 왕국",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 381.1,
+      "bytes": 390234,
+      "sha256": "209c38c9542e90473007a9ca6723e45b2b9b65cc999c103f9d08b2edabdc43a0",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 90,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

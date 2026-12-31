@@ -1,0 +1,1575 @@
+{
+  "theme": "안개바람 제4성좌 〈열쇠의 별〉 슬롯 20 · 19 동화 왕국 《악당이 달아난 책》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_20_fairy_tale_kingdom(수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/18 climax_10_10 화풍 참조",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/20/img/",
+  "source_dir": "work/beta_adventure_theme20_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_19_01.webp ~ keeper_19_10.webp (theme20.js gates[n].keeper.img)",
+    "souvenir": "souv_19_01.webp ~ souv_19_10.webp (theme20.js gates[n].souvenir.img)",
+    "climax": "climax_19_10.webp (19-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_20_fairy_tale_kingdom 수채화 배경)·isle_*.webp(관문 표식 10장, fairy_tale_kingdom/unit_01..10.png 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1577.8,
+  "files": [
+    {
+      "file": "keeper_19_01.webp",
+      "key": "keeper_19_01",
+      "group": "keeper",
+      "gate": "19-01 동화 속 떡갈나무 숲",
+      "title": "떡갈너구리 오크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-01 동화 속 떡갈나무 숲 「떡갈너구리 오크(오크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_01.png",
+      "keeper": {
+        "name": "떡갈너구리 오크",
+        "short": "오크",
+        "place": "동화 속 떡갈나무 숲",
+        "img": "keeper_19_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.9,
+      "bytes": 89982,
+      "sha256": "804035edc8812b88ea67787404017c2ec80efaa5a9d7e177ed32986954f663f3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.6,
+        "opaque_pct": 36.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 43,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          117,
+          103,
+          897,
+          952
+        ],
+        "placed": [
+          73,
+          46,
+          621,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.5,
+          9.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.5,
+        9.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_02.webp",
+      "key": "keeper_19_02",
+      "group": "keeper",
+      "gate": "19-02 민들레 언덕",
+      "title": "민들레쥐 더니",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-02 민들레 언덕 「민들레쥐 더니(더니)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_02.png",
+      "keeper": {
+        "name": "민들레쥐 더니",
+        "short": "더니",
+        "place": "민들레 언덕",
+        "img": "keeper_19_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89944,
+      "sha256": "1af5b4be523185323ee17b922539fa4d510a62383b7f75ee045c430a8dd6b7db",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.5,
+        "opaque_pct": 23.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          69,
+          905,
+          952
+        ],
+        "placed": [
+          84,
+          46,
+          599,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.9,
+          11.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.9,
+        11.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_03.webp",
+      "key": "keeper_19_03",
+      "group": "keeper",
+      "gate": "19-03 다람쥐 빵집 골목",
+      "title": "빵집다람쥐 롤리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-03 다람쥐 빵집 골목 「빵집다람쥐 롤리(롤리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_03.png",
+      "keeper": {
+        "name": "빵집다람쥐 롤리",
+        "short": "롤리",
+        "place": "다람쥐 빵집 골목",
+        "img": "keeper_19_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88920,
+      "sha256": "27c03878c8d771af6012940ddaec64f524cfd720bc506019990a031347368cbf",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.4,
+        "opaque_pct": 40.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          114,
+          101,
+          915,
+          942
+        ],
+        "placed": [
+          62,
+          46,
+          644,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.1,
+          8.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.1,
+        8.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_04.webp",
+      "key": "keeper_19_04",
+      "group": "keeper",
+      "gate": "19-04 빨간 지붕 작은 마을",
+      "title": "지붕고슴도치 브릭",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-04 빨간 지붕 작은 마을 「지붕고슴도치 브릭(브릭)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_04.png",
+      "keeper": {
+        "name": "지붕고슴도치 브릭",
+        "short": "브릭",
+        "place": "빨간 지붕 작은 마을",
+        "img": "keeper_19_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.4,
+      "bytes": 88446,
+      "sha256": "9958d5c8038ff927ee440e7ef63b153b8502f32bee3e86acbad3583e8956c6a8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.6,
+        "opaque_pct": 35.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          140,
+          83,
+          880,
+          967
+        ],
+        "placed": [
+          101,
+          46,
+          566,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.2,
+          13.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.2,
+        13.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_05.webp",
+      "key": "keeper_19_05",
+      "group": "keeper",
+      "gate": "19-05 호수 위 백조의 다리",
+      "title": "백조지기 스완",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-05 호수 위 백조의 다리 「백조지기 스완(스완)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_05.png",
+      "keeper": {
+        "name": "백조지기 스완",
+        "short": "스완",
+        "place": "호수 위 백조의 다리",
+        "img": "keeper_19_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 89002,
+      "sha256": "33ec0c1d70c13d9735f00f6cc05de0c9bec131c54868ee0ef6daf0eed1379dc1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.7,
+        "opaque_pct": 31.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          134,
+          81,
+          881,
+          950
+        ],
+        "placed": [
+          93,
+          46,
+          581,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.1,
+          12.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.1,
+        12.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_06.webp",
+      "key": "keeper_19_06",
+      "group": "keeper",
+      "gate": "19-06 종이배 시냇가",
+      "title": "종이배개구리 폴드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-06 종이배 시냇가 「종이배개구리 폴드(폴드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_06.png",
+      "keeper": {
+        "name": "종이배개구리 폴드",
+        "short": "폴드",
+        "place": "종이배 시냇가",
+        "img": "keeper_19_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.5,
+      "bytes": 88606,
+      "sha256": "02a47239d8123059272c80c0dff53dd5d39c8c3818f5447ebb0461994894b051",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 55.7,
+        "opaque_pct": 41.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          133,
+          130,
+          895,
+          879
+        ],
+        "placed": [
+          46,
+          52,
+          676,
+          664
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.8,
+          6.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.8,
+        6.8
+      ]
+    },
+    {
+      "file": "keeper_19_07.webp",
+      "key": "keeper_19_07",
+      "group": "keeper",
+      "gate": "19-07 유리 온실 정원",
+      "title": "온실달팽이 글라스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-07 유리 온실 정원 「온실달팽이 글라스(글라스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_07.png",
+      "keeper": {
+        "name": "온실달팽이 글라스",
+        "short": "글라스",
+        "place": "유리 온실 정원",
+        "img": "keeper_19_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89660,
+      "sha256": "2377c46df6e07df82b33a8c5358ef5422d67c6175c20a80bb39ce6e1e39a7b12",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.0,
+        "opaque_pct": 31.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          91,
+          162,
+          924,
+          859
+        ],
+        "placed": [
+          46,
+          101,
+          676,
+          565
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          13.2,
+          13.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        13.2,
+        13.3
+      ]
+    },
+    {
+      "file": "keeper_19_08.webp",
+      "key": "keeper_19_08",
+      "group": "keeper",
+      "gate": "19-08 거울 연못",
+      "title": "거울오리 리플",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-08 거울 연못 「거울오리 리플(리플)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_08.png",
+      "keeper": {
+        "name": "거울오리 리플",
+        "short": "리플",
+        "place": "거울 연못",
+        "img": "keeper_19_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88822,
+      "sha256": "e5b90bdcfe4b802c3d5d0bbe286ceff1a6e07cf50cfd4a43a00d2cbb74586672",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.9,
+        "opaque_pct": 38.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          70,
+          140,
+          954,
+          945
+        ],
+        "placed": [
+          46,
+          76,
+          676,
+          615
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.9,
+          10.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.9,
+        10.0
+      ]
+    },
+    {
+      "file": "keeper_19_09.webp",
+      "key": "keeper_19_09",
+      "group": "keeper",
+      "gate": "19-09 버섯 그늘 티타임",
+      "title": "버섯찻집 두더지 모리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-09 버섯 그늘 티타임 「버섯찻집 두더지 모리(모리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_09.png",
+      "keeper": {
+        "name": "버섯찻집 두더지 모리",
+        "short": "모리",
+        "place": "버섯 그늘 티타임",
+        "img": "keeper_19_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.5,
+      "bytes": 88564,
+      "sha256": "4cc99888ac9debd5b1f372e2dfc9f443ff1a77c9d27ba9f85deaa999d19594c8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.3,
+        "opaque_pct": 34.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          142,
+          111,
+          888,
+          939
+        ],
+        "placed": [
+          79,
+          46,
+          609,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.3,
+          10.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.3,
+        10.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_19_10.webp",
+      "key": "keeper_19_10",
+      "group": "keeper",
+      "gate": "19-10 동화 왕국 성문",
+      "title": "왕국여우 페이블",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 19-10 동화 왕국 성문 「왕국여우 페이블(페이블)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme20_img/src/keeper_19_10.png",
+      "keeper": {
+        "name": "왕국여우 페이블",
+        "short": "페이블",
+        "place": "동화 왕국 성문",
+        "img": "keeper_19_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88714,
+      "sha256": "2cd975cca5db02e3f18114a3329567ed8976a9e963f706f91cf5fd945274dd7e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.3,
+        "opaque_pct": 36.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          116,
+          111,
+          910,
+          951
+        ],
+        "placed": [
+          64,
+          46,
+          639,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.3,
+          8.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.3,
+        8.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_19_01.webp",
+      "key": "souv_19_01",
+      "group": "souv",
+      "gate": "19-01",
+      "title": "떡갈나무 첫 문장",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-01 「떡갈나무 첫 문장」 (adv_19_01_oak_first_sentence) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_01.png",
+      "item_id": "adv_19_01_oak_first_sentence",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32780,
+      "sha256": "39e468ae009916cde9e12d8e31d310a56152d7ecc64b76f6eb32b2919b890236",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_02.webp",
+      "key": "souv_19_02",
+      "group": "souv",
+      "gate": "19-02",
+      "title": "홀씨 편지",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-02 「홀씨 편지」 (adv_19_02_dandelion_seed_letter) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_02.png",
+      "item_id": "adv_19_02_dandelion_seed_letter",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.7,
+      "bytes": 31442,
+      "sha256": "5897ca09e358d912465476d2491260d2c17d0198c1949e56d9128d53dfe0292e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_03.webp",
+      "key": "souv_19_03",
+      "group": "souv",
+      "gate": "19-03",
+      "title": "도깨비 잼빵",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-03 「도깨비 잼빵」 (adv_19_03_dokkaebi_jam_bread) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_03.png",
+      "item_id": "adv_19_03_dokkaebi_jam_bread",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31992,
+      "sha256": "fd107d72be3ea5ccb527175213975dd521ff98f0488d50cff20d9f5ead890443",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_04.webp",
+      "key": "souv_19_04",
+      "group": "souv",
+      "gate": "19-04",
+      "title": "빨간 지붕 연필꽂이",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-04 「빨간 지붕 연필꽂이」 (adv_19_04_red_roof_pencil_holder) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_04.png",
+      "item_id": "adv_19_04_red_roof_pencil_holder",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33828,
+      "sha256": "25399b2f44f14ae1259429d29f9fa93cb68dafb03798086d4acda0774382acdf",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_05.webp",
+      "key": "souv_19_05",
+      "group": "souv",
+      "gate": "19-05",
+      "title": "물갈퀴 오르골",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-05 「물갈퀴 오르골」 (adv_19_05_webbed_music_box) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_05.png",
+      "item_id": "adv_19_05_webbed_music_box",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33152,
+      "sha256": "a4ec06e24ab614a4c2626762193184d0a75f190d810afb5c18d2e711806ec498",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_06.webp",
+      "key": "souv_19_06",
+      "group": "souv",
+      "gate": "19-06",
+      "title": "잉크 돛 종이배",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-06 「잉크 돛 종이배」 (adv_19_06_ink_sail_paper_boat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_06.png",
+      "item_id": "adv_19_06_ink_sail_paper_boat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31918,
+      "sha256": "7db85bc9e026bfa855cbe83a87d44d22df5e678c7b306a242da9b5de7c34f91c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_07.webp",
+      "key": "souv_19_07",
+      "group": "souv",
+      "gate": "19-07",
+      "title": "용의 웃음 장미",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-07 「용의 웃음 장미」 (adv_19_07_dragon_laugh_rose) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_07.png",
+      "item_id": "adv_19_07_dragon_laugh_rose",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33524,
+      "sha256": "e6eab50b75d1404c5959b27546e2ce9d42d67acf501a48a7eee09dd82375b73b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_08.webp",
+      "key": "souv_19_08",
+      "group": "souv",
+      "gate": "19-08",
+      "title": "뒷면을 보는 거울",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-08 「뒷면을 보는 거울」 (adv_19_08_backside_mirror) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_08.png",
+      "item_id": "adv_19_08_backside_mirror",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32260,
+      "sha256": "afceb3ec20a7fdb30e3cf9b7f83124ddbce3a242de55ca4ea7f59259694a4094",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_09.webp",
+      "key": "souv_19_09",
+      "group": "souv",
+      "gate": "19-09",
+      "title": "각설탕 왕관",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-09 「각설탕 왕관」 (adv_19_09_sugar_cube_crown) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_09.png",
+      "item_id": "adv_19_09_sugar_cube_crown",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33250,
+      "sha256": "750b4231861b1f09b93447fcd9549390ee6d47f9397d55ea372daf21273b5555",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_19_10.webp",
+      "key": "souv_19_10",
+      "group": "souv",
+      "gate": "19-10",
+      "title": "공주의 검은 가면",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 19-10 「공주의 검은 가면」 (adv_19_10_princess_black_mask) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme20_img/src/souv_19_10.png",
+      "item_id": "adv_19_10_princess_black_mask",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33306,
+      "sha256": "b1e1a31696383c07647d004b5819f3d9cf47dc6ae762757227cf10c646986f5a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_19_10.webp",
+      "key": "climax_19_10",
+      "group": "climax",
+      "gate": "19-10",
+      "title": "「악당이 달아난 책」 — 동화 왕국 성문·살아 움직이는 양면 동화책·4성좌 〈열쇠의 별〉 점등·공주와 늑대·역할 바꾸기 대축제·0번 승차권",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "19-10 클라이맥스 — 동화 왕국 성문·양면 동화책·열쇠의 별 점등·역할 바꾸기 대축제·0번 승차권(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme20_img/src/climax_19_10.png",
+      "world_key": null,
+      "world_key_name": "제4성좌 〈열쇠의 별〉 점등 (constellation_04_key) — 파생 열쇠 없음",
+      "constellation": "constellation_04_key",
+      "constellation_on_clear": true,
+      "next_slot": "21",
+      "next_theme": "13 스팀펑크 《시간표에 없는 0번 열차》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 388.3,
+      "bytes": 397594,
+      "sha256": "e1e7b09d98071aa6ad77284e62b76cad18f2b548d2d1fd38dc076358b0dc0f50",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 91,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
