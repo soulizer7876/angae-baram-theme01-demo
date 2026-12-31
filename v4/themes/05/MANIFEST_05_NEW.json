@@ -1,0 +1,1625 @@
+{
+  "theme": "안개바람 제1성좌 마지막 슬롯 05 · 38 바람의 왕국 《바람이 빌려 간 목소리》 + 거점 의뢰소 05 「구름 돛 우편소」 신규 이미지 22장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_05_wind_kingdom + themes/04 신규 수채화 동화풍(keeper_18_01·keeper_18_04·souv_18_01·souv_18_10·climax_18_10) + themes/01 bg_mapshop_01 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/05/img/",
+  "source_dir": "work/beta_adventure_theme05_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_38_01.webp ~ keeper_38_10.webp (theme05.js gates[n].keeper.img)",
+    "souvenir": "souv_38_01.webp ~ souv_38_10.webp (theme05.js gates[n].souvenir.img)",
+    "climax": "climax_38_10.webp (38-10 엔딩 카드 클라이맥스)",
+    "mapshop": "bg_mapshop_05.webp (거점 의뢰소 05 「구름 돛 우편소」 배경)"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    },
+    "mapshop": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 22,
+  "done": 22,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1667.4,
+  "files": [
+    {
+      "file": "keeper_38_01.webp",
+      "key": "keeper_38_01",
+      "group": "keeper",
+      "gate": "38-01 바람개비 들판",
+      "title": "바람개비토끼 핀",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-01 바람개비 들판 「바람개비토끼 핀(핀)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_01.png",
+      "keeper": {
+        "name": "바람개비토끼 핀",
+        "short": "핀",
+        "place": "바람개비 들판",
+        "img": "keeper_38_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89114,
+      "sha256": "6cac729f6e66ae0a9026a6c74f3773f97405833c8d5f65a6ca7d9b573c88ffdc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.6,
+        "opaque_pct": 27.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          133,
+          71,
+          892,
+          956
+        ],
+        "placed": [
+          94,
+          46,
+          580,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.2,
+          12.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.2,
+        12.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_02.webp",
+      "key": "keeper_38_02",
+      "group": "keeper",
+      "gate": "38-02 하얀 풍차 언덕",
+      "title": "풍차여우 밀턴",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-02 하얀 풍차 언덕 「풍차여우 밀턴(밀턴)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_02.png",
+      "keeper": {
+        "name": "풍차여우 밀턴",
+        "short": "밀턴",
+        "place": "하얀 풍차 언덕",
+        "img": "keeper_38_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89796,
+      "sha256": "098fc752ea1073ee6024fb1f46abd48d1ffe2d359c4c52f0b6d71d6778ef70b9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.4,
+        "opaque_pct": 34.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          145,
+          69,
+          877,
+          956
+        ],
+        "placed": [
+          105,
+          46,
+          558,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.7,
+          13.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.7,
+        13.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_03.webp",
+      "key": "keeper_38_03",
+      "group": "keeper",
+      "gate": "38-03 절벽 활강장",
+      "title": "활강독수리 글라이드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-03 절벽 활강장 「활강독수리 글라이드(글라이드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_03.png",
+      "keeper": {
+        "name": "활강독수리 글라이드",
+        "short": "글라이드",
+        "place": "절벽 활강장",
+        "img": "keeper_38_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89690,
+      "sha256": "2ee1a43da1e1417bc8456e0f5bc92e46f49ab1a2685c99166750a74e573bac7d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.0,
+        "opaque_pct": 37.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          68,
+          143,
+          956,
+          937
+        ],
+        "placed": [
+          46,
+          82,
+          676,
+          604
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          10.7,
+          10.7
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        10.7,
+        10.7
+      ]
+    },
+    {
+      "file": "keeper_38_04.webp",
+      "key": "keeper_38_04",
+      "group": "keeper",
+      "gate": "38-04 종소리 협곡",
+      "title": "협곡염소 벨라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-04 종소리 협곡 「협곡염소 벨라(벨라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_04.png",
+      "keeper": {
+        "name": "협곡염소 벨라",
+        "short": "벨라",
+        "place": "종소리 협곡",
+        "img": "keeper_38_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89756,
+      "sha256": "06b3fcd29b49d3d66314063a673782f3d9e760e312461d6cdfee02196aa74fea",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.7,
+        "opaque_pct": 29.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          125,
+          63,
+          950,
+          978
+        ],
+        "placed": [
+          79,
+          46,
+          609,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.3,
+          10.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.3,
+        10.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_05.webp",
+      "key": "keeper_38_05",
+      "group": "keeper",
+      "gate": "38-05 구름 돛 전망대",
+      "title": "구름돛가오리 세일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-05 구름 돛 전망대 「구름돛가오리 세일(세일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_05.png",
+      "keeper": {
+        "name": "구름돛가오리 세일",
+        "short": "세일",
+        "place": "구름 돛 전망대",
+        "img": "keeper_38_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.5,
+      "bytes": 88562,
+      "sha256": "eb4f3212321dd0f9351b234d1021f37783afb608f2be38f3aa74b0046ff7fa85",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.5,
+        "opaque_pct": 36.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          89,
+          90,
+          943,
+          901
+        ],
+        "placed": [
+          38,
+          56,
+          691,
+          656
+        ],
+        "margin_lrtb_pct": [
+          4.9,
+          5.1,
+          7.3,
+          7.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        4.9,
+        5.1,
+        7.3,
+        7.3
+      ]
+    },
+    {
+      "file": "keeper_38_06.webp",
+      "key": "keeper_38_06",
+      "group": "keeper",
+      "gate": "38-06 하늘 바람길",
+      "title": "바람뱀 제피",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-06 하늘 바람길 「바람뱀 제피(제피)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_06.png",
+      "keeper": {
+        "name": "바람뱀 제피",
+        "short": "제피",
+        "place": "하늘 바람길",
+        "img": "keeper_38_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.0,
+      "bytes": 87088,
+      "sha256": "71fc3cffb727fafcd740888f0e941f44b69bd0cb6e4f88da9414f68a732e563b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.3,
+        "opaque_pct": 33.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          155,
+          78,
+          870,
+          950
+        ],
+        "placed": [
+          107,
+          46,
+          554,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.9,
+          13.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.9,
+        13.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_07.webp",
+      "key": "keeper_38_07",
+      "group": "keeper",
+      "gate": "38-07 제비 둥지 절벽",
+      "title": "제비지기 스왈",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-07 제비 둥지 절벽 「제비지기 스왈(스왈)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_07.png",
+      "keeper": {
+        "name": "제비지기 스왈",
+        "short": "스왈",
+        "place": "제비 둥지 절벽",
+        "img": "keeper_38_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88366,
+      "sha256": "5e8a982d4df30cfc2988e87901651ebdca12bfa92b920761b94771528d13642e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 71.4,
+        "opaque_pct": 26.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 89,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          210,
+          69,
+          850,
+          984
+        ],
+        "placed": [
+          147,
+          46,
+          473,
+          676
+        ],
+        "margin_lrtb_pct": [
+          19.1,
+          19.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        19.1,
+        19.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_08.webp",
+      "key": "keeper_38_08",
+      "group": "keeper",
+      "gate": "38-08 폭풍의 문턱",
+      "title": "폭풍숫양 게일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-08 폭풍의 문턱 「폭풍숫양 게일(게일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_08.png",
+      "keeper": {
+        "name": "폭풍숫양 게일",
+        "short": "게일",
+        "place": "폭풍의 문턱",
+        "img": "keeper_38_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89198,
+      "sha256": "48813dc749bd4d51c77e00d7dbbb4e911d14f2f23deafa731e4cbe226afba690",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.3,
+        "opaque_pct": 43.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          89,
+          99,
+          935,
+          947
+        ],
+        "placed": [
+          47,
+          46,
+          674,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.1,
+          6.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.1,
+        6.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_09.webp",
+      "key": "keeper_38_09",
+      "group": "keeper",
+      "gate": "38-09 산들바람 정자",
+      "title": "산들쥐 브리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-09 산들바람 정자 「산들쥐 브리(브리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_09.png",
+      "keeper": {
+        "name": "산들쥐 브리",
+        "short": "브리",
+        "place": "산들바람 정자",
+        "img": "keeper_38_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 88996,
+      "sha256": "5b113ad80a98fe3f823dc08ede11f9d13727717c36817e7f1f2f0479d6ab2284",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.2,
+        "opaque_pct": 37.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          120,
+          78,
+          914,
+          973
+        ],
+        "placed": [
+          84,
+          46,
+          600,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.9,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.9,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_38_10.webp",
+      "key": "keeper_38_10",
+      "group": "keeper",
+      "gate": "38-10 바람의 대성채",
+      "title": "왕궁로크 에어론",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 38-10 바람의 대성채 「왕궁로크 에어론(에어론)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme05_img/src/keeper_38_10.png",
+      "keeper": {
+        "name": "왕궁로크 에어론",
+        "short": "에어론",
+        "place": "바람의 대성채",
+        "img": "keeper_38_10.webp"
+      },
+      "constellation_key": "constellation_01_compass",
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89322,
+      "sha256": "f279acd88c845de7bf6a58cf921eb2f77c400db106706ee0fa3529c180d6b363",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.4,
+        "opaque_pct": 41.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 65,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          50,
+          65,
+          974,
+          964
+        ],
+        "placed": [
+          38,
+          48,
+          691,
+          672
+        ],
+        "margin_lrtb_pct": [
+          4.9,
+          5.1,
+          6.2,
+          6.2
+        ]
+      },
+      "margin_lrtb_pct": [
+        4.9,
+        5.1,
+        6.2,
+        6.2
+      ]
+    },
+    {
+      "file": "souv_38_01.webp",
+      "key": "souv_38_01",
+      "group": "souv",
+      "gate": "38-01",
+      "title": "멈춤 바람개비",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-01 「멈춤 바람개비」 (adv_38_01_stopped_pinwheel) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_01.png",
+      "item_id": "adv_38_01_stopped_pinwheel",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.4,
+      "bytes": 31136,
+      "sha256": "76d09e64a64ac938949bea8a1715eb3687d30406d339225a69fbbcd870e23ed2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_02.webp",
+      "key": "souv_38_02",
+      "group": "souv",
+      "gate": "38-02",
+      "title": "풍차 밀가루 자루",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-02 「풍차 밀가루 자루」 (adv_38_02_flour_sack) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_02.png",
+      "item_id": "adv_38_02_flour_sack",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32422,
+      "sha256": "87328fba464be0bbd0664efbdb11f68295573668d516cb5c25dcdfc6b4a77a90",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_03.webp",
+      "key": "souv_38_03",
+      "group": "souv",
+      "gate": "38-03",
+      "title": "하늘 꼬리표",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-03 「하늘 꼬리표」 (adv_38_03_sky_tail_tag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_03.png",
+      "item_id": "adv_38_03_sky_tail_tag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31596,
+      "sha256": "660a477d0b4264894257c6a4f6630fe377478ce68a63a49ba0f0afd4118347e7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_04.webp",
+      "key": "souv_38_04",
+      "group": "souv",
+      "gate": "38-04",
+      "title": "협곡 은종",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-04 「협곡 은종」 (adv_38_04_canyon_silver_bell) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_04.png",
+      "item_id": "adv_38_04_canyon_silver_bell",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32240,
+      "sha256": "b0082f4dc87ce5c47d18376e77f6e9ca16a2d02af60bd38075e2322454e3a845",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_05.webp",
+      "key": "souv_38_05",
+      "group": "souv",
+      "gate": "38-05",
+      "title": "구름 자수 돛",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-05 「구름 자수 돛」 (adv_38_05_cloud_embroidered_sail) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_05.png",
+      "item_id": "adv_38_05_cloud_embroidered_sail",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31938,
+      "sha256": "a75c754ab54ef1113847dbc5fc9941ad54110d7c751e87d7147d45914c95f592",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_06.webp",
+      "key": "souv_38_06",
+      "group": "souv",
+      "gate": "38-06",
+      "title": "편지 날개",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-06 「편지 날개」 (adv_38_06_letter_wing) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_06.png",
+      "item_id": "adv_38_06_letter_wing",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 29.4,
+      "bytes": 30088,
+      "sha256": "33ddf052f007255e896a9a391a675ac2426374efb5bae350e2a8460ecbdde8ac",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_07.webp",
+      "key": "souv_38_07",
+      "group": "souv",
+      "gate": "38-07",
+      "title": "제비 깃펜",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-07 「제비 깃펜」 (adv_38_07_swallow_quill) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_07.png",
+      "item_id": "adv_38_07_swallow_quill",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.8,
+      "bytes": 31586,
+      "sha256": "5a4e005559288c8edb3bcf89d58d6744521d497c78e361b4b8e5932022e4a790",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_08.webp",
+      "key": "souv_38_08",
+      "group": "souv",
+      "gate": "38-08",
+      "title": "번개 유리병",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-08 「번개 유리병」 (adv_38_08_lightning_bottle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_08.png",
+      "item_id": "adv_38_08_lightning_bottle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.0,
+      "bytes": 31766,
+      "sha256": "1fec5a5336e2c607db9256a55f8b0f24aada9e62b18dd1f42ab296b833c4fdd6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_09.webp",
+      "key": "souv_38_09",
+      "group": "souv",
+      "gate": "38-09",
+      "title": "낮잠 부채",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-09 「낮잠 부채」 (adv_38_09_nap_fan) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_09.png",
+      "item_id": "adv_38_09_nap_fan",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33198,
+      "sha256": "e1b650f7643eed99a78f871e7bd7dc4ad84cfd6947cbaf729490303570c3e393",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_38_10.webp",
+      "key": "souv_38_10",
+      "group": "souv",
+      "gate": "38-10",
+      "title": "말하는 성문 열쇠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 38-10 「말하는 성문 열쇠」 (adv_38_10_speaking_gate_key) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme05_img/src/souv_38_10.png",
+      "item_id": "adv_38_10_speaking_gate_key",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.1,
+      "bytes": 31842,
+      "sha256": "fd5c0f7af0ca5d5628551d85af70794522e04c5260d59e37e653ddda68d1d01f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_38_10.webp",
+      "key": "climax_38_10",
+      "group": "climax",
+      "gate": "38-10",
+      "title": "「열려—」에서 끊긴 문, 그리고 1성좌 점등 — 바람의 대성채",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "38-10 클라이맥스 — 아기 바람과의 화해·열린 성문·1성좌 〈나침반의 별〉 점등(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme05_img/src/climax_38_10.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 241.7,
+      "bytes": 247542,
+      "sha256": "d290e35f57a46d3a6ce45b40c18d78bfef9fccddea9f134722811bb453f7ed1f",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    },
+    {
+      "file": "bg_mapshop_05.webp",
+      "key": "bg_mapshop_05",
+      "group": "mapshop",
+      "gate": "05",
+      "title": "거점 의뢰소 05 「구름 돛 우편소」 따뜻한 실내",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "거점 의뢰소 05 「구름 돛 우편소」 배경 — 구름 돛 전망대 우편 창구 실내(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme05_img/src/bg_mapshop_05.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 246.3,
+      "bytes": 252170,
+      "sha256": "58c09f2c0149b6c99a0cea52760347f68f36de2e091dd967fccd9d6b74619413",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

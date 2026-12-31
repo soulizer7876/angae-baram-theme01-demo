@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제2성좌 2번 테마 슬롯 07 · 16 정글 탐험 《강을 거슬러 달리는 폭포》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_07_jungle(C2) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/07/img/",
+  "source_dir": "work/beta_adventure_theme07_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_16_01.webp ~ keeper_16_10.webp (theme07.js gates[n].keeper.img)",
+    "souvenir": "souv_16_01.webp ~ souv_16_10.webp (theme07.js gates[n].souvenir.img)",
+    "climax": "climax_16_10.webp (16-10 엔딩 카드 클라이맥스)"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1444.5,
+  "files": [
+    {
+      "file": "keeper_16_01.webp",
+      "key": "keeper_16_01",
+      "group": "keeper",
+      "gate": "16-01 강가 나루터",
+      "title": "나루카피바라 카누",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-01 강가 나루터 「나루카피바라 카누(카누)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_01.png",
+      "keeper": {
+        "name": "나루카피바라 카누",
+        "short": "카누",
+        "place": "강가 나루터",
+        "img": "keeper_16_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89918,
+      "sha256": "03f56ca45bdfdde82e7b85a1c65dbee6acf388ca690d90723e0c5616e6b05de7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 51.4,
+        "opaque_pct": 45.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 74,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          104,
+          926,
+          945
+        ],
+        "placed": [
+          55,
+          46,
+          657,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.2,
+          7.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.2,
+        7.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_02.webp",
+      "key": "keeper_16_02",
+      "group": "keeper",
+      "gate": "16-02 덩굴 터널",
+      "title": "덩굴뱀 비니",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-02 덩굴 터널 「덩굴뱀 비니(비니)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_02.png",
+      "keeper": {
+        "name": "덩굴뱀 비니",
+        "short": "비니",
+        "place": "덩굴 터널",
+        "img": "keeper_16_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88794,
+      "sha256": "aa5662c1e73866b21293b28f3931003658772ebd579ce6ad54a9d1b67ed273ca",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 67.5,
+        "opaque_pct": 28.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 75,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          70,
+          73,
+          952,
+          954
+        ],
+        "placed": [
+          46,
+          46,
+          676,
+          675
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.0,
+          6.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.0,
+        6.1
+      ]
+    },
+    {
+      "file": "keeper_16_03.webp",
+      "key": "keeper_16_03",
+      "group": "keeper",
+      "gate": "16-03 폭포 물안개 길",
+      "title": "폭포청개구리 폰",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-03 폭포 물안개 길 「폭포청개구리 폰(폰)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_03.png",
+      "keeper": {
+        "name": "폭포청개구리 폰",
+        "short": "폰",
+        "place": "폭포 물안개 길",
+        "img": "keeper_16_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.2,
+      "bytes": 88288,
+      "sha256": "7960e2992fd7ebaf1f63472061201eb214c011ab780e5fb9747e61a97c946109",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.4,
+        "opaque_pct": 34.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          143,
+          83,
+          872,
+          964
+        ],
+        "placed": [
+          104,
+          46,
+          559,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.5,
+          13.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.5,
+        13.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_04.webp",
+      "key": "keeper_16_04",
+      "group": "keeper",
+      "gate": "16-04 거대한 연잎 늪",
+      "title": "연잎벌레 릴리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-04 거대한 연잎 늪 「연잎벌레 릴리(릴리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_04.png",
+      "keeper": {
+        "name": "연잎벌레 릴리",
+        "short": "릴리",
+        "place": "거대한 연잎 늪",
+        "img": "keeper_16_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88712,
+      "sha256": "30b2e61cf799ba3942e77524c1ea7625c12690825c9682651f7dfc20a178d92c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.6,
+        "opaque_pct": 30.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          131,
+          77,
+          903,
+          949
+        ],
+        "placed": [
+          85,
+          46,
+          598,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.1,
+          11.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.1,
+        11.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_05.webp",
+      "key": "keeper_16_05",
+      "group": "keeper",
+      "gate": "16-05 원숭이 나무다리",
+      "title": "다리긴팔원숭이 기비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-05 원숭이 나무다리 「다리긴팔원숭이 기비(기비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_05.png",
+      "keeper": {
+        "name": "다리긴팔원숭이 기비",
+        "short": "기비",
+        "place": "원숭이 나무다리",
+        "img": "keeper_16_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88760,
+      "sha256": "d74ef216da9a6a34f016351784fd67cc0bb5784da00e0b6852fb08755fdce57c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 80.6,
+        "opaque_pct": 16.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 91,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          162,
+          0,
+          879,
+          967
+        ],
+        "placed": [
+          133,
+          46,
+          501,
+          676
+        ],
+        "margin_lrtb_pct": [
+          17.3,
+          17.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        17.3,
+        17.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_06.webp",
+      "key": "keeper_16_06",
+      "group": "keeper",
+      "gate": "16-06 열대 과일 숲",
+      "title": "과일큰부리새 투칸",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-06 열대 과일 숲 「과일큰부리새 투칸(투칸)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_06.png",
+      "keeper": {
+        "name": "과일큰부리새 투칸",
+        "short": "투칸",
+        "place": "열대 과일 숲",
+        "img": "keeper_16_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.7,
+      "bytes": 87748,
+      "sha256": "1f5a9d6df4e294a7592af7b4d6c1143fdf62533f52b4a1e03228971592a73fd7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.9,
+        "opaque_pct": 31.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          121,
+          82,
+          928,
+          985
+        ],
+        "placed": [
+          82,
+          46,
+          604,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.7,
+          10.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.7,
+        10.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_07.webp",
+      "key": "keeper_16_07",
+      "group": "keeper",
+      "gate": "16-07 잃어버린 돌다람쥐 탑",
+      "title": "돌다람쥐 록키",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-07 잃어버린 돌다람쥐 탑 「돌다람쥐 록키(록키)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_07.png",
+      "keeper": {
+        "name": "돌다람쥐 록키",
+        "short": "록키",
+        "place": "잃어버린 돌다람쥐 탑",
+        "img": "keeper_16_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.9,
+      "bytes": 87998,
+      "sha256": "882a8d495f922051d4d6cbb0da52aefcc6fb032e7e06d41f4cf8308e1b853b43",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.6,
+        "opaque_pct": 37.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          118,
+          81,
+          914,
+          952
+        ],
+        "placed": [
+          75,
+          46,
+          618,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.8,
+          9.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.8,
+        9.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_16_08.webp",
+      "key": "keeper_16_08",
+      "group": "keeper",
+      "gate": "16-08 대나무 협곡",
+      "title": "대나무맥 밤부",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-08 대나무 협곡 「대나무맥 밤부(밤부)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_08.png",
+      "keeper": {
+        "name": "대나무맥 밤부",
+        "short": "밤부",
+        "place": "대나무 협곡",
+        "img": "keeper_16_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89300,
+      "sha256": "1258fffa7a76e9cfba0983e4df53103b47f2b637f12dba4e10b621fda1413bd2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 55.6,
+        "opaque_pct": 40.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 68,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          95,
+          115,
+          944,
+          949
+        ],
+        "placed": [
+          46,
+          52,
+          676,
+          664
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.8,
+          6.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.8,
+        6.8
+      ]
+    },
+    {
+      "file": "keeper_16_09.webp",
+      "key": "keeper_16_09",
+      "group": "keeper",
+      "gate": "16-09 강변 통나무 쉼터",
+      "title": "쉬는수달 루트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-09 강변 통나무 쉼터 「쉬는수달 루트(루트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_09.png",
+      "keeper": {
+        "name": "쉬는수달 루트",
+        "short": "루트",
+        "place": "강변 통나무 쉼터",
+        "img": "keeper_16_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88894,
+      "sha256": "df50b0ad0bba56af708756b26d08bce72ebd7889d930950c3a93b0d57afe90d1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 53.4,
+        "opaque_pct": 44.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          69,
+          163,
+          948,
+          931
+        ],
+        "placed": [
+          46,
+          89,
+          676,
+          590
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          11.6,
+          11.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        11.6,
+        11.6
+      ]
+    },
+    {
+      "file": "keeper_16_10.webp",
+      "key": "keeper_16_10",
+      "group": "keeper",
+      "gate": "16-10 정글의 심장 폭포",
+      "title": "폭포재규어 나루",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 16-10 정글의 심장 폭포 「폭포재규어 나루(나루)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme07_img/src/keeper_16_10.png",
+      "keeper": {
+        "name": "폭포재규어 나루",
+        "short": "나루",
+        "place": "정글의 심장 폭포",
+        "img": "keeper_16_10.webp"
+      },
+      "constellation_key": "constellation_02_seed",
+      "world_key_name": "정글의 심장 북채",
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89692,
+      "sha256": "941cc8cb4a50e12357701af26642b78145e28376df11a487413ba47afb99076f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.1,
+        "opaque_pct": 36.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 35,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          119,
+          910,
+          954
+        ],
+        "placed": [
+          52,
+          38,
+          663,
+          691
+        ],
+        "margin_lrtb_pct": [
+          6.8,
+          6.9,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.8,
+        6.9,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_16_01.webp",
+      "key": "souv_16_01",
+      "group": "souv",
+      "gate": "16-01",
+      "title": "나무 카누 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-01 「나무 카누 모형」 (adv_16_01_wood_canoe_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_01.png",
+      "item_id": "adv_16_01_wood_canoe_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31640,
+      "sha256": "0c2edcecb4d71864d4af669e8aacad24b62bfe578ad2cf6753cd3d925c7f9000",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_02.webp",
+      "key": "souv_16_02",
+      "group": "souv",
+      "gate": "16-02",
+      "title": "덩굴 그네",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-02 「덩굴 그네」 (adv_16_02_vine_swing) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_02.png",
+      "item_id": "adv_16_02_vine_swing",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33620,
+      "sha256": "317e4c24f04e9e559daeba497d9f9d11dce126488b56eb7365f27e6ae7ed0145",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_03.webp",
+      "key": "souv_16_03",
+      "group": "souv",
+      "gate": "16-03",
+      "title": "무지개 물보라 핀",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-03 「무지개 물보라 핀」 (adv_16_03_rainbow_spray_pin) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_03.png",
+      "item_id": "adv_16_03_rainbow_spray_pin",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.7,
+      "bytes": 34548,
+      "sha256": "8f22c0f897e14abcacc7dbdfef4668c4710740add9d8adee4d76df620b8122f9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_04.webp",
+      "key": "souv_16_04",
+      "group": "souv",
+      "gate": "16-04",
+      "title": "연잎 방석",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-04 「연잎 방석」 (adv_16_04_lotus_cushion) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_04.png",
+      "item_id": "adv_16_04_lotus_cushion",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33132,
+      "sha256": "efd1eac5112309994b531e47e45d498a36870bc27417e965a0e6456b8a88ed5a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_05.webp",
+      "key": "souv_16_05",
+      "group": "souv",
+      "gate": "16-05",
+      "title": "원숭이 꼬리 벨트",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-05 「원숭이 꼬리 벨트」 (adv_16_05_monkey_tail_belt) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_05.png",
+      "item_id": "adv_16_05_monkey_tail_belt",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32532,
+      "sha256": "d417f2c08da0d2d7d02690c0a516171b509b6f822d66b361761edff62f4fade7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_06.webp",
+      "key": "souv_16_06",
+      "group": "souv",
+      "gate": "16-06",
+      "title": "바나나 물고기 인형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-06 「바나나 물고기 인형」 (adv_16_06_banana_fish_doll) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_06.png",
+      "item_id": "adv_16_06_banana_fish_doll",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33148,
+      "sha256": "911f7c60affbf7c51b4aa821f2cf17a2018d6f8d3e8b2494a3b8537dfb27442b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_07.webp",
+      "key": "souv_16_07",
+      "group": "souv",
+      "gate": "16-07",
+      "title": "돌다람쥐 조각상",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-07 「돌다람쥐 조각상」 (adv_16_07_stone_squirrel_statue) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_07.png",
+      "item_id": "adv_16_07_stone_squirrel_statue",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33190,
+      "sha256": "ee43ae6ba9538cbfa36d27da311328a797e70e0457fd85109560eba6916c0110",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_08.webp",
+      "key": "souv_16_08",
+      "group": "souv",
+      "gate": "16-08",
+      "title": "대나무 물피리",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-08 「대나무 물피리」 (adv_16_08_bamboo_water_flute) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_08.png",
+      "item_id": "adv_16_08_bamboo_water_flute",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32274,
+      "sha256": "df83b5a6e1c0150dcb84254d9cd0f6038d0d36f0ce4fec14d3dc934c036e0262",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_09.webp",
+      "key": "souv_16_09",
+      "group": "souv",
+      "gate": "16-09",
+      "title": "통나무 긴 의자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-09 「통나무 긴 의자」 (adv_16_09_log_bench) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_09.png",
+      "item_id": "adv_16_09_log_bench",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33714,
+      "sha256": "2ec5d881353511251e8c312b4e988b712d472cef036cc82c7795b4b3f4fc9bde",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_16_10.webp",
+      "key": "souv_16_10",
+      "group": "souv",
+      "gate": "16-10",
+      "title": "정글의 심장 북",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 16-10 「정글의 심장 북」 (adv_16_10_jungle_heart_drum) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme07_img/src/souv_16_10.png",
+      "item_id": "adv_16_10_jungle_heart_drum",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33790,
+      "sha256": "7a92891a95233a82bf606629f5cf687b3c42eb9213ca6e7353761b5e404c1aae",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_16_10.webp",
+      "key": "climax_16_10",
+      "group": "climax",
+      "gate": "16-10",
+      "title": "하늘을 흐르는 구름 강과 폭포 꼭대기의 심장 북 — 정글의 심장 폭포",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "16-10 클라이맥스 — 4박자 「둥, 둥, 딱, 쉼!」·하늘로 열린 은빛 구름 강·폭포 꼭대기의 심장 북(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme07_img/src/climax_16_10.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 253.4,
+      "bytes": 259464,
+      "sha256": "22124718567da60d683be9d3bb223e2f78cead8668594779751e9cec60b6af62",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제2성좌 〈씨앗의 별〉 슬롯 06 · 05 공룡시대 《발 달린 알의 대이동》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_06_dino_era(슬롯 06 완성 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_10·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/06/img/",
+  "source_dir": "work/beta_adventure_theme06_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_05_01.webp ~ keeper_05_10.webp (theme06.js gates[n].keeper.img)",
+    "souvenir": "souv_05_01.webp ~ souv_05_10.webp (theme06.js gates[n].souvenir.img)",
+    "climax": "climax_05_10.webp (05-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_06_dino_era 복사)·isle_*.webp(관문 표식 10장)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1431.9,
+  "files": [
+    {
+      "file": "keeper_05_01.webp",
+      "key": "keeper_05_01",
+      "group": "keeper",
+      "gate": "05-01 고사리 숲길",
+      "title": "고사리등 공룡 펀",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-01 고사리 숲길 「고사리등 공룡 펀(펀)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_01.png",
+      "keeper": {
+        "name": "고사리등 공룡 펀",
+        "short": "펀",
+        "place": "고사리 숲길",
+        "img": "keeper_05_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89564,
+      "sha256": "1a14248035ca83995e98d1306f92d653a0ab14bef9ae53efe47104dccfb72aa4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 53.0,
+        "opaque_pct": 36.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 48,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          137,
+          906,
+          951
+        ],
+        "placed": [
+          50,
+          46,
+          668,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.5,
+          6.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.5,
+        6.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_05_02.webp",
+      "key": "keeper_05_02",
+      "group": "keeper",
+      "gate": "05-02 호박 수액 계곡",
+      "title": "호박벌 빛돌이 앰버",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-02 호박 수액 계곡 「호박벌 빛돌이 앰버(앰버)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_02.png",
+      "keeper": {
+        "name": "호박벌 빛돌이 앰버",
+        "short": "앰버",
+        "place": "호박 수액 계곡",
+        "img": "keeper_05_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88690,
+      "sha256": "086855d68386453ef667b8ded086b54a8ac9fc07bc13bdbbb9354bad5ba081d3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.8,
+        "opaque_pct": 36.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          117,
+          149,
+          921,
+          924
+        ],
+        "placed": [
+          46,
+          58,
+          676,
+          651
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.6,
+          7.7
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.6,
+        7.7
+      ]
+    },
+    {
+      "file": "keeper_05_03.webp",
+      "key": "keeper_05_03",
+      "group": "keeper",
+      "gate": "05-03 초식공룡 초원",
+      "title": "긴목 초식공룡 롱고",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-03 초식공룡 초원 「긴목 초식공룡 롱고(롱고)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_03.png",
+      "keeper": {
+        "name": "긴목 초식공룡 롱고",
+        "short": "롱고",
+        "place": "초식공룡 초원",
+        "img": "keeper_05_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.9,
+      "bytes": 87968,
+      "sha256": "0ca14ee5fde6797a1fdbea41cda12ea25a4954225b3dff524fcc4ad2814d5a64",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.6,
+        "opaque_pct": 28.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          131,
+          102,
+          888,
+          953
+        ],
+        "placed": [
+          83,
+          46,
+          601,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.8,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.8,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_05_04.webp",
+      "key": "keeper_05_04",
+      "group": "keeper",
+      "gate": "05-04 발자국 진흙밭",
+      "title": "진흙발 도마뱀 머디",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-04 발자국 진흙밭 「진흙발 도마뱀 머디(머디)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_04.png",
+      "keeper": {
+        "name": "진흙발 도마뱀 머디",
+        "short": "머디",
+        "place": "발자국 진흙밭",
+        "img": "keeper_05_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89678,
+      "sha256": "183a47ab1e1426fca4fb25759eb5584ca779ad2749875729168e07d375952b9a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.0,
+        "opaque_pct": 34.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          89,
+          125,
+          955,
+          953
+        ],
+        "placed": [
+          46,
+          61,
+          676,
+          646
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.9,
+          7.9
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.9,
+        7.9
+      ]
+    },
+    {
+      "file": "keeper_05_05.webp",
+      "key": "keeper_05_05",
+      "group": "keeper",
+      "gate": "05-05 화석 절벽",
+      "title": "구르는 암모나이트 스피라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-05 화석 절벽 「구르는 암모나이트 스피라(스피라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_05.png",
+      "keeper": {
+        "name": "구르는 암모나이트 스피라",
+        "short": "스피라",
+        "place": "화석 절벽",
+        "img": "keeper_05_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.8,
+      "bytes": 87858,
+      "sha256": "1dfe89655f4c4d7c2032d33bb1fdc82989857d79366e3074ed62c9c28d572fd0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 55.5,
+        "opaque_pct": 41.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          101,
+          180,
+          908,
+          876
+        ],
+        "placed": [
+          46,
+          92,
+          676,
+          583
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          12.0,
+          12.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        12.0,
+        12.1
+      ]
+    },
+    {
+      "file": "keeper_05_06.webp",
+      "key": "keeper_05_06",
+      "group": "keeper",
+      "gate": "05-06 익룡의 협곡",
+      "title": "볏익룡 윈드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-06 익룡의 협곡 「볏익룡 윈드(윈드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_06.png",
+      "keeper": {
+        "name": "볏익룡 윈드",
+        "short": "윈드",
+        "place": "익룡의 협곡",
+        "img": "keeper_05_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88348,
+      "sha256": "d26efef7b4b25379e33f2a6e31021f7ea4341159374baac80b636944bf1ea3fc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.7,
+        "opaque_pct": 25.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          43,
+          78,
+          985,
+          959
+        ],
+        "placed": [
+          46,
+          68,
+          676,
+          632
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.9,
+          8.9
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.9,
+        8.9
+      ]
+    },
+    {
+      "file": "keeper_05_07.webp",
+      "key": "keeper_05_07",
+      "group": "keeper",
+      "gate": "05-07 뜨거운 간헐천",
+      "title": "뜨거운 간헐천 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-07 뜨거운 간헐천 「뜨거운 간헐천 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_07.png",
+      "keeper": {
+        "name": "뜨거운 간헐천 안내자",
+        "short": "안내자",
+        "place": "뜨거운 간헐천",
+        "img": "keeper_05_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88638,
+      "sha256": "ea04879d282d20ffbc765596b5e9ef9d60f72bfef26c2536d115cee74041fd76",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.8,
+        "opaque_pct": 26.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          130,
+          68,
+          878,
+          967
+        ],
+        "placed": [
+          103,
+          46,
+          562,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.4,
+          13.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.4,
+        13.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_05_08.webp",
+      "key": "keeper_05_08",
+      "group": "keeper",
+      "gate": "05-08 화산재 평원",
+      "title": "화산재 두더지 애쉬",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-08 화산재 평원 「화산재 두더지 애쉬(애쉬)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_08.png",
+      "keeper": {
+        "name": "화산재 두더지 애쉬",
+        "short": "애쉬",
+        "place": "화산재 평원",
+        "img": "keeper_05_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.1,
+      "bytes": 88140,
+      "sha256": "8830cd8dee0c46f62977eeffbe6c7ed2a883b3aad3a93cf006d16bf153e2098c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.1,
+        "opaque_pct": 42.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          92,
+          140,
+          930,
+          938
+        ],
+        "placed": [
+          46,
+          62,
+          676,
+          644
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.1,
+          8.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.1,
+        8.1
+      ]
+    },
+    {
+      "file": "keeper_05_09.webp",
+      "key": "keeper_05_09",
+      "group": "keeper",
+      "gate": "05-09 햇볕 드는 공룡 둥지",
+      "title": "알속 공룡 크리키",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-09 햇볕 드는 공룡 둥지 「알속 공룡 크리키(크리키)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_09.png",
+      "keeper": {
+        "name": "알속 공룡 크리키",
+        "short": "크리키",
+        "place": "햇볕 드는 공룡 둥지",
+        "img": "keeper_05_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.7,
+      "bytes": 86758,
+      "sha256": "3dae6cec46173f12bdea8abe3c2ae52bc68aefc6b230b29453309585d63db1cf",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.7,
+        "opaque_pct": 42.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          131,
+          102,
+          888,
+          933
+        ],
+        "placed": [
+          76,
+          46,
+          616,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.9,
+          9.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.9,
+        9.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_05_10.webp",
+      "key": "keeper_05_10",
+      "group": "keeper",
+      "gate": "05-10 태초의 계곡",
+      "title": "뿔공룡 원로 트라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 05-10 태초의 계곡 「뿔공룡 원로 트라(트라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme06_img/src/keeper_05_10.png",
+      "keeper": {
+        "name": "뿔공룡 원로 트라",
+        "short": "트라",
+        "place": "태초의 계곡",
+        "img": "keeper_05_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.1,
+      "bytes": 87152,
+      "sha256": "99d8607c0b726876715855ca7ddfd3cf63839c2d3f92caa372829bc3a32129da",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.3,
+        "opaque_pct": 38.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          85,
+          70,
+          914,
+          964
+        ],
+        "placed": [
+          63,
+          38,
+          641,
+          691
+        ],
+        "margin_lrtb_pct": [
+          8.2,
+          8.3,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.2,
+        8.3,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_05_01.webp",
+      "key": "souv_05_01",
+      "group": "souv",
+      "gate": "05-01",
+      "title": "고사리 왕관",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-01 「고사리 왕관」 (adv_05_01_fern_crown) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_01.png",
+      "item_id": "adv_05_01_fern_crown",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 34030,
+      "sha256": "4116812c48d29f1b7d2b11a6c8af450cb7732a23a06920fc75fa8fedf8691730",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_02.webp",
+      "key": "souv_05_02",
+      "group": "souv",
+      "gate": "05-02",
+      "title": "호박 속 코 자국",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-02 「호박 속 코 자국」 (adv_05_02_amber_nose_print) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_02.png",
+      "item_id": "adv_05_02_amber_nose_print",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32208,
+      "sha256": "e79a0d6974836c4cf635fbae2a6c2d4af1a7b80962a50c6e5731cf01e211677b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_03.webp",
+      "key": "souv_05_03",
+      "group": "souv",
+      "gate": "05-03",
+      "title": "풀잎 행진 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-03 「풀잎 행진 깃발」 (adv_05_03_leaf_parade_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_03.png",
+      "item_id": "adv_05_03_leaf_parade_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32916,
+      "sha256": "ff8c32c7efe52bd16146c46f8c0dac7d05efcf602a1d20bbd46f952f489b1308",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_04.webp",
+      "key": "souv_05_04",
+      "group": "souv",
+      "gate": "05-04",
+      "title": "세 발가락 점토판",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-04 「세 발가락 점토판」 (adv_05_04_three_toe_clay) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_04.png",
+      "item_id": "adv_05_04_three_toe_clay",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31936,
+      "sha256": "7eb4d2d953d12c4c583baf4c13f775da2e64477dbe6d30b244160cd6d3222503",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_05.webp",
+      "key": "souv_05_05",
+      "group": "souv",
+      "gate": "05-05",
+      "title": "둥지 무늬 화석",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-05 「둥지 무늬 화석」 (adv_05_05_nest_pattern_fossil) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_05.png",
+      "item_id": "adv_05_05_nest_pattern_fossil",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32728,
+      "sha256": "cfda7c7e465464e6f126f577b04d1830fe430d41d6fa76a6902d5d58a6aaf2d0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_06.webp",
+      "key": "souv_05_06",
+      "group": "souv",
+      "gate": "05-06",
+      "title": "익룡 날개 연",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-06 「익룡 날개 연」 (adv_05_06_ptero_wing_kite) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_06.png",
+      "item_id": "adv_05_06_ptero_wing_kite",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32256,
+      "sha256": "4497f1cceaa2abf4d1452356f013410a43d97929a87a880a5a99b5360852e12e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_07.webp",
+      "key": "souv_05_07",
+      "group": "souv",
+      "gate": "05-07",
+      "title": "물안개 방울 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-07 「물안개 방울 장식」 (adv_05_07_mist_drop_charm) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_07.png",
+      "item_id": "adv_05_07_mist_drop_charm",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.2,
+      "bytes": 30882,
+      "sha256": "646722e058d904a391fde8931a8417a6ba3bea5719fc7546f4936a0eed59b234",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_08.webp",
+      "key": "souv_05_08",
+      "group": "souv",
+      "gate": "05-08",
+      "title": "초록 줄무늬 신발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-08 「초록 줄무늬 신발」 (adv_05_08_green_stripe_shoe) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_08.png",
+      "item_id": "adv_05_08_green_stripe_shoe",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33026,
+      "sha256": "30d5bc7aff3225bee262e87d82c550f4461cc2bd96d5bc295d5a4131e8ffb9c1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          981
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_09.webp",
+      "key": "souv_05_09",
+      "group": "souv",
+      "gate": "05-09",
+      "title": "햇살 둥지 쿠션",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-09 「햇살 둥지 쿠션」 (adv_05_09_sunny_nest_cushion) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_09.png",
+      "item_id": "adv_05_09_sunny_nest_cushion",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.3,
+      "bytes": 34108,
+      "sha256": "c9af6a626d16e6792299c1adf535a80e4ddc40d8869fafb0beddb6e7aafffd8b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_05_10.webp",
+      "key": "souv_05_10",
+      "group": "souv",
+      "gate": "05-10",
+      "title": "태초의 뿔피리",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 05-10 「태초의 뿔피리」 (adv_05_10_primordial_horn) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme06_img/src/souv_05_10.png",
+      "item_id": "adv_05_10_primordial_horn",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.0,
+      "bytes": 31784,
+      "sha256": "a3a10fc644aa20a373fc721f4cfc4703ba7a97a99398a4d72b5306700fe626ec",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_05_10.webp",
+      "key": "climax_05_10",
+      "group": "climax",
+      "gate": "05-10",
+      "title": "「새 둥지의 기적」 — 태초의 계곡 열 개의 새 둥지와 첫 단비",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "05-10 클라이맥스 — 태초의 계곡 열 개의 새 둥지·첫 단비·새 둥지의 기적(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme06_img/src/climax_05_10.png",
+      "world_key": "arc2_key_fossil_seed",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 251.6,
+      "bytes": 257598,
+      "sha256": "4eeb96a6675306831212c6671da6f1789d77569ad581a9244ea0f0675d4be37f",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

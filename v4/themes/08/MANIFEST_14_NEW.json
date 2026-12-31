@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제2성좌 〈씨앗의 별〉 슬롯 08 · 14 사막 탐험 《그늘을 파는 밤시장》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_08_desert(슬롯 08 완성 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/08/img/",
+  "source_dir": "work/beta_adventure_theme08_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_14_01.webp ~ keeper_14_10.webp (theme08.js gates[n].keeper.img)",
+    "souvenir": "souv_14_01.webp ~ souv_14_10.webp (theme08.js gates[n].souvenir.img)",
+    "climax": "climax_14_10.webp (14-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_08_desert 복사)·isle_*.webp(관문 표식 10장)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1447.8,
+  "files": [
+    {
+      "file": "keeper_14_01.webp",
+      "key": "keeper_14_01",
+      "group": "keeper",
+      "gate": "14-01 모래언덕 출발지",
+      "title": "낙타길잡이 하딘",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-01 모래언덕 출발지 「낙타길잡이 하딘(하딘)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_01.png",
+      "keeper": {
+        "name": "낙타길잡이 하딘",
+        "short": "하딘",
+        "place": "모래언덕 출발지",
+        "img": "keeper_14_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.5,
+      "bytes": 88602,
+      "sha256": "1c81faba5493014966916bd110b0b2507e1911c2473b27961a5d1a6e10f813b3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 72.2,
+        "opaque_pct": 23.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          199,
+          67,
+          838,
+          969
+        ],
+        "placed": [
+          144,
+          46,
+          479,
+          676
+        ],
+        "margin_lrtb_pct": [
+          18.8,
+          18.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        18.8,
+        18.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_02.webp",
+      "key": "keeper_14_02",
+      "group": "keeper",
+      "gate": "14-02 선인장 계곡",
+      "title": "선인장도마뱀 스파인",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-02 선인장 계곡 「선인장도마뱀 스파인(스파인)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_02.png",
+      "keeper": {
+        "name": "선인장도마뱀 스파인",
+        "short": "스파인",
+        "place": "선인장 계곡",
+        "img": "keeper_14_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89440,
+      "sha256": "c0c5c9bc305f841e1399ce0f758e43880dec25a880f6994cccbcbb1bb2010b6b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.9,
+        "opaque_pct": 26.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          198,
+          127,
+          856,
+          945
+        ],
+        "placed": [
+          112,
+          46,
+          544,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.6,
+          14.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.6,
+        14.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_03.webp",
+      "key": "keeper_14_03",
+      "group": "keeper",
+      "gate": "14-03 바람의 협곡",
+      "title": "모래여우 파라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-03 바람의 협곡 「모래여우 파라(파라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_03.png",
+      "keeper": {
+        "name": "모래여우 파라",
+        "short": "파라",
+        "place": "바람의 협곡",
+        "img": "keeper_14_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89500,
+      "sha256": "0f1452d01b371e84468ce7d9e15e8421336df6c0649f96ae2118f5f8b2e818ca",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.8,
+        "opaque_pct": 34.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          130,
+          85,
+          915,
+          946
+        ],
+        "placed": [
+          76,
+          46,
+          616,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.9,
+          9.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.9,
+        9.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_04.webp",
+      "key": "keeper_14_04",
+      "group": "keeper",
+      "gate": "14-04 야자수 오아시스",
+      "title": "오아시스물소 미르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-04 야자수 오아시스 「오아시스물소 미르(미르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_04.png",
+      "keeper": {
+        "name": "오아시스물소 미르",
+        "short": "미르",
+        "place": "야자수 오아시스",
+        "img": "keeper_14_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89948,
+      "sha256": "861ed8df6da0aa19ec4d44d6e3d1276a72d9ed625ac6e265942382da4d0f3140",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.9,
+        "opaque_pct": 37.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          104,
+          103,
+          887,
+          966
+        ],
+        "placed": [
+          77,
+          46,
+          613,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.0,
+          10.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.0,
+        10.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_05.webp",
+      "key": "keeper_14_05",
+      "group": "keeper",
+      "gate": "14-05 모래 폭풍 쉼목",
+      "title": "사막쥐 지르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-05 모래 폭풍 쉼목 「사막쥐 지르(지르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_05.png",
+      "keeper": {
+        "name": "사막쥐 지르",
+        "short": "지르",
+        "place": "모래 폭풍 쉼목",
+        "img": "keeper_14_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.0,
+      "bytes": 88084,
+      "sha256": "16b4a33bde4aa7047b86aba04c5431f05c1b0092efc217f89ac8f2f9a8cafeaf",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.1,
+        "opaque_pct": 31.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          157,
+          81,
+          872,
+          956
+        ],
+        "placed": [
+          108,
+          46,
+          552,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.1,
+          14.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.1,
+        14.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_06.webp",
+      "key": "keeper_14_06",
+      "group": "keeper",
+      "gate": "14-06 고대 대상 교역로",
+      "title": "대상낙타 카룸",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-06 고대 대상 교역로 「대상낙타 카룸(카룸)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_06.png",
+      "keeper": {
+        "name": "대상낙타 카룸",
+        "short": "카룸",
+        "place": "고대 대상 교역로",
+        "img": "keeper_14_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89452,
+      "sha256": "b32da4b0aaca319ee2440d0da462f60d0e244675239b1c654c16ed801d1bbba2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.6,
+        "opaque_pct": 31.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          69,
+          893,
+          976
+        ],
+        "placed": [
+          96,
+          46,
+          575,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.5,
+          12.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.5,
+        12.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_07.webp",
+      "key": "keeper_14_07",
+      "group": "keeper",
+      "gate": "14-07 별빛 사막 언덕",
+      "title": "별풍뎅이 아실",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-07 별빛 사막 언덕 「별풍뎅이 아실(아실)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_07.png",
+      "keeper": {
+        "name": "별풍뎅이 아실",
+        "short": "아실",
+        "place": "별빛 사막 언덕",
+        "img": "keeper_14_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89428,
+      "sha256": "682d783f0d4d1b23707b500edc41772fde039d57740692ac4560a2c88d775fc9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 67.3,
+        "opaque_pct": 25.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          110,
+          94,
+          871,
+          951
+        ],
+        "placed": [
+          84,
+          46,
+          600,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.9,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.9,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_08.webp",
+      "key": "keeper_14_08",
+      "group": "keeper",
+      "gate": "14-08 숨겨진 소금 호수",
+      "title": "소금홍학 플라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-08 숨겨진 소금 호수 「소금홍학 플라(플라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_08.png",
+      "keeper": {
+        "name": "소금홍학 플라",
+        "short": "플라",
+        "place": "숨겨진 소금 호수",
+        "img": "keeper_14_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89914,
+      "sha256": "96f17012f3df5bdb33c40254d4d0dcc8e056252acd459882842b98ea89cf5974",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 80.4,
+        "opaque_pct": 15.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 92,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          208,
+          91,
+          798,
+          969
+        ],
+        "placed": [
+          157,
+          46,
+          454,
+          676
+        ],
+        "margin_lrtb_pct": [
+          20.4,
+          20.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        20.4,
+        20.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_09.webp",
+      "key": "keeper_14_09",
+      "group": "keeper",
+      "gate": "14-09 오아시스 천막 쉼터",
+      "title": "천막여우 페넥",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-09 오아시스 천막 쉼터 「천막여우 페넥(페넥)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_09.png",
+      "keeper": {
+        "name": "천막여우 페넥",
+        "short": "페넥",
+        "place": "오아시스 천막 쉼터",
+        "img": "keeper_14_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88780,
+      "sha256": "d4c4e1c4adb627743acc487ddebe3128e642b31f914074464f89592687ffd495",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.7,
+        "opaque_pct": 36.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          186,
+          75,
+          864,
+          964
+        ],
+        "placed": [
+          126,
+          46,
+          515,
+          676
+        ],
+        "margin_lrtb_pct": [
+          16.4,
+          16.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        16.4,
+        16.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_14_10.webp",
+      "key": "keeper_14_10",
+      "group": "keeper",
+      "gate": "14-10 태양의 오아시스 성",
+      "title": "태양사자 솔",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 14-10 태양의 오아시스 성 「태양사자 솔(솔)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme08_img/src/keeper_14_10.png",
+      "keeper": {
+        "name": "태양사자 솔",
+        "short": "솔",
+        "place": "태양의 오아시스 성",
+        "img": "keeper_14_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89844,
+      "sha256": "6065273c0d6e8d104ca02dc1b0a9685d7e6e63cb1ffd8ddf01252983bb129eea",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.5,
+        "opaque_pct": 35.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          111,
+          76,
+          887,
+          949
+        ],
+        "placed": [
+          77,
+          38,
+          614,
+          691
+        ],
+        "margin_lrtb_pct": [
+          10.0,
+          10.0,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.0,
+        10.0,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_14_01.webp",
+      "key": "souv_14_01",
+      "group": "souv",
+      "gate": "14-01",
+      "title": "사막 낙타 배지",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-01 「사막 낙타 배지」 (adv_14_01_desert_camel_badge) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_01.png",
+      "item_id": "adv_14_01_desert_camel_badge",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 34.0,
+      "bytes": 34784,
+      "sha256": "98fe40fb4ccf250376d4fe8e1892c43038ed96f348c94059332b880d129c03f1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_02.webp",
+      "key": "souv_14_02",
+      "group": "souv",
+      "gate": "14-02",
+      "title": "가시꽃 머리핀",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-02 「가시꽃 머리핀」 (adv_14_02_thornflower_hairpin) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_02.png",
+      "item_id": "adv_14_02_thornflower_hairpin",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32426,
+      "sha256": "ea7e73d11ee4f7f286dca23103e64fbf94f068deba8a6d4ebff4defe710887ea",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_03.webp",
+      "key": "souv_14_03",
+      "group": "souv",
+      "gate": "14-03",
+      "title": "바람구멍 피리",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-03 「바람구멍 피리」 (adv_14_03_windhole_flute) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_03.png",
+      "item_id": "adv_14_03_windhole_flute",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31666,
+      "sha256": "0e3ec916d2b5ccbc4d25432618c6fc1d07d6c50eebfc89461a913cea13feecd4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_04.webp",
+      "key": "souv_14_04",
+      "group": "souv",
+      "gate": "14-04",
+      "title": "야자잎 부채",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-04 「야자잎 부채」 (adv_14_04_palm_leaf_fan) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_04.png",
+      "item_id": "adv_14_04_palm_leaf_fan",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 34026,
+      "sha256": "a9e0e49d93e2bc09e931180207537639db42ba07d2688344a54a55d1e41020f1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_05.webp",
+      "key": "souv_14_05",
+      "group": "souv",
+      "gate": "14-05",
+      "title": "모래색 두건",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-05 「모래색 두건」 (adv_14_05_sand_hood) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_05.png",
+      "item_id": "adv_14_05_sand_hood",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33522,
+      "sha256": "4520850082ab1b43dd1028bc34de0bb1d00d8bfc78c1bda95d19b7d8d7391a5e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_06.webp",
+      "key": "souv_14_06",
+      "group": "souv",
+      "gate": "14-06",
+      "title": "상인의 자물쇠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-06 「상인의 자물쇠」 (adv_14_06_merchant_lock) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_06.png",
+      "item_id": "adv_14_06_merchant_lock",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33630,
+      "sha256": "61efaebe3d8f3cfc01768e0326e0809fbe9c4566e6aefe641e14298a56eda060",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_07.webp",
+      "key": "souv_14_07",
+      "group": "souv",
+      "gate": "14-07",
+      "title": "별무늬 카펫",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-07 「별무늬 카펫」 (adv_14_07_starry_carpet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_07.png",
+      "item_id": "adv_14_07_starry_carpet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32890,
+      "sha256": "e069f2d706923a0de07bcca3b17b9c5379c67dcd4aab2d90789b2e2405fea923",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_08.webp",
+      "key": "souv_14_08",
+      "group": "souv",
+      "gate": "14-08",
+      "title": "소금꽃 유리병",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-08 「소금꽃 유리병」 (adv_14_08_salt_flower_bottle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_08.png",
+      "item_id": "adv_14_08_salt_flower_bottle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32840,
+      "sha256": "bdd6f2430468a678ddbc3150ed6c39f9f60252f46d1293da0bc089bef4cb9eb5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_09.webp",
+      "key": "souv_14_09",
+      "group": "souv",
+      "gate": "14-09",
+      "title": "오아시스 찻상",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-09 「오아시스 찻상」 (adv_14_09_oasis_teatable) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_09.png",
+      "item_id": "adv_14_09_oasis_teatable",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.1,
+      "bytes": 33886,
+      "sha256": "77cadbd81b798e8bba1ec225c8628a2bcf2c0f999a16d875321fe34ccd91eb9b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_14_10.webp",
+      "key": "souv_14_10",
+      "group": "souv",
+      "gate": "14-10",
+      "title": "태양석 왕관",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 14-10 「태양석 왕관」 (adv_14_10_sunstone_crown) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme08_img/src/souv_14_10.png",
+      "item_id": "adv_14_10_sunstone_crown",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33460,
+      "sha256": "0b6c89fe63e189f1bee1bdd154fc7deb8b3b874193c42157384de62e7b065d2f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_14_10.webp",
+      "key": "climax_14_10",
+      "group": "climax",
+      "gate": "14-10",
+      "title": "「돌아온 왕의 그늘」 — 태양의 오아시스 성과 낮·밤 그늘 교대 협정 사막 축제 피날레",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "14-10 클라이맥스 — 태양의 오아시스 성·돌아온 그늘·낮·밤 그늘 교대 협정 사막 축제 피날레(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme08_img/src/climax_14_10.png",
+      "world_key": "arc2_key_daynight_hourglass",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 250.4,
+      "bytes": 256456,
+      "sha256": "d5d7f851f3ff3c6d5bde1df959a29c0aec4577b7c32c8203fa82b2e1addf8bf6",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
