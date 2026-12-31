@@ -165,7 +165,7 @@
       '<div class="v4l-sub">여덟 성좌의 기억</div>' +
       '<p class="v4l-tag">별빛을 따라, 여덟 성좌에 잠든 마흔 개의 이야기를 깨워요</p>' +
       '<div class="v4l-cta">' +
-      (cont ? '<button type="button" class="v4l-btn primary" id="v4l-cont">이어서 항해하기 · ' + pad2(cont.slot) + ' ' + esc(cont.label) + ' →</button>' : '') +
+      (cont ? '<button type="button" class="v4l-btn primary" id="v4l-cont">이어서 항해하기 · ' + (String(cont.slot).length < 2 ? '0' + cont.slot : cont.slot) + ' ' + esc(cont.label) + ' →</button>' : '') +
       '<button type="button" class="v4l-btn" id="v4l-open">🎬 오프닝 다시 보기</button>' +
       '</div></div>';
     el.insertBefore(hero, el.firstChild);
