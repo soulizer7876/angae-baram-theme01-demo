@@ -1,0 +1,1546 @@
+{
+  "theme": "안개바람 제1성좌 슬롯 02 · 12 심해 탐험 《바다 밑에서 울린 초인종》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 01 대항해시대 신규 수채화 동화풍(themes/01/img/keeper_kkiruk·keeper_dalbo·item_01·item_08·climax_01_10) + bg_02_deep_sea 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/02/img/",
+  "source_dir": "work/beta_adventure_theme02_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_12_01.webp ~ keeper_12_10.webp (theme02.js gates[n].keeper.img)",
+    "souvenir": "souv_12_01.webp ~ souv_12_10.webp (theme02.js gates[n].souvenir.img)",
+    "climax": "climax_12_10.webp (12-10 엔딩 카드 클라이맥스)"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "total_kb": 1417.6,
+  "files": [
+    {
+      "file": "keeper_12_01.webp",
+      "key": "keeper_12_01",
+      "group": "keeper",
+      "gate": "12-01 잠수함 도크",
+      "title": "잠수집게 도크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-01 잠수함 도크 「잠수집게 도크(도크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_01.png",
+      "keeper": {
+        "name": "잠수집게 도크",
+        "short": "도크",
+        "place": "잠수함 도크",
+        "img": "keeper_12_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.0,
+      "bytes": 88086,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.1,
+        "opaque_pct": 36.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          50,
+          937,
+          982
+        ],
+        "placed": [
+          81,
+          46,
+          606,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.5,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.5,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_02.webp",
+      "key": "keeper_12_02",
+      "group": "keeper",
+      "gate": "12-02 햇빛 산호 정원",
+      "title": "산호해마 코랄",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-02 햇빛 산호 정원 「산호해마 코랄(코랄)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_02.png",
+      "keeper": {
+        "name": "산호해마 코랄",
+        "short": "코랄",
+        "place": "햇빛 산호 정원",
+        "img": "keeper_12_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88706,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 72.3,
+        "opaque_pct": 23.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "content_bbox": [
+          352,
+          39,
+          867,
+          721
+        ],
+        "placed": [
+          129,
+          46,
+          510,
+          676
+        ],
+        "margin_lrtb_pct": [
+          16.8,
+          16.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        16.8,
+        16.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_03.webp",
+      "key": "keeper_12_03",
+      "group": "keeper",
+      "gate": "12-03 켈프 해초 숲",
+      "title": "켈프 해초 숲 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-03 켈프 해초 숲 「켈프 해초 숲 안내자(켈프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_03.png",
+      "keeper": {
+        "name": "켈프 해초 숲 안내자",
+        "short": "켈프",
+        "place": "켈프 해초 숲",
+        "img": "keeper_12_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88750,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.6,
+        "opaque_pct": 33.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          60,
+          930,
+          977
+        ],
+        "placed": [
+          81,
+          46,
+          605,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.5,
+          10.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.5,
+        10.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_04.webp",
+      "key": "keeper_12_04",
+      "group": "keeper",
+      "gate": "12-04 난파선 갑판",
+      "title": "난파문어 옥토",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-04 난파선 갑판 「난파문어 옥토(옥토)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_04.png",
+      "keeper": {
+        "name": "난파문어 옥토",
+        "short": "옥토",
+        "place": "난파선 갑판",
+        "img": "keeper_12_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89326,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 53.9,
+        "opaque_pct": 41.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 44,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          74,
+          82,
+          961,
+          960
+        ],
+        "placed": [
+          46,
+          49,
+          676,
+          669
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.4,
+          6.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.4,
+        6.5
+      ]
+    },
+    {
+      "file": "keeper_12_05.webp",
+      "key": "keeper_12_05",
+      "group": "keeper",
+      "gate": "12-05 해저 화산 열수구",
+      "title": "열수벌레 벤트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-05 해저 화산 열수구 「열수벌레 벤트(벤트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_05.png",
+      "keeper": {
+        "name": "열수벌레 벤트",
+        "short": "벤트",
+        "place": "해저 화산 열수구",
+        "img": "keeper_12_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 88996,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 69.4,
+        "opaque_pct": 27.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          169,
+          40,
+          797,
+          984
+        ],
+        "placed": [
+          159,
+          46,
+          450,
+          676
+        ],
+        "margin_lrtb_pct": [
+          20.7,
+          20.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        20.7,
+        20.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_06.webp",
+      "key": "keeper_12_06",
+      "group": "keeper",
+      "gate": "12-06 빛나는 해파리 군락",
+      "title": "등불해파리 젤리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-06 빛나는 해파리 군락 「등불해파리 젤리(젤리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_06.png",
+      "keeper": {
+        "name": "등불해파리 젤리",
+        "short": "젤리",
+        "place": "빛나는 해파리 군락",
+        "img": "keeper_12_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88414,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.0,
+        "opaque_pct": 26.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          864,
+          1152
+        ],
+        "content_bbox": [
+          125,
+          99,
+          764,
+          1095
+        ],
+        "placed": [
+          167,
+          46,
+          434,
+          676
+        ],
+        "margin_lrtb_pct": [
+          21.7,
+          21.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        21.7,
+        21.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_07.webp",
+      "key": "keeper_12_07",
+      "group": "keeper",
+      "gate": "12-07 심해 연구기지",
+      "title": "연구잠수기 나우",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-07 심해 연구기지 「연구잠수기 나우(나우)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_07.png",
+      "keeper": {
+        "name": "연구잠수기 나우",
+        "short": "나우",
+        "place": "심해 연구기지",
+        "img": "keeper_12_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.2,
+      "bytes": 87222,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.4,
+        "opaque_pct": 35.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          66,
+          906,
+          962
+        ],
+        "placed": [
+          83,
+          46,
+          601,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.8,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.8,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_08.webp",
+      "key": "keeper_12_08",
+      "group": "keeper",
+      "gate": "12-08 칠흑의 해구",
+      "title": "심해아귀 루어",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-08 칠흑의 해구 「심해아귀 루어(루어)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_08.png",
+      "keeper": {
+        "name": "심해아귀 루어",
+        "short": "루어",
+        "place": "칠흑의 해구",
+        "img": "keeper_12_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 83.4,
+      "bytes": 85380,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.6,
+        "opaque_pct": 33.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 91,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          149,
+          78,
+          774,
+          953
+        ],
+        "placed": [
+          142,
+          46,
+          483,
+          676
+        ],
+        "margin_lrtb_pct": [
+          18.5,
+          18.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        18.5,
+        18.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_09.webp",
+      "key": "keeper_12_09",
+      "group": "keeper",
+      "gate": "12-09 수중 휴게 전망실",
+      "title": "앵무조개 노틸",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-09 수중 휴게 전망실 「앵무조개 노틸(노틸)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_09.png",
+      "keeper": {
+        "name": "앵무조개 노틸",
+        "short": "노틸",
+        "place": "수중 휴게 전망실",
+        "img": "keeper_12_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89418,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 40.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          139,
+          78,
+          829,
+          968
+        ],
+        "placed": [
+          122,
+          46,
+          524,
+          676
+        ],
+        "margin_lrtb_pct": [
+          15.9,
+          15.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        15.9,
+        15.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_12_10.webp",
+      "key": "keeper_12_10",
+      "group": "keeper",
+      "gate": "12-10 심해의 푸른 궁전",
+      "title": "푸른고래 마레",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 12-10 심해의 푸른 궁전 「푸른고래 마레(마레)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme02_img/src/keeper_12_10.png",
+      "keeper": {
+        "name": "푸른고래 마레",
+        "short": "마레",
+        "place": "심해의 푸른 궁전",
+        "img": "keeper_12_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.9,
+      "bytes": 87944,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 75.4,
+        "opaque_pct": 23.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 94,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "content_bbox": [
+          143,
+          73,
+          1267,
+          689
+        ],
+        "placed": [
+          38,
+          194,
+          691,
+          379
+        ],
+        "margin_lrtb_pct": [
+          4.9,
+          5.1,
+          25.3,
+          25.4
+        ]
+      },
+      "margin_lrtb_pct": [
+        4.9,
+        5.1,
+        25.3,
+        25.4
+      ]
+    },
+    {
+      "file": "souv_12_01.webp",
+      "key": "souv_12_01",
+      "group": "souv",
+      "gate": "12-01",
+      "title": "소라 초인종",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-01 「소라 초인종」 (adv_12_01_shell_doorbell) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_01.png",
+      "item_id": "adv_12_01_shell_doorbell",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.4,
+      "bytes": 32114,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          982
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_02.webp",
+      "key": "souv_12_02",
+      "group": "souv",
+      "gate": "12-02",
+      "title": "산호 꽃화분",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-02 「산호 꽃화분」 (adv_12_02_coral_flowerpot) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_02.png",
+      "item_id": "adv_12_02_coral_flowerpot",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.3,
+      "bytes": 31060,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_03.webp",
+      "key": "souv_12_03",
+      "group": "souv",
+      "gate": "12-03",
+      "title": "해초 빨랫줄",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-03 「해초 빨랫줄」 (adv_12_03_kelp_clothesline) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_03.png",
+      "item_id": "adv_12_03_kelp_clothesline",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 29.1,
+      "bytes": 29804,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_04.webp",
+      "key": "souv_12_04",
+      "group": "souv",
+      "gate": "12-04",
+      "title": "난파선 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-04 「난파선 모형」 (adv_12_04_wreck_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_04.png",
+      "item_id": "adv_12_04_wreck_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33310,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          982
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_05.webp",
+      "key": "souv_12_05",
+      "group": "souv",
+      "gate": "12-05",
+      "title": "검은 연기 찻잔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-05 「검은 연기 찻잔」 (adv_12_05_vent_teacup) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_05.png",
+      "item_id": "adv_12_05_vent_teacup",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.5,
+      "bytes": 31268,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_06.webp",
+      "key": "souv_12_06",
+      "group": "souv",
+      "gate": "12-06",
+      "title": "해파리 무드등",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-06 「해파리 무드등」 (adv_12_06_jelly_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_06.png",
+      "item_id": "adv_12_06_jelly_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.3,
+      "bytes": 30992,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_07.webp",
+      "key": "souv_12_07",
+      "group": "souv",
+      "gate": "12-07",
+      "title": "심해 탐사 안경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-07 「심해 탐사 안경」 (adv_12_07_deep_sea_goggles) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_07.png",
+      "item_id": "adv_12_07_deep_sea_goggles",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 28.7,
+      "bytes": 29406,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_08.webp",
+      "key": "souv_12_08",
+      "group": "souv",
+      "gate": "12-08",
+      "title": "야광 현관 매트",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-08 「야광 현관 매트」 (adv_12_08_glow_mat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_08.png",
+      "item_id": "adv_12_08_glow_mat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33276,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          982
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_09.webp",
+      "key": "souv_12_09",
+      "group": "souv",
+      "gate": "12-09",
+      "title": "문어 손잡이 의자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-09 「문어 손잡이 의자」 (adv_12_09_octopus_chair) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_09.png",
+      "item_id": "adv_12_09_octopus_chair",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32762,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_12_10.webp",
+      "key": "souv_12_10",
+      "group": "souv",
+      "gate": "12-10",
+      "title": "걷는 궁전 시계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 12-10 「걷는 궁전 시계」 (adv_12_10_walking_palace_clock) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme02_img/src/souv_12_10.png",
+      "item_id": "adv_12_10_walking_palace_clock",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.9,
+      "bytes": 32698,
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          41,
+          42,
+          983,
+          983
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_12_10.webp",
+      "key": "climax_12_10",
+      "group": "climax",
+      "gate": "12-10",
+      "title": "백 년 만의 초인종과 천장을 뚫은 시계음 — 푸른 소라 궁전 집들이",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "12-10 클라이맥스 — 푸른 소라 궁전 집들이와 시계추 종소리(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme02_img/src/climax_12_10.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 246.8,
+      "bytes": 252682,
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

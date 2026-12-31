@@ -1,0 +1,763 @@
+{
+  "theme": "안개바람 · 01 대항해시대 〈별빛 우편선과 소리를 삼킨 유리병〉 1테마 독립판",
+  "generated_by": "images CLI (media-generation) — 참조: mini-apps/v52-gamebook/img (문지기·섬·cover) 화풍",
+  "date": "2026-12-26 KST",
+  "dir": "work/beta_adventure_theme01_standalone/img/new/",
+  "source_dir": "work/beta_adventure_theme01_standalone/img/new_src/ (생성 원본 PNG)",
+  "total": 14,
+  "done": 14,
+  "pending": 0,
+  "blueprint": "work/beta_adventure_v1_plan/BETA_ADVENTURE_THEME1_BLUEPRINT.md §4",
+  "files": [
+    {
+      "file": "keeper_kkiruk.webp",
+      "key": "keeper_kkiruk",
+      "size": [
+        1000,
+        1000
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        60,
+        120
+      ],
+      "use": "필수 · 01-03 바닷새 절벽 문지기 「바닷새 탐험가 끼룩」 초상(투명)",
+      "src": "img/new_src/keeper_kkiruk.png",
+      "exists": true,
+      "actual_size": [
+        1000,
+        1000
+      ],
+      "mode": "RGBA",
+      "kb": 118.7,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          98,
+          92,
+          940,
+          993
+        ],
+        "placed": [
+          98,
+          70,
+          804,
+          860
+        ],
+        "margin_lrtb_pct": [
+          9.8,
+          9.8,
+          7.0,
+          7.0
+        ]
+      },
+      "quality": 84,
+      "bytes": 118712,
+      "margin_lrtb_pct": [
+        9.8,
+        9.8,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "file": "isle_cliff.webp",
+      "key": "isle_cliff",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        20,
+        40
+      ],
+      "use": "필수 · 01-03 바닷새 절벽 섬 문양(투명)",
+      "src": "img/new_src/isle_cliff.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 39.5,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          34,
+          113,
+          978,
+          932
+        ],
+        "placed": [
+          8,
+          33,
+          384,
+          333
+        ],
+        "margin_lrtb_pct": [
+          2.0,
+          2.0,
+          8.2,
+          8.5
+        ]
+      },
+      "quality": 86,
+      "bytes": 39490,
+      "margin_lrtb_pct": [
+        2.0,
+        2.0,
+        8.2,
+        8.5
+      ]
+    },
+    {
+      "file": "item_01_coral_stamp.webp",
+      "key": "item_01",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ① 분홍 산호 우표 (adv_01_01_coral_stamp)",
+      "src": "img/new_src/item_01.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.7,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          102,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 81,
+      "bytes": 29718,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_02_mist_bell.webp",
+      "key": "item_02",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ② 안개 구멍 종 (adv_01_02_mist_bell)",
+      "src": "img/new_src/item_02.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 30.0,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 83,
+      "bytes": 29952,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_03_feather_mailbag.webp",
+      "key": "item_03",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ③ 깃털 우편 가방 (adv_01_03_feather_mailbag)",
+      "src": "img/new_src/item_03.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 30.0,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 82,
+      "bytes": 29992,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_04_glass_wave_mirror.webp",
+      "key": "item_04",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ④ 유리 물결 거울 (adv_01_04_glass_wave_mirror)",
+      "src": "img/new_src/item_04.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.3,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 83,
+      "bytes": 29316,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_05_pirate_gold_tooth.webp",
+      "key": "item_05",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑤ 해적의 웃음 금니 (adv_01_05_pirate_gold_tooth)",
+      "src": "img/new_src/item_05.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.5,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 84,
+      "bytes": 29514,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_06_three_beat_lamp.webp",
+      "key": "item_06",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑥ 세 박자 별빛등 (adv_01_06_three_beat_lamp)",
+      "src": "img/new_src/item_06.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.7,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 85,
+      "bytes": 29746,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_07_ice_note_earmuffs.webp",
+      "key": "item_07",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑦ 얼음 음표 귀마개 (adv_01_07_ice_note_earmuffs)",
+      "src": "img/new_src/item_07.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.8,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 82,
+      "bytes": 29826,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_08_whale_back_medal.webp",
+      "key": "item_08",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑧ 고래 등 금메달 (adv_01_08_whale_back_medal)",
+      "src": "img/new_src/item_08.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.1,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          244,
+          82,
+          780,
+          943
+        ],
+        "placed": [
+          85,
+          16,
+          229,
+          368
+        ],
+        "margin_lrtb_pct": [
+          21.2,
+          21.5,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 90,
+      "bytes": 29050,
+      "margin_lrtb_pct": [
+        21.2,
+        21.5,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_09_petal_teacup.webp",
+      "key": "item_09",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑨ 꽃잎 찻잔 (adv_01_09_petal_teacup)",
+      "src": "img/new_src/item_09.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.5,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 84,
+      "bytes": 29504,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "item_10_mail_cloak.webp",
+      "key": "item_10",
+      "size": [
+        400,
+        400
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        30
+      ],
+      "use": "권장 · 기념품 ⑩ 별빛 우편선 망토 (adv_01_10_starlight_mail_cloak)",
+      "src": "img/new_src/item_10.png",
+      "exists": true,
+      "actual_size": [
+        400,
+        400
+      ],
+      "mode": "RGBA",
+      "kb": 29.3,
+      "status": "done",
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          103,
+          922,
+          922
+        ],
+        "placed": [
+          16,
+          16,
+          368,
+          368
+        ],
+        "margin_lrtb_pct": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "quality": 80,
+      "bytes": 29306,
+      "margin_lrtb_pct": [
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ]
+    },
+    {
+      "file": "climax_01_10.webp",
+      "key": "climax_01_10",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        250,
+        400
+      ],
+      "use": "권장 · 01-10 클라이맥스 별빛 창문·고래 온 일러스트(16:9 불투명)",
+      "src": "img/new_src/climax_01_10.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 375.8,
+      "status": "done",
+      "quality": 89,
+      "bytes": 375844,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    },
+    {
+      "file": "bg_mapshop_01.webp",
+      "key": "bg_mapshop_01",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        250,
+        400
+      ],
+      "use": "권장 · 거점 의뢰소 01 「고래등 해도소」 배경(16:9 불투명)",
+      "src": "img/new_src/bg_mapshop_01.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 394.7,
+      "status": "done",
+      "quality": 89,
+      "bytes": 394678,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

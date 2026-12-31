@@ -1,0 +1,1568 @@
+{
+  "theme": "안개바람 제1성좌 슬롯 04 · 18 하늘 왕국 《비행선 13번의 빈자리》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_04_sky_kingdom + themes/03 신규 수채화 동화풍(keeper_31_02·keeper_31_05·souv_31_01·souv_31_06·climax_31_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/04/img/",
+  "source_dir": "work/beta_adventure_theme04_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_18_01.webp ~ keeper_18_10.webp (theme04.js gates[n].keeper.img)",
+    "souvenir": "souv_18_01.webp ~ souv_18_10.webp (theme04.js gates[n].souvenir.img)",
+    "climax": "climax_18_10.webp (18-10 엔딩 카드 클라이맥스)"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "total_kb": 1432.5,
+  "files": [
+    {
+      "file": "keeper_18_01.webp",
+      "key": "keeper_18_01",
+      "group": "keeper",
+      "gate": "18-01 공중 선착장",
+      "title": "선착장펠리컨 펠",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-01 공중 선착장 「선착장펠리컨 펠(펠)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_01.png",
+      "keeper": {
+        "name": "선착장펠리컨 펠",
+        "short": "펠",
+        "place": "공중 선착장",
+        "img": "keeper_18_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89212,
+      "sha256": "88d7a67ccf01b585d96f692fa94bf575aa869ada059767cebed2237820fc4ac9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 69.3,
+        "opaque_pct": 28.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 89,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          132,
+          69,
+          819,
+          969
+        ],
+        "placed": [
+          126,
+          46,
+          516,
+          676
+        ],
+        "margin_lrtb_pct": [
+          16.4,
+          16.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        16.4,
+        16.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_02.webp",
+      "key": "keeper_18_02",
+      "group": "keeper",
+      "gate": "18-02 바람개비 섬",
+      "title": "풍차토끼 휘오",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-02 바람개비 섬 「풍차토끼 휘오(휘오)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_02.png",
+      "keeper": {
+        "name": "풍차토끼 휘오",
+        "short": "휘오",
+        "place": "바람개비 섬",
+        "img": "keeper_18_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88648,
+      "sha256": "0e03fa1a1c4ef31bb1a74af1027d771b7695f13c55ff50338ac67e57d79c178d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.3,
+        "opaque_pct": 32.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          115,
+          76,
+          902,
+          961
+        ],
+        "placed": [
+          83,
+          46,
+          601,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.8,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.8,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_03.webp",
+      "key": "keeper_18_03",
+      "group": "keeper",
+      "gate": "18-03 구름 등대",
+      "title": "등대앨버트로스 비콘",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-03 구름 등대 「등대앨버트로스 비콘(비콘)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_03.png",
+      "keeper": {
+        "name": "등대앨버트로스 비콘",
+        "short": "비콘",
+        "place": "구름 등대",
+        "img": "keeper_18_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88830,
+      "sha256": "1945acc60f0e92790421894c08e691077369d84e7a3aa38e36214bd2be5adb5f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.4,
+        "opaque_pct": 30.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          156,
+          57,
+          890,
+          971
+        ],
+        "placed": [
+          112,
+          46,
+          543,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.6,
+          14.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.6,
+        14.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_04.webp",
+      "key": "keeper_18_04",
+      "group": "keeper",
+      "gate": "18-04 비행선 수리소",
+      "title": "비행선정비공 라쿤 리벳",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-04 비행선 수리소 「비행선정비공 라쿤 리벳(리벳)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_04.png",
+      "keeper": {
+        "name": "비행선정비공 라쿤 리벳",
+        "short": "리벳",
+        "place": "비행선 수리소",
+        "img": "keeper_18_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.8,
+      "bytes": 87852,
+      "sha256": "2759a7175e85517ad0f4d19204c55c20ca5fb9a10aef7b8c1fe26e1259aad138",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.0,
+        "opaque_pct": 38.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          173,
+          92,
+          891,
+          945
+        ],
+        "placed": [
+          99,
+          46,
+          569,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.9,
+          13.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.9,
+        13.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_05.webp",
+      "key": "keeper_18_05",
+      "group": "keeper",
+      "gate": "18-05 햇살 부유섬",
+      "title": "부유섬거북 이슬",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-05 햇살 부유섬 「부유섬거북 이슬(이슬)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_05.png",
+      "keeper": {
+        "name": "부유섬거북 이슬",
+        "short": "이슬",
+        "place": "햇살 부유섬",
+        "img": "keeper_18_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89862,
+      "sha256": "3dc979615e8e8be4d272356e418f098fb793bfe1d3bd89d0df1bbe298fd1fb65",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 48.4,
+        "opaque_pct": 48.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          99,
+          117,
+          919,
+          911
+        ],
+        "placed": [
+          46,
+          57,
+          676,
+          654
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.4,
+          7.4
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.4,
+        7.4
+      ]
+    },
+    {
+      "file": "keeper_18_06.webp",
+      "key": "keeper_18_06",
+      "group": "keeper",
+      "gate": "18-06 안개 낀 하늘 길",
+      "title": "안개 낀 하늘 길 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-06 안개 낀 하늘 길 「안개 낀 하늘 길 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_06.png",
+      "keeper": {
+        "name": "안개 낀 하늘 길 안내자",
+        "short": "안내자",
+        "place": "안개 낀 하늘 길",
+        "img": "keeper_18_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89358,
+      "sha256": "4230dad4a06b92085e14f31134d7296106a38dbb681ecc829c6c9aa6e28e90e9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.5,
+        "opaque_pct": 38.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          71,
+          116,
+          897,
+          928
+        ],
+        "placed": [
+          46,
+          52,
+          676,
+          664
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.8,
+          6.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.8,
+        6.8
+      ]
+    },
+    {
+      "file": "keeper_18_07.webp",
+      "key": "keeper_18_07",
+      "group": "keeper",
+      "gate": "18-07 별빛 기상 관측소",
+      "title": "기상부엉이 발룬",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-07 별빛 기상 관측소 「기상부엉이 발룬(발룬)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_07.png",
+      "keeper": {
+        "name": "기상부엉이 발룬",
+        "short": "발룬",
+        "place": "별빛 기상 관측소",
+        "img": "keeper_18_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89728,
+      "sha256": "554f2d26253b8b48aa9a03edec23b5c3dcc42214aa13e8dd7e3f36e4deff7395",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.0,
+        "opaque_pct": 36.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          148,
+          84,
+          874,
+          959
+        ],
+        "placed": [
+          103,
+          46,
+          561,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.4,
+          13.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.4,
+        13.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_08.webp",
+      "key": "keeper_18_08",
+      "group": "keeper",
+      "gate": "18-08 대륙간 공중 항구",
+      "title": "항구그리핀 스카이",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-08 대륙간 공중 항구 「항구그리핀 스카이(스카이)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_08.png",
+      "keeper": {
+        "name": "항구그리핀 스카이",
+        "short": "스카이",
+        "place": "대륙간 공중 항구",
+        "img": "keeper_18_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.5,
+      "bytes": 88618,
+      "sha256": "3e3cb020df7c66a7ea20f1b69745798ea9fe4d5a27b3bccac0db90996927a097",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.4,
+        "opaque_pct": 39.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          130,
+          78,
+          895,
+          947
+        ],
+        "placed": [
+          86,
+          46,
+          595,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.2,
+          11.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.2,
+        11.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_09.webp",
+      "key": "keeper_18_09",
+      "group": "keeper",
+      "gate": "18-09 하늘 항구 다방",
+      "title": "찻집구름고양이 밀키",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-09 하늘 항구 다방 「찻집구름고양이 밀키(밀키)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_09.png",
+      "keeper": {
+        "name": "찻집구름고양이 밀키",
+        "short": "밀키",
+        "place": "하늘 항구 다방",
+        "img": "keeper_18_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.4,
+      "bytes": 88450,
+      "sha256": "225302551cfa31aaa0710e64d178144fddd85d7bd0260078aea66884b524c390",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.4,
+        "opaque_pct": 41.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          137,
+          87,
+          917,
+          954
+        ],
+        "placed": [
+          80,
+          46,
+          608,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.4,
+          10.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.4,
+        10.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_18_10.webp",
+      "key": "keeper_18_10",
+      "group": "keeper",
+      "gate": "18-10 천공의 대항구",
+      "title": "황금하늘고래 오라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 18-10 천공의 대항구 「황금하늘고래 오라(오라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme04_img/src/keeper_18_10.png",
+      "keeper": {
+        "name": "황금하늘고래 오라",
+        "short": "오라",
+        "place": "천공의 대항구",
+        "img": "keeper_18_10.webp"
+      },
+      "continent_key": "arc1_key_captain13_compass",
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89920,
+      "sha256": "2e327a0ac3793f19ea1d059575e7e398ede1517d6b316b5d1a1ae095379f1017",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.9,
+        "opaque_pct": 35.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 69,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          93,
+          930,
+          959
+        ],
+        "placed": [
+          53,
+          38,
+          661,
+          691
+        ],
+        "margin_lrtb_pct": [
+          6.9,
+          7.0,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.9,
+        7.0,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_18_01.webp",
+      "key": "souv_18_01",
+      "group": "souv",
+      "gate": "18-01",
+      "title": "하늘 매듭 팔찌",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-01 「하늘 매듭 팔찌」 (adv_18_01_sky_knot_bracelet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_01.png",
+      "item_id": "adv_18_01_sky_knot_bracelet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.7,
+      "bytes": 31424,
+      "sha256": "c8589ed9fa6cb49c6d609df51c7cd72f2c3d8e145df41b38aa7a7c5ddb2a4c0e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_02.webp",
+      "key": "souv_18_02",
+      "group": "souv",
+      "gate": "18-02",
+      "title": "열세 날개 바람개비",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-02 「열세 날개 바람개비」 (adv_18_02_thirteen_blade_pinwheel) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_02.png",
+      "item_id": "adv_18_02_thirteen_blade_pinwheel",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31964,
+      "sha256": "5b86d3641bf793272775d2292b04042968ecf8c05694479b542084c7dbe64841",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_03.webp",
+      "key": "souv_18_03",
+      "group": "souv",
+      "gate": "18-03",
+      "title": "구름구멍 랜턴",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-03 「구름구멍 랜턴」 (adv_18_03_cloudhole_lantern) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_03.png",
+      "item_id": "adv_18_03_cloudhole_lantern",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.4,
+      "bytes": 31164,
+      "sha256": "6ed10b4907835580f9ad5317076a15111cf6e1ce0c192325b1ec315e8b6517de",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_04.webp",
+      "key": "souv_18_04",
+      "group": "souv",
+      "gate": "18-04",
+      "title": "그림자 스패너",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-04 「그림자 스패너」 (adv_18_04_shadow_wrench) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_04.png",
+      "item_id": "adv_18_04_shadow_wrench",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.5,
+      "bytes": 31224,
+      "sha256": "71aa08cecc8a8a58e7ca9c16156bcf40061ea3a39331801c665d7c13dc5f8cce",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_05.webp",
+      "key": "souv_18_05",
+      "group": "souv",
+      "gate": "18-05",
+      "title": "햇살 승선권",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-05 「햇살 승선권」 (adv_18_05_sunlight_ticket) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_05.png",
+      "item_id": "adv_18_05_sunlight_ticket",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31946,
+      "sha256": "b4a7490930e2dbb07131a93eb7a3ab80cc21143a57108e2ed3c32f974bb6fd17",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_06.webp",
+      "key": "souv_18_06",
+      "group": "souv",
+      "gate": "18-06",
+      "title": "안개 경적",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-06 「안개 경적」 (adv_18_06_mist_horn) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_06.png",
+      "item_id": "adv_18_06_mist_horn",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.6,
+      "bytes": 31316,
+      "sha256": "c85f82944bb5ecadf45d20f3338af0d2ad6645575184c74e215e22e96f42a326",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_07.webp",
+      "key": "souv_18_07",
+      "group": "souv",
+      "gate": "18-07",
+      "title": "별자리 항로판",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-07 「별자리 항로판」 (adv_18_07_constellation_chart) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_07.png",
+      "item_id": "adv_18_07_constellation_chart",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 33972,
+      "sha256": "81df1a0fdae59419b52ed002c1ee4736e0575ea21c37b93bf6861cc3c8801a88",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.2,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_08.webp",
+      "key": "souv_18_08",
+      "group": "souv",
+      "gate": "18-08",
+      "title": "새소리 여행 가방",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-08 「새소리 여행 가방」 (adv_18_08_birdsong_suitcase) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_08.png",
+      "item_id": "adv_18_08_birdsong_suitcase",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31656,
+      "sha256": "c8e6409e83e32f528de1f1eecb0c37e114b4b3ccd86d92f36e4acb0740c8eaeb",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_09.webp",
+      "key": "souv_18_09",
+      "group": "souv",
+      "gate": "18-09",
+      "title": "공중 찻잔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-09 「공중 찻잔」 (adv_18_09_sky_teacup) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_09.png",
+      "item_id": "adv_18_09_sky_teacup",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.1,
+      "bytes": 30798,
+      "sha256": "fad1905f485482b86b47fbe7d1c7aa8ff47d7d73082f2295da67bda9bc09bdf7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_18_10.webp",
+      "key": "souv_18_10",
+      "group": "souv",
+      "gate": "18-10",
+      "title": "열세 번째 선장 모자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 18-10 「열세 번째 선장 모자」 (adv_18_10_thirteenth_captain_hat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme04_img/src/souv_18_10.png",
+      "item_id": "adv_18_10_thirteenth_captain_hat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.6,
+      "bytes": 32310,
+      "sha256": "9c215640e76a22f0a2dafe0b5379055adda6ed46d8bdf54b894a07166ea2506a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_18_10.webp",
+      "key": "climax_18_10",
+      "group": "climax",
+      "gate": "18-10",
+      "title": "남은 선장 모자 하나와 구름벽을 가른 돌풍 — 천공의 대항구 13번 비행선 첫 출항",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "18-10 클라이맥스 — 맨 끝자리의 기적·진주 빛줄기·구름을 뚫은 13번 승선권(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme04_img/src/climax_18_10.png",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 252.6,
+      "bytes": 258656,
+      "sha256": "1bddc9d107801dc6fe78deb6f8ae7d111d0944e4a4ee10de91c4202fd7b12b24",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
