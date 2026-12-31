@@ -1,0 +1,1576 @@
+{
+  "theme": "안개바람 제5성좌 〈톱니의 별〉 슬롯 25 · 32 천공 왕국 《거꾸로 내리는 비와 그 방의 창문》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 영구 화풍 앵커 themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) + 자체 배경 bg_25_celestial_kingdom(클라이맥스 참조) — 직전 성좌(20·19) 참조 0",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/25/img/",
+  "source_dir": "work/beta_adventure_theme25_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_32_01.webp ~ keeper_32_10.webp (theme25.js gates[n].keeper.img)",
+    "souvenir": "souv_32_01.webp ~ souv_32_10.webp (theme25.js gates[n].souvenir.img)",
+    "climax": "climax_32_10.webp (02-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_25_celestial_kingdom 수채화 배경)·isle_*.webp(관문 표식 10장, celestial_kingdom/unit_01..10.png 컷아웃 재사용)·bg_mapshop(슬롯 25는 거점 의뢰소 없음)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1575.0,
+  "files": [
+    {
+      "file": "keeper_32_01.webp",
+      "key": "keeper_32_01",
+      "group": "keeper",
+      "gate": "32-01 구름 계단 입구",
+      "title": "구름산양 코디",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-01 구름 계단 입구 「구름산양 코디(코디)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_01.png",
+      "keeper": {
+        "name": "구름산양 코디",
+        "short": "코디",
+        "place": "구름 계단 입구",
+        "img": "keeper_32_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88920,
+      "sha256": "a1ca301e62da3133016cca9d05f9526b10cade328142ce83fe8ea3ba72cef1f0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.4,
+        "opaque_pct": 29.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          131,
+          102,
+          870,
+          962
+        ],
+        "placed": [
+          93,
+          46,
+          581,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.1,
+          12.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.1,
+        12.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_02.webp",
+      "key": "keeper_32_02",
+      "group": "keeper",
+      "gate": "32-02 햇살 깃털 언덕",
+      "title": "햇살매 솔",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-02 햇살 깃털 언덕 「햇살매 솔(솔)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_02.png",
+      "keeper": {
+        "name": "햇살매 솔",
+        "short": "솔",
+        "place": "햇살 깃털 언덕",
+        "img": "keeper_32_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.9,
+      "bytes": 89978,
+      "sha256": "9c8eef526f06af30e8e27de9a11870dc125047646b8dfd95830cb8f90efd0964",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.7,
+        "opaque_pct": 32.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 61,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          116,
+          121,
+          901,
+          924
+        ],
+        "placed": [
+          53,
+          46,
+          661,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.9,
+          7.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.9,
+        7.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_03.webp",
+      "key": "keeper_32_03",
+      "group": "keeper",
+      "gate": "32-03 무지개 다리",
+      "title": "무지개케찰 큐이",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-03 무지개 다리 「무지개케찰 큐이(큐이)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_03.png",
+      "keeper": {
+        "name": "무지개케찰 큐이",
+        "short": "큐이",
+        "place": "무지개 다리",
+        "img": "keeper_32_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.2,
+      "bytes": 88302,
+      "sha256": "ac0c6eb91f605f537e71af2c80006bc6d699fd39bc77a1e797528585e5fbf1ce",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.1,
+        "opaque_pct": 37.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          93,
+          924,
+          955
+        ],
+        "placed": [
+          64,
+          46,
+          639,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.3,
+          8.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.3,
+        8.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_04.webp",
+      "key": "keeper_32_04",
+      "group": "keeper",
+      "gate": "32-04 날개 쉼터 광장",
+      "title": "날개 쉼터 광장 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-04 날개 쉼터 광장 「날개 쉼터 광장 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_04.png",
+      "keeper": {
+        "name": "날개 쉼터 광장 안내자",
+        "short": "안내자",
+        "place": "날개 쉼터 광장",
+        "img": "keeper_32_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89086,
+      "sha256": "796c9b13d49c0a4a67dd81688195ea4d26cfae5f1d4db6e27d1ef0a35388b57e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.8,
+        "opaque_pct": 34.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          101,
+          106,
+          930,
+          950
+        ],
+        "placed": [
+          52,
+          46,
+          664,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.8,
+          6.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.8,
+        6.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_05.webp",
+      "key": "keeper_32_05",
+      "group": "keeper",
+      "gate": "32-05 별빛 신전 회랑",
+      "title": "별부엉이 아스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-05 별빛 신전 회랑 「별부엉이 아스(아스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_05.png",
+      "keeper": {
+        "name": "별부엉이 아스",
+        "short": "아스",
+        "place": "별빛 신전 회랑",
+        "img": "keeper_32_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88728,
+      "sha256": "3267b36f54af6a11f8b2ae68f1a336aa33b458d3e7da772b5e1f24cdfde56e99",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.4,
+        "opaque_pct": 36.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          138,
+          136,
+          870,
+          951
+        ],
+        "placed": [
+          80,
+          46,
+          607,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.4,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.4,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_06.webp",
+      "key": "keeper_32_06",
+      "group": "keeper",
+      "gate": "32-06 바람의 하프 제단",
+      "title": "하프벌새 트릴",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-06 바람의 하프 제단 「하프벌새 트릴(트릴)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_06.png",
+      "keeper": {
+        "name": "하프벌새 트릴",
+        "short": "트릴",
+        "place": "바람의 하프 제단",
+        "img": "keeper_32_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88836,
+      "sha256": "2690fa450c133a43a69987dbce6810050736877990f2ae4c560f3b92865dd9c4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.7,
+        "opaque_pct": 28.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          99,
+          142,
+          930,
+          879
+        ],
+        "placed": [
+          46,
+          84,
+          676,
+          599
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          10.9,
+          11.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        10.9,
+        11.1
+      ]
+    },
+    {
+      "file": "keeper_32_07.webp",
+      "key": "keeper_32_07",
+      "group": "keeper",
+      "gate": "32-07 흰구름 성벽",
+      "title": "구름숫양 램",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-07 흰구름 성벽 「구름숫양 램(램)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_07.png",
+      "keeper": {
+        "name": "구름숫양 램",
+        "short": "램",
+        "place": "흰구름 성벽",
+        "img": "keeper_32_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89160,
+      "sha256": "546f5a9a66f26605c2810b756d8b84dfc0bbeef07044d64a87af3e59a6268d29",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.4,
+        "opaque_pct": 40.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          72,
+          83,
+          952,
+          944
+        ],
+        "placed": [
+          46,
+          53,
+          676,
+          661
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.9,
+          7.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.9,
+        7.0
+      ]
+    },
+    {
+      "file": "keeper_32_08.webp",
+      "key": "keeper_32_08",
+      "group": "keeper",
+      "gate": "32-08 하늘의 황금 문",
+      "title": "황금독수리 아우리",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-08 하늘의 황금 문 「황금독수리 아우리(아우리)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_08.png",
+      "keeper": {
+        "name": "황금독수리 아우리",
+        "short": "아우리",
+        "place": "하늘의 황금 문",
+        "img": "keeper_32_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89710,
+      "sha256": "fef70699edb550838b6b7e7ab3347779718d9fb64c9cf8c86dcb27bc6254750f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 33.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          67,
+          74,
+          958,
+          944
+        ],
+        "placed": [
+          46,
+          54,
+          676,
+          660
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.0,
+          7.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "file": "keeper_32_09.webp",
+      "key": "keeper_32_09",
+      "group": "keeper",
+      "gate": "32-09 구름 솜사탕 휴게실",
+      "title": "잠든양 소프",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-09 구름 솜사탕 휴게실 「잠든양 소프(소프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_09.png",
+      "keeper": {
+        "name": "잠든양 소프",
+        "short": "소프",
+        "place": "구름 솜사탕 휴게실",
+        "img": "keeper_32_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.1,
+      "bytes": 88140,
+      "sha256": "68f6c307dd78411a9bf6356d73ac5982143348985e6e5c6c61253c275369ddce",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.3,
+        "opaque_pct": 41.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 89,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          140,
+          132,
+          872,
+          943
+        ],
+        "placed": [
+          79,
+          46,
+          610,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.3,
+          10.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.3,
+        10.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_32_10.webp",
+      "key": "keeper_32_10",
+      "group": "keeper",
+      "gate": "32-10 천공의 구름 궁전",
+      "title": "궁전불사조 피라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 32-10 천공의 구름 궁전 「궁전불사조 피라(피라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme25_img/src/keeper_32_10.png",
+      "keeper": {
+        "name": "궁전불사조 피라",
+        "short": "피라",
+        "place": "천공의 구름 궁전",
+        "img": "keeper_32_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89536,
+      "sha256": "063395d8cfb1fb1e64aa059effc01c23d7afcd3a1faa08d35ff8b2f8925ff4d3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.7,
+        "opaque_pct": 33.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "content_bbox": [
+          364,
+          50,
+          985,
+          716
+        ],
+        "placed": [
+          69,
+          46,
+          630,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.0,
+          9.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.0,
+        9.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_32_01.webp",
+      "key": "souv_32_01",
+      "group": "souv",
+      "gate": "32-01",
+      "title": "구름 발판",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-01 「구름 발판」 (adv_32_01_cloud_step) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_01.png",
+      "item_id": "adv_32_01_cloud_step",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.6,
+      "bytes": 32406,
+      "sha256": "e98ac69cfea86ffc19a4a0b29e86072ee6cc45cf0dee1c141a9efbc471918730",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_02.webp",
+      "key": "souv_32_02",
+      "group": "souv",
+      "gate": "32-02",
+      "title": "햇살 날개깃",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-02 「햇살 날개깃」 (adv_32_02_sunbeam_wing_feather) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_02.png",
+      "item_id": "adv_32_02_sunbeam_wing_feather",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.5,
+      "bytes": 31206,
+      "sha256": "017135da13c4d006b46d54fc1b0ef959cce3e9554bd237f8e6d6a02179b45ef2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_03.webp",
+      "key": "souv_32_03",
+      "group": "souv",
+      "gate": "32-03",
+      "title": "무지개 물병",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-03 「무지개 물병」 (adv_32_03_rainbow_water_bottle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_03.png",
+      "item_id": "adv_32_03_rainbow_water_bottle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.2,
+      "bytes": 33014,
+      "sha256": "da679d779df89f9a3041311fd53ab44c7f18835576c84b5fde64ed9c054277a5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_04.webp",
+      "key": "souv_32_04",
+      "group": "souv",
+      "gate": "32-04",
+      "title": "날개 손질 빗",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-04 「날개 손질 빗」 (adv_32_04_wing_grooming_comb) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_04.png",
+      "item_id": "adv_32_04_wing_grooming_comb",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.3,
+      "bytes": 32080,
+      "sha256": "05522a01b1bb5de4f7e9d66b05411ca1e3a779eebc234b0a076f85d93b7d22d9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_05.webp",
+      "key": "souv_32_05",
+      "group": "souv",
+      "gate": "32-05",
+      "title": "떠오르는 별 타일",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-05 「떠오르는 별 타일」 (adv_32_05_rising_star_tile) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_05.png",
+      "item_id": "adv_32_05_rising_star_tile",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.4,
+      "bytes": 32170,
+      "sha256": "98a075bc3e655c2d33d27e2cf3914124f1f6874e864f3717b2b8f84260ac6788",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_06.webp",
+      "key": "souv_32_06",
+      "group": "souv",
+      "gate": "32-06",
+      "title": "빗방울 하프",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-06 「빗방울 하프」 (adv_32_06_raindrop_harp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_06.png",
+      "item_id": "adv_32_06_raindrop_harp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33058,
+      "sha256": "0ea2e2169cf9cbd3ff429ba3a4520d6aa29f79f77e552341b4b2c60f55251e6f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_07.webp",
+      "key": "souv_32_07",
+      "group": "souv",
+      "gate": "32-07",
+      "title": "흰구름 성벽 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-07 「흰구름 성벽 모형」 (adv_32_07_white_cloud_wall_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_07.png",
+      "item_id": "adv_32_07_white_cloud_wall_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.5,
+      "bytes": 31208,
+      "sha256": "5f6df4076989136d1836a95c03fe96bbaa981c537c5d4ec81ceca77e97c2a025",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_08.webp",
+      "key": "souv_32_08",
+      "group": "souv",
+      "gate": "32-08",
+      "title": "황금 우산 고리",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-08 「황금 우산 고리」 (adv_32_08_golden_umbrella_ring) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_08.png",
+      "item_id": "adv_32_08_golden_umbrella_ring",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32910,
+      "sha256": "43c4d0bbb7a4d4c37ba18463998056edb7ebbcccec7e3fd2b27318203157083d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_09.webp",
+      "key": "souv_32_09",
+      "group": "souv",
+      "gate": "32-09",
+      "title": "구름 솜사탕 기계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-09 「구름 솜사탕 기계」 (adv_32_09_cloud_cotton_candy_machine) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_09.png",
+      "item_id": "adv_32_09_cloud_cotton_candy_machine",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33116,
+      "sha256": "b0217e78f76b3f9512c3a46a6c25b44f2a044eb8ee9f98375c59bebc53a5d3dc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_32_10.webp",
+      "key": "souv_32_10",
+      "group": "souv",
+      "gate": "32-10",
+      "title": "하늘 고래 화분",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 32-10 「하늘 고래 화분」 (adv_32_10_sky_whale_flowerpot) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme25_img/src/souv_32_10.png",
+      "item_id": "adv_32_10_sky_whale_flowerpot",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.3,
+      "bytes": 32024,
+      "sha256": "2b4bb0fbd3841b58ef9f6837b1d1f3c8545610d3da56956694f384cd2328eee6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_32_10.webp",
+      "key": "climax_32_10",
+      "group": "climax",
+      "gate": "32-10",
+      "title": "「거꾸로 내리는 비와 그 방의 창문」 — 천공의 구름 궁전·돛이 된 거대 우산·하늘 고래·메마른 들판 단비·제5성좌 〈톱니의 별〉 점등·나의 방 창문·북쪽 땅 하늘로 올라가는 첫눈·열 문지기·제5성좌 5/5 완성 피날레",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "32-10 클라이맥스 — 천공의 구름 궁전·우산 돛·하늘 고래·단비·톱니의 별 점등·나의 방 창문·하늘로 올라가는 첫눈·제5성좌 완성 피날레(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme25_img/src/climax_32_10.png",
+      "world_key": null,
+      "world_key_name": null,
+      "constellation": "constellation_05_gear",
+      "constellation_on_clear": "constellation_05_gear",
+      "constellation_order": "5/5 (제5성좌 완성 피날레)",
+      "next_slot": "26",
+      "next_theme": "23 얼음 왕국 《눈송이 안의 왕국》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 389.9,
+      "bytes": 399222,
+      "sha256": "eb6fec26bd678fa3b06d82871e9c057659e19d188fda17e882aa2bd3791d487b",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 93,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
