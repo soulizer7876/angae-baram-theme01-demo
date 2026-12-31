@@ -168,7 +168,9 @@
       (cont ? '<button type="button" class="v4l-btn primary" id="v4l-cont">이어서 항해하기 · ' + (String(cont.slot).length < 2 ? '0' + cont.slot : cont.slot) + ' ' + esc(cont.label) + ' →</button>' : '') +
       '<button type="button" class="v4l-btn" id="v4l-open">🎬 오프닝 다시 보기</button>' +
       '</div></div>';
-    el.insertBefore(hero, el.firstChild);
+    /* 1화면(성좌 선택) 안 맨 위에 히어로 — 2화면(항해도·테마)에서는 히어로 없이 '← 성좌 선택'부터 */
+    var host = $('#lobby-step1', el) || el;
+    host.insertBefore(hero, host.firstChild);
     var ob = $('#v4l-open', hero); if (ob) ob.addEventListener('click', function () { showOpening(); });
     var cb = $('#v4l-cont', hero); if (cb) cb.addEventListener('click', function () {
       if (!cont || !A.enter) return;

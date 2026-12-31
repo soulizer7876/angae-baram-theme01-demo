@@ -83,17 +83,18 @@ html.v4-lock, html.v4-lock body{overflow:hidden !important;}
   color:#fff3d2;font:800 13px/1 var(--font-sans);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
 .v4l-btn.primary{background:linear-gradient(180deg,#ffe9b0,#e6b452);border-color:#ffe6a8;color:#2a1a05;box-shadow:0 6px 16px rgba(0,0,0,.35), 0 0 18px rgba(236,198,119,.35);}
 
-/* 성좌 탭 — 음침한 박스 제거: 아이보리·진주 유리 + 금선 + 천문도 썸네일 */
+/* 성좌 카드 — 음침한 박스 제거: 아이보리·진주 유리 + 금선 + 천문도 썸네일(밝기·금테 보정으로 너무 어둡지 않게) */
 .v4-lobby .cons-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
 @media(min-width:760px){.v4-lobby .cons-tabs{grid-template-columns:repeat(4,minmax(0,1fr));}}
-.v4-lobby .cons-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;overflow:hidden;
+.v4-lobby .cons-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;overflow:hidden;cursor:pointer;
   min-height:94px;padding:9px 10px 9px;border-radius:16px;text-align:left;
   border:1px solid rgba(201,150,63,.52);color:var(--v4-ink);
   background:linear-gradient(160deg, rgba(255,252,243,.97) 0%, rgba(238,244,247,.93) 52%, rgba(214,231,241,.9) 100%);
   box-shadow:0 6px 16px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.85);transition:transform .1s ease, box-shadow .18s ease;}
 .v4-lobby .cons-tab::before{content:'';position:absolute;right:-16px;top:-12px;width:84px;height:84px;border-radius:50%;
-  background:var(--cbg,none) center/cover no-repeat;opacity:.92;
-  box-shadow:0 0 0 2px rgba(236,198,119,.6), 0 0 16px rgba(236,198,119,.4);}
+  background:linear-gradient(155deg, rgba(255,246,220,.30) 0%, rgba(255,246,220,.04) 46%, rgba(255,236,190,.18) 100%), var(--cbg,none) center/cover no-repeat;
+  filter:brightness(1.34) saturate(1.12);opacity:.98;
+  box-shadow:0 0 0 2px rgba(236,198,119,.88), 0 0 14px rgba(255,224,150,.55), inset 0 0 10px rgba(255,240,200,.35);}
 .v4-lobby .cons-tab:active{transform:scale(.985);}
 .v4-lobby .cons-tab .ct-star{position:relative;z-index:1;width:22px;height:22px;flex:0 0 22px;border-radius:8px;display:grid;place-items:center;
   font-size:12px;color:#3a2405;background:linear-gradient(180deg,#ffe9b3,#e3b355);border:1px solid #f5d489;}
@@ -102,13 +103,38 @@ html.v4-lock, html.v4-lock body{overflow:hidden !important;}
   white-space:normal;overflow:visible;text-overflow:clip;max-width:calc(100% - 52px);}
 .v4-lobby .cons-tab .ct-meta{font-size:10.5px;font-weight:800;color:#4f6f84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .v4-lobby .cons-tab .ct-meta b{color:#b97a1d;font-size:12px;}
-.v4-lobby .cons-tab.on{border-color:#f0cf8a;
+.v4-lobby .cons-tab .ct-arrow{position:absolute;right:10px;bottom:3px;z-index:2;font:900 18px/1 var(--font-sans);color:#c9963f;opacity:.95;}
+/* 이어서/추천 성좌 카드 = 금선 필리그리 프레임 */
+.v4-lobby .cons-tab.rec{border-color:#f0cf8a;
   background:linear-gradient(160deg,#fffdf6 0%,#f9f0d9 46%,#dcebf2 100%);
   box-shadow:0 0 0 2px rgba(236,198,119,.8), 0 10px 24px rgba(40,90,120,.4), 0 0 26px rgba(236,198,119,.5);
   border-image:url('../img/v4/frame_ornate.webp') 150 160 150 160 / 22px 24px 22px 24px / 0 round;border-style:solid;}
-.v4-lobby .cons-tab.on::after{content:'✦';position:absolute;right:8px;bottom:6px;z-index:1;font-size:11px;color:#c9963f;}
-@media(min-width:760px){ .v4-lobby .cons-tab.on{border-image-width:26px 28px 26px 28px;} }
-.v4-lobby .cons-tab.on .ct-name{color:#0f2c42;}
+.v4-lobby .cons-tab.rec::after{content:'✦';position:absolute;right:9px;bottom:6px;z-index:2;font-size:11px;color:#c9963f;}
+.v4-lobby .cons-tab.rec .ct-arrow{display:none;}
+@media(min-width:760px){ .v4-lobby .cons-tab.rec{border-image-width:26px 28px 26px 28px;} }
+.v4-lobby .cons-tab.rec .ct-name{color:#0f2c42;}
+
+/* ── 로비 2단계 전환: 1화면(성좌 선택) ↔ 2화면(항해도·테마) ── */
+.lobby-steps{display:grid;overflow-x:clip;}
+.lobby-steps > .lobby-step{grid-area:1/1;min-width:0;display:flex;flex-direction:column;gap:12px;}
+.lobby-step[hidden]{display:none !important;}
+.lobby-step.is-in.in-fwd{animation:v4LobbyInFwd .3s cubic-bezier(.22,.72,.28,1) both;}
+.lobby-step.is-in.in-back{animation:v4LobbyInBack .3s cubic-bezier(.22,.72,.28,1) both;}
+.lobby-step.is-out.out-fwd{animation:v4LobbyOutFwd .28s ease both;pointer-events:none;}
+.lobby-step.is-out.out-back{animation:v4LobbyOutBack .28s ease both;pointer-events:none;}
+@keyframes v4LobbyInFwd{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes v4LobbyInBack{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@keyframes v4LobbyOutFwd{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-14px)}}
+@keyframes v4LobbyOutBack{from{opacity:1;transform:none}to{opacity:0;transform:translateX(14px)}}
+@media(prefers-reduced-motion:reduce){ .lobby-step.is-in, .lobby-step.is-out{animation:none !important;} }
+/* 2화면 상단 '← 성좌 선택' (밝은 진주·금선 톤) */
+.v4l-backrow{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.v4l-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 17px 0 13px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(236,198,119,.85);background:linear-gradient(160deg,#fffdf6 0%,#f7eed8 55%,#dcebf2 100%);color:#12314a;
+  font:900 13px/1 var(--font-sans);box-shadow:0 6px 14px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.85);transition:transform .1s ease, box-shadow .18s ease;}
+.v4l-back:hover{box-shadow:0 6px 16px rgba(0,0,0,.32), 0 0 0 2px rgba(236,198,119,.55);}
+.v4l-back:active{transform:scale(.98);}
+.v4l-step-note{font:800 11.5px/1 var(--font-sans);letter-spacing:.04em;color:#e9d9b4;opacity:.9;}
 
 /* 성좌 본문 카드 + 테마 카드(밝은 진주 유리) */
 .v4-lobby .card{background:linear-gradient(180deg, rgba(16,46,62,.9), rgba(9,30,44,.94));border-color:rgba(236,198,119,.34);}

@@ -434,7 +434,7 @@
   function show(name) {
     if (!G && name !== 'lobby') name = 'lobby';
     if (name === 'record' && curScreen !== 'record') recordReturn = curScreen;
-    if (name === 'lobby' && curScreen !== 'lobby') lobbyConsSel = null; /* 로비 재진입 = 기본 성좌 탭 다시 고르기 */
+    if (name === 'lobby' && curScreen !== 'lobby') { lobbyConsSel = null; lobbyStep = 1; } /* 로비 재진입 = 1화면(성좌 선택)부터 */
     curScreen = name;
     syncChrome(name);
     ttsStop();
@@ -484,8 +484,17 @@
   /* 왼쪽 위 나침반(.brand-mark) = 어느 화면에서든 성좌 홈(테마 목록)으로 — 이미 홈이면 맨 위로만 */
   var brandHome = $('#brand-home');
   if (brandHome) brandHome.addEventListener('click', function () {
-    if (curScreen === 'lobby') { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
+    if (curScreen === 'lobby') {
+      if (lobbyStep === 2) { audioPlay('click'); closeLobbyCons(); return; }
+      window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); return;
+    }
     audioPlay('click'); show('lobby');
+  });
+  /* 로비 2화면(선택 성좌 상세)에서 Esc → 1화면(성좌 선택) */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape' || curScreen !== 'lobby' || lobbyStep !== 2) return;
+    var mr = $('#modal-root'); if (mr && mr.children.length) return;
+    closeLobbyCons();
   });
 
   /* ────────────────────────────── 테마 선택(로비 · 성좌 N개 자동) ────────────────────────────── */
@@ -846,6 +855,7 @@
     return { lit: lit, n: items.length, openN: openN, open: c.state === 'open' && openN > 0, full: items.length > 0 && lit === items.length };
   }
   var lobbyConsSel = null;
+  var lobbyStep = 1; /* 1 = 성좌 선택(키아트 히어로 + 8성좌 카드) · 2 = 선택 성좌 상세(항해도 + 테마 5 카드) — 2단계 전환 */
   function pickLobbyCons(cons, list, P) {
     var i, c, items, done;
     for (i = 0; i < cons.length; i++) { /* ① 아직 완주하지 않은 열린 테마가 있는 첫 성좌 */
@@ -895,45 +905,102 @@
     h += '</div></div>';
     return h;
   }
-  function renderLobby() {
-    var el = $('#scr-lobby'); if (!el) return;
+  /* ── 로비 2단계 전환 ─────────────────────────────────────────────────────
+     1화면 = 키아트 히어로 + 성좌 카드 8장만 (항해도·테마 목록을 아래로 쌓지 않는다)
+     2화면 = 상단 '← 성좌 선택' + 선택 성좌의 항해도(천문도) + 테마 카드만
+     전환은 CSS 페이드/슬라이드 300ms (grid 한 칸에 겹쳐 교차 전환 · reduced-motion 즉시) */
+  function lobbyData() {
     var A = window.ANGAE || {};
     var list = (A.index ? A.index() : []) || [];
     var cons = ((A.constellations ? A.constellations() : []) || []).slice();
     var P = (A.profile ? A.profile() : null);
     if (!cons.length) cons = [{ id: null, order: 1, name: '테마', star: '✦', state: 'open' }];
     cons = cons.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).filter(function (c) { return consItems(c, list).length; });
-    if (!cons.length) { el.innerHTML = ''; return; }
-    if (lobbyConsSel == null || !cons.some(function (c) { return c.id === lobbyConsSel; })) lobbyConsSel = pickLobbyCons(cons, list, P);
-
-    var h = '';
-    /* 성좌 탭 — N개 성좌 자동 (탭마다 별 개수 + 준비 중 여부) */
-    h += '<div class="cons-tabs" role="tablist" aria-label="성좌 선택">';
+    return { list: list, cons: cons, P: P };
+  }
+  function lobbyStep1Html(cons, list, P, recId) {
+    var h = '<div class="cons-tabs v4l-cons-tabs" role="group" aria-label="성좌 선택 — 성좌를 고르면 항해도와 테마가 열려요">';
     cons.forEach(function (c) {
-      var st = consStats(c, consItems(c, list), P), sel = c.id === lobbyConsSel;
-      h += '<button type="button" class="cons-tab' + (sel ? ' on' : '') + (st.full ? ' full' : '') + '" role="tab" aria-selected="' + (sel ? 'true' : 'false') + '" aria-controls="lobby-cons" data-cons="' + esc(c.id == null ? '' : c.id) + '">' +
+      var st = consStats(c, consItems(c, list), P);
+      h += '<button type="button" class="cons-tab v4-cons-card' + (c.id === recId ? ' rec' : '') + (st.full ? ' full' : '') + '" data-cons="' + esc(c.id == null ? '' : c.id) + '"' +
+        ' aria-label="' + esc(c.name + ' — 별 ' + st.lit + ' / ' + st.n + ' · 항해도와 테마 보기') + '">' +
         '<span class="ct-star" aria-hidden="true">' + esc(c.star || '✦') + '</span>' +
         '<span class="ct-body"><span class="ct-name">' + esc(c.name) + '</span>' +
-        '<span class="ct-meta">별 <b>' + st.lit + '</b> / ' + st.n + (st.open ? '' : ' · 준비 중') + '</span></span></button>';
+        '<span class="ct-meta">별 <b>' + st.lit + '</b> / ' + st.n + (st.open ? '' : ' · 준비 중') + '</span></span>' +
+        '<span class="ct-arrow" aria-hidden="true">›</span></button>';
     });
-    h += '</div>';
-    var cur = cons.filter(function (c) { return c.id === lobbyConsSel; })[0] || cons[0];
-    h += '<div id="lobby-cons" role="tabpanel" class="lobby-cons">' + lobbyConsHtml(cur, list, P) + '</div>';
+    return h + '</div>';
+  }
+  function lobbyStep2Html(cur, list, P) {
+    if (!cur) return '';
+    return '<div class="v4l-backrow">' +
+      '<button type="button" class="v4l-back" id="v4l-back">← 성좌 선택</button>' +
+      '<span class="v4l-step-note" aria-hidden="true">항해도 · 테마</span>' +
+      '</div>' +
+      '<div class="lobby-cons" id="lobby-cons" data-cons="' + esc(cur.id == null ? '' : cur.id) + '">' + lobbyConsHtml(cur, list, P) + '</div>';
+  }
+  function bindLobbyStep2(el) {
+    var s2 = $('#lobby-step2', el); if (!s2) return;
+    var bk = $('#v4l-back', s2);
+    if (bk) bk.addEventListener('click', function () { audioPlay('click'); closeLobbyCons(); });
+    bindLobbyCards(s2); bindStarmap(s2);
+  }
+  function swapLobbyStep(step, dir) {
+    var el = $('#scr-lobby'); if (!el) return;
+    var s1 = $('#lobby-step1', el), s2 = $('#lobby-step2', el);
+    if (!s1 || !s2) return;
+    var from = step === 2 ? s1 : s2, to = step === 2 ? s2 : s1;
+    lobbyStep = step; el.dataset.step = String(step);
+    var instant = reduceMotion();
+    clearTimeout(from._v4OutT); clearTimeout(to._v4InT);
+    from.classList.remove('is-in', 'in-fwd', 'in-back');
+    to.classList.remove('is-out', 'out-fwd', 'out-back', 'is-in', 'in-fwd', 'in-back');
+    to.hidden = false;
+    if (!instant) {
+      void to.offsetWidth;
+      from.classList.add('is-out', dir === 'back' ? 'out-back' : 'out-fwd');
+      to.classList.add('is-in', dir === 'back' ? 'in-back' : 'in-fwd');
+    }
+    from._v4OutT = setTimeout(function () { from.hidden = true; from.classList.remove('is-out', 'out-fwd', 'out-back'); }, instant ? 0 : 320);
+    to._v4InT = setTimeout(function () { to.classList.remove('is-in', 'in-fwd', 'in-back'); }, instant ? 0 : 360);
+  }
+  function openLobbyCons(id) {
+    var el = $('#scr-lobby'); if (!el) return;
+    var d = lobbyData(); if (!d.cons.length) return;
+    var cur = d.cons.filter(function (c) { return (c.id == null ? null : c.id) === (id == null ? null : id); })[0] || d.cons[0];
+    lobbyConsSel = cur.id == null ? null : cur.id;
+    var s2 = $('#lobby-step2', el);
+    if (s2) { s2.innerHTML = lobbyStep2Html(cur, d.list, d.P); bindLobbyStep2(el); }
+    swapLobbyStep(2, 'fwd');
+    try { window.scrollTo(0, 0); } catch (e) { }
+  }
+  function closeLobbyCons() {
+    swapLobbyStep(1, 'back');
+    try { window.scrollTo(0, 0); } catch (e) { }
+  }
+  window.ANGAE_LOBBY_STEP = function () { return lobbyStep; };
 
-    /* 전체 요약 */
-    var openAll = list.filter(function (t) { return t.enabled !== false; }).length;
-    var soonAll = list.length - openAll;
-    h += '<div class="card soft"><div class="card-title">별빛 항해록 · 여덟 성좌의 기억</div><div class="card-sub">성좌 <b>' + cons.length + '개</b> · 테마 <b>' + list.length + '개</b> — 테마마다 10관문 게임북이 있어요. 관문에서 얻은 기념품·대륙 열쇠는 성좌 공용 보관함에 쌓여, 다음 테마의 기억의 문을 열어요. 지금은 <b>' + openAll + '개</b> 테마가 열려 있고' + (soonAll > 0 ? ', 남은 ' + soonAll + '개 테마도 차례로 열려요.' : ' 모두 열려 있어요.') + '</div></div>';
+  function renderLobby() {
+    var el = $('#scr-lobby'); if (!el) return;
+    var d = lobbyData(), list = d.list, cons = d.cons, P = d.P;
+    if (!cons.length) { el.innerHTML = ''; return; }
+    var recId = pickLobbyCons(cons, list, P);
+    if (lobbyConsSel == null || !cons.some(function (c) { return c.id === lobbyConsSel; })) lobbyConsSel = recId;
+    if (lobbyStep !== 2) lobbyStep = 1;
+    var cur = cons.filter(function (c) { return c.id === lobbyConsSel; })[0] || cons[0];
+    var h = '<div class="lobby-steps">' +
+      '<div class="lobby-step v4-lobby-step1" id="lobby-step1"' + (lobbyStep === 1 ? '' : ' hidden') + '>' + lobbyStep1Html(cons, list, P, recId) + '</div>' +
+      '<div class="lobby-step v4-lobby-step2" id="lobby-step2"' + (lobbyStep === 2 ? '' : ' hidden') + '>' + lobbyStep2Html(cur, list, P) + '</div>' +
+      '</div>';
     el.innerHTML = h;
+    el.dataset.step = String(lobbyStep);
     $$('.cons-tab', el).forEach(function (b) {
       b.addEventListener('click', function () {
-        var id = b.dataset.cons || null;
-        if (id === lobbyConsSel) return;
-        lobbyConsSel = id; audioPlay('click'); renderLobby();
+        audioPlay('click');
+        openLobbyCons(b.dataset.cons || null);
       });
     });
-    bindLobbyCards(el);
-    bindStarmap(el);
+    bindLobbyStep2(el);
     if (window.ANGAE_V4 && ANGAE_V4.decorateLobby) ANGAE_V4.decorateLobby(el);
   }
 
