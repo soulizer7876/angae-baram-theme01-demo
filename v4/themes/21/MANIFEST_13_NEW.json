@@ -1,0 +1,1575 @@
+{
+  "theme": "안개바람 제5성좌 〈톱니의 별〉 슬롯 21 · 13 스팀펑크 《시간표에 없는 0번 열차》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 영구 화풍 앵커 themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) + 자체 배경 bg_21_steampunk(클라이맥스 참조) — 직전 성좌(20·19) 참조 0",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/21/img/",
+  "source_dir": "work/beta_adventure_theme21_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_13_01.webp ~ keeper_13_10.webp (theme21.js gates[n].keeper.img)",
+    "souvenir": "souv_13_01.webp ~ souv_13_10.webp (theme21.js gates[n].souvenir.img)",
+    "climax": "climax_13_10.webp (13-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_21_steampunk 수채화 배경)·isle_*.webp(관문 표식 10장, steampunk/unit_01..10.png 컷아웃 재사용)·bg_mapshop_21.webp(거점 의뢰소 배경)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1572.7,
+  "files": [
+    {
+      "file": "keeper_13_01.webp",
+      "key": "keeper_13_01",
+      "group": "keeper",
+      "gate": "13-01 중앙 기차역",
+      "title": "역장 브라스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-01 중앙 기차역 「역장 브라스(브라스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_01.png",
+      "keeper": {
+        "name": "역장 브라스",
+        "short": "브라스",
+        "place": "중앙 기차역",
+        "img": "keeper_13_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89168,
+      "sha256": "5459bfad368050c3fe9f8fc08e0689bec3be71ae655fe5e977cb9f18be1befc7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.9,
+        "opaque_pct": 35.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          128,
+          107,
+          890,
+          948
+        ],
+        "placed": [
+          78,
+          46,
+          612,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.2,
+          10.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.2,
+        10.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_02.webp",
+      "key": "keeper_13_02",
+      "group": "keeper",
+      "gate": "13-02 황동 톱니바퀴 거리",
+      "title": "태엽제비 윙키",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-02 황동 톱니바퀴 거리 「태엽제비 윙키(윙키)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_02.png",
+      "keeper": {
+        "name": "태엽제비 윙키",
+        "short": "윙키",
+        "place": "황동 톱니바퀴 거리",
+        "img": "keeper_13_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89896,
+      "sha256": "2abb55ec87f884fdd575e25fec3eb2c8e1fe644176ac43f51c29b4de579fecc5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.7,
+        "opaque_pct": 30.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 65,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          94,
+          120,
+          941,
+          928
+        ],
+        "placed": [
+          46,
+          61,
+          676,
+          645
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.9,
+          8.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.9,
+        8.1
+      ]
+    },
+    {
+      "file": "keeper_13_03.webp",
+      "key": "keeper_13_03",
+      "group": "keeper",
+      "gate": "13-03 증기 기계 공방",
+      "title": "피스톤오소리 펌프",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-03 증기 기계 공방 「피스톤오소리 펌프(펌프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_03.png",
+      "keeper": {
+        "name": "피스톤오소리 펌프",
+        "short": "펌프",
+        "place": "증기 기계 공방",
+        "img": "keeper_13_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.5,
+      "bytes": 87554,
+      "sha256": "199b69a5cd4773c144dbacad89bfb5b102cfc56647b0ee50d5fa209614a29549",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.9,
+        "opaque_pct": 33.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          170,
+          133,
+          849,
+          956
+        ],
+        "placed": [
+          105,
+          46,
+          558,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.7,
+          13.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.7,
+        13.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_04.webp",
+      "key": "keeper_13_04",
+      "group": "keeper",
+      "gate": "13-04 구리 파이프 다리",
+      "title": "구리거미 리벳",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-04 구리 파이프 다리 「구리거미 리벳(리벳)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_04.png",
+      "keeper": {
+        "name": "구리거미 리벳",
+        "short": "리벳",
+        "place": "구리 파이프 다리",
+        "img": "keeper_13_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89860,
+      "sha256": "2ff6db927ce199326b2bffdfce293ce7c355a22354a872899870794d25b971e6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.7,
+        "opaque_pct": 33.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          158,
+          115,
+          864,
+          920
+        ],
+        "placed": [
+          87,
+          46,
+          593,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.3,
+          11.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.3,
+        11.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_05.webp",
+      "key": "keeper_13_05",
+      "group": "keeper",
+      "gate": "13-05 시계탑 광장",
+      "title": "회중시계 여우 톡",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-05 시계탑 광장 「회중시계 여우 톡(톡)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_05.png",
+      "keeper": {
+        "name": "회중시계 여우 톡",
+        "short": "톡",
+        "place": "시계탑 광장",
+        "img": "keeper_13_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89068,
+      "sha256": "7451299225f1cee865e8bfc0586081a88f89faf61d4598abdbd1b476450ffec6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.2,
+        "opaque_pct": 36.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          116,
+          90,
+          901,
+          949
+        ],
+        "placed": [
+          75,
+          46,
+          618,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.8,
+          9.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.8,
+        9.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_06.webp",
+      "key": "keeper_13_06",
+      "group": "keeper",
+      "gate": "13-06 철도 교차로",
+      "title": "기관차벌레 퍼프",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-06 철도 교차로 「기관차벌레 퍼프(퍼프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_06.png",
+      "keeper": {
+        "name": "기관차벌레 퍼프",
+        "short": "퍼프",
+        "place": "철도 교차로",
+        "img": "keeper_13_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89716,
+      "sha256": "944d2897836bb110752b86e90fd5622b31ac58b9719b99a991c68a5d59e3b380",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.5,
+        "opaque_pct": 31.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          118,
+          73,
+          889,
+          940
+        ],
+        "placed": [
+          83,
+          46,
+          601,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.8,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.8,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_07.webp",
+      "key": "keeper_13_07",
+      "group": "keeper",
+      "gate": "13-07 비행선 계류장",
+      "title": "기구항법사 님버",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-07 비행선 계류장 「기구항법사 님버(님버)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_07.png",
+      "keeper": {
+        "name": "기구항법사 님버",
+        "short": "님버",
+        "place": "비행선 계류장",
+        "img": "keeper_13_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89532,
+      "sha256": "63e6b6e43e1d0c107980b12205e974146a259609a5c2f3e11bad04cf73a456e2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 38.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 58,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          105,
+          100,
+          933,
+          944
+        ],
+        "placed": [
+          52,
+          46,
+          663,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.8,
+          6.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.8,
+        6.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_08.webp",
+      "key": "keeper_13_08",
+      "group": "keeper",
+      "gate": "13-08 증기 동력 기관실",
+      "title": "화로도롱뇽 스팀",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-08 증기 동력 기관실 「화로도롱뇽 스팀(스팀)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_08.png",
+      "keeper": {
+        "name": "화로도롱뇽 스팀",
+        "short": "스팀",
+        "place": "증기 동력 기관실",
+        "img": "keeper_13_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89504,
+      "sha256": "3df4f13aee21bef24a700ed20482e6c263a377fa5bd4fd0c99e9c4cbc8af6800",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.2,
+        "opaque_pct": 32.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          108,
+          98,
+          878,
+          953
+        ],
+        "placed": [
+          79,
+          46,
+          609,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.3,
+          10.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.3,
+        10.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_09.webp",
+      "key": "keeper_13_09",
+      "group": "keeper",
+      "gate": "13-09 역전 대합실 난로",
+      "title": "보일러고양이 보일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-09 역전 대합실 난로 「보일러고양이 보일(보일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_09.png",
+      "keeper": {
+        "name": "보일러고양이 보일",
+        "short": "보일",
+        "place": "역전 대합실 난로",
+        "img": "keeper_13_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89878,
+      "sha256": "e35012eb393f8f82313f3703e7abff44087ce24278b971b8fb488803bb960248",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.7,
+        "opaque_pct": 38.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 63,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          133,
+          88,
+          922,
+          952
+        ],
+        "placed": [
+          75,
+          46,
+          617,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.8,
+          9.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.8,
+        9.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_13_10.webp",
+      "key": "keeper_13_10",
+      "group": "keeper",
+      "gate": "13-10 대륙 횡단 황금역",
+      "title": "황금기관왕 레일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 13-10 대륙 횡단 황금역 「황금기관왕 레일(레일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme21_img/src/keeper_13_10.png",
+      "keeper": {
+        "name": "황금기관왕 레일",
+        "short": "레일",
+        "place": "대륙 횡단 황금역",
+        "img": "keeper_13_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.9,
+      "bytes": 89982,
+      "sha256": "f58402a0343c6ea2dd8327dc013f507333b3612b0a83d0105b1ffbfefc0a352f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 52.7,
+        "opaque_pct": 43.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 54,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          99,
+          90,
+          930,
+          954
+        ],
+        "placed": [
+          59,
+          46,
+          650,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.7,
+          7.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.7,
+        7.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_13_01.webp",
+      "key": "souv_13_01",
+      "group": "souv",
+      "gate": "13-01",
+      "title": "중앙역 회중시계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-01 「중앙역 회중시계」 (adv_13_01_center_station_pocketwatch) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_01.png",
+      "item_id": "adv_13_01_center_station_pocketwatch",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33350,
+      "sha256": "79fdd6d9e183079ce9bfab737482520009d71990d4adc900e737ab15cbe9f6ed",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_02.webp",
+      "key": "souv_13_02",
+      "group": "souv",
+      "gate": "13-02",
+      "title": "황동 톱니 귀걸이",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-02 「황동 톱니 귀걸이」 (adv_13_02_brass_gear_earring) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_02.png",
+      "item_id": "adv_13_02_brass_gear_earring",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31936,
+      "sha256": "70b7db7f3e515c2d29310c233ac1fa2df57c3dbdaa0aafb0938323c1577dc315",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_03.webp",
+      "key": "souv_13_03",
+      "group": "souv",
+      "gate": "13-03",
+      "title": "미니 증기 드릴",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-03 「미니 증기 드릴」 (adv_13_03_mini_steam_drill) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_03.png",
+      "item_id": "adv_13_03_mini_steam_drill",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32300,
+      "sha256": "0a664e893885c239c85e9d3526757593af860abcf8a9959b797997561c32dc2f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_04.webp",
+      "key": "souv_13_04",
+      "group": "souv",
+      "gate": "13-04",
+      "title": "구리관 쌍안경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-04 「구리관 쌍안경」 (adv_13_04_copper_pipe_binoculars) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_04.png",
+      "item_id": "adv_13_04_copper_pipe_binoculars",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.1,
+      "bytes": 33888,
+      "sha256": "bd2b6058349bfcaf44814127b7950885651376060ad53bfc101e29151a81cf0a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_05.webp",
+      "key": "souv_13_05",
+      "group": "souv",
+      "gate": "13-05",
+      "title": "분침 모양 검",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-05 「분침 모양 검」 (adv_13_05_minute_hand_sword) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_05.png",
+      "item_id": "adv_13_05_minute_hand_sword",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.6,
+      "bytes": 32330,
+      "sha256": "3d027db9b95e463a3d39c6653fd48b3da269057bfba99747b0b17999ea6e55c2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_06.webp",
+      "key": "souv_13_06",
+      "group": "souv",
+      "gate": "13-06",
+      "title": "보랏빛 신호등",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-06 「보랏빛 신호등」 (adv_13_06_purple_signal_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_06.png",
+      "item_id": "adv_13_06_purple_signal_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33658,
+      "sha256": "0e562a75091946294c541c55c3c10c171eaa1decad01de0a8a209a04d20c9742",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          39,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_07.webp",
+      "key": "souv_13_07",
+      "group": "souv",
+      "gate": "13-07",
+      "title": "비행선 닻 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-07 「비행선 닻 장식」 (adv_13_07_airship_anchor_ornament) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_07.png",
+      "item_id": "adv_13_07_airship_anchor_ornament",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33300,
+      "sha256": "b5ba3e4607d0009b08ac5639771cbf3b89675598bf06b7110b57f1e524688729",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_08.webp",
+      "key": "souv_13_08",
+      "group": "souv",
+      "gate": "13-08",
+      "title": "불꽃 보일러 램프",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-08 「불꽃 보일러 램프」 (adv_13_08_flame_boiler_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_08.png",
+      "item_id": "adv_13_08_flame_boiler_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.2,
+      "bytes": 33024,
+      "sha256": "ace49dd3f220f5b1244d68f3ec2d559a9783983193f8ed888bab415a5bdee92a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_09.webp",
+      "key": "souv_13_09",
+      "group": "souv",
+      "gate": "13-09",
+      "title": "난로 옆 고양이 쿠션",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-09 「난로 옆 고양이 쿠션」 (adv_13_09_cat_cushion_by_stove) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_09.png",
+      "item_id": "adv_13_09_cat_cushion_by_stove",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32434,
+      "sha256": "9b3383a49ce354ff4614d5be13d1a7f1127d192b16cc1f265638c26003bc7481",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_13_10.webp",
+      "key": "souv_13_10",
+      "group": "souv",
+      "gate": "13-10",
+      "title": "황금 차장 모자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 13-10 「황금 차장 모자」 (adv_13_10_golden_conductor_hat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme21_img/src/souv_13_10.png",
+      "item_id": "adv_13_10_golden_conductor_hat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32794,
+      "sha256": "622ac54d02eb96ff903a5fa71db64d94308765c8453ea76847518a2a3bfc300a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_13_10.webp",
+      "key": "climax_13_10",
+      "group": "climax",
+      "gate": "13-10",
+      "title": "「시간표에 없는 0번 열차」 — 대륙 횡단 황금역·0번 열차 차창 활짝·옛 주인들과 장난감 친구들의 감동 상봉·톱니의 별 성좌 점등 예고·하늘로 솟은 황금 선로·로봇 도시 3시 시계",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "13-10 클라이맥스 — 대륙 횡단 황금역·0번 열차 차창 활짝·감동 상봉·하늘로 솟은 황금 선로·로봇 도시 3시 시계(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme21_img/src/climax_13_10.png",
+      "world_key": "arc5_key_golden_zero_ticket",
+      "world_key_name": "황금 0번 승차권 (대륙 열쇠 17)",
+      "constellation": "constellation_05_gear",
+      "constellation_on_clear": null,
+      "next_slot": "22",
+      "next_theme": "20 로봇 도시 《로봇들의 첫 쉬는 시간》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 378.2,
+      "bytes": 387310,
+      "sha256": "6e9f97c33b42045fe953582eb4a8fc5f4c4bd9c9f938563bab2ed714885edb6c",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

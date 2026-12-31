@@ -1,0 +1,1575 @@
+{
+  "theme": "안개바람 제5성좌 〈톱니의 별〉 슬롯 23 · 07 사이버 미래 《도시에서 사라진 0번 버스》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 영구 화풍 앵커 themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) + 자체 배경 bg_23_cyber_future(클라이맥스 참조) — 직전 성좌(20·19) 참조 0",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/23/img/",
+  "source_dir": "work/beta_adventure_theme23_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_07_01.webp ~ keeper_07_10.webp (theme23.js gates[n].keeper.img)",
+    "souvenir": "souv_07_01.webp ~ souv_07_10.webp (theme23.js gates[n].souvenir.img)",
+    "climax": "climax_07_10.webp (07-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_23_cyber_future 수채화 배경)·isle_*.webp(관문 표식 10장, cyber_future/unit_01..10.png 컷아웃 재사용)·bg_mapshop(슬롯 23은 거점 의뢰소 없음)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1577.5,
+  "files": [
+    {
+      "file": "keeper_07_01.webp",
+      "key": "keeper_07_01",
+      "group": "keeper",
+      "gate": "07-01 네온 광장",
+      "title": "국수배달 드론 누들",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-01 네온 광장 「국수배달 드론 누들(누들)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_01.png",
+      "keeper": {
+        "name": "국수배달 드론 누들",
+        "short": "누들",
+        "place": "네온 광장",
+        "img": "keeper_07_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89348,
+      "sha256": "06f7a4fe92e2f8ab8fb1ee0789c431ea30a77c88c791fe4db974889037d7b468",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.4,
+        "opaque_pct": 28.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          196,
+          146,
+          824,
+          957
+        ],
+        "placed": [
+          122,
+          46,
+          523,
+          676
+        ],
+        "margin_lrtb_pct": [
+          15.9,
+          16.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        15.9,
+        16.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_07_02.webp",
+      "key": "keeper_07_02",
+      "group": "keeper",
+      "gate": "07-02 공중 도로",
+      "title": "공중배달원 플럭스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-02 공중 도로 「공중배달원 플럭스(플럭스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_02.png",
+      "keeper": {
+        "name": "공중배달원 플럭스",
+        "short": "플럭스",
+        "place": "공중 도로",
+        "img": "keeper_07_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89582,
+      "sha256": "ab47e7f036c46ec876969e7e953ed67c6596e1bdc720c606f4128cb978649236",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.0,
+        "opaque_pct": 34.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 39,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          78,
+          139,
+          931,
+          925
+        ],
+        "placed": [
+          46,
+          72,
+          676,
+          623
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.4,
+          9.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.4,
+        9.5
+      ]
+    },
+    {
+      "file": "keeper_07_03.webp",
+      "key": "keeper_07_03",
+      "group": "keeper",
+      "gate": "07-03 로봇 정비소",
+      "title": "수리거미 스패너",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-03 로봇 정비소 「수리거미 스패너(스패너)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_03.png",
+      "keeper": {
+        "name": "수리거미 스패너",
+        "short": "스패너",
+        "place": "로봇 정비소",
+        "img": "keeper_07_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89040,
+      "sha256": "32835528918b153c9d60b7f0676bcafc5689182a81c10c10dadc082bbfce959f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.1,
+        "opaque_pct": 35.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          138,
+          117,
+          901,
+          942
+        ],
+        "placed": [
+          71,
+          46,
+          625,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.2,
+          9.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.2,
+        9.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_07_04.webp",
+      "key": "keeper_07_04",
+      "group": "keeper",
+      "gate": "07-04 데이터 탑",
+      "title": "데이터두루미 핀",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-04 데이터 탑 「데이터두루미 핀(핀)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_04.png",
+      "keeper": {
+        "name": "데이터두루미 핀",
+        "short": "핀",
+        "place": "데이터 탑",
+        "img": "keeper_07_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89420,
+      "sha256": "f808b9a8ecbcecd39c3723caa07ce66339c22dde4f3c8d6b0a000183f3ce4f83",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.1,
+        "opaque_pct": 22.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 67,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          141,
+          83,
+          901,
+          976
+        ],
+        "placed": [
+          96,
+          46,
+          575,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.5,
+          12.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.5,
+        12.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_07_05.webp",
+      "key": "keeper_07_05",
+      "group": "keeper",
+      "gate": "07-05 가상 현실 돔",
+      "title": "가상해파리 비비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-05 가상 현실 돔 「가상해파리 비비(비비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_05.png",
+      "keeper": {
+        "name": "가상해파리 비비",
+        "short": "비비",
+        "place": "가상 현실 돔",
+        "img": "keeper_07_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89850,
+      "sha256": "481af8b6248c6c564277bbdf46e4fa642f88b1923056c2a8291603a050b125c8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.4,
+        "opaque_pct": 34.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          141,
+          127,
+          910,
+          915
+        ],
+        "placed": [
+          54,
+          46,
+          660,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.0,
+          7.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.0,
+        7.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_07_06.webp",
+      "key": "keeper_07_06",
+      "group": "keeper",
+      "gate": "07-06 에너지 발전소",
+      "title": "전력뱀 코일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-06 에너지 발전소 「전력뱀 코일(코일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_06.png",
+      "keeper": {
+        "name": "전력뱀 코일",
+        "short": "코일",
+        "place": "에너지 발전소",
+        "img": "keeper_07_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.7,
+      "bytes": 87796,
+      "sha256": "9819cbc74dd2ae80ce416f974c5f6899fde8fb723683a52326cb8d520d16c3a4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.2,
+        "opaque_pct": 33.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          146,
+          89,
+          862,
+          951
+        ],
+        "placed": [
+          103,
+          46,
+          561,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.4,
+          13.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.4,
+        13.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_07_07.webp",
+      "key": "keeper_07_07",
+      "group": "keeper",
+      "gate": "07-07 홀로그램 다리",
+      "title": "홀로여우 글림",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-07 홀로그램 다리 「홀로여우 글림(글림)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_07.png",
+      "keeper": {
+        "name": "홀로여우 글림",
+        "short": "글림",
+        "place": "홀로그램 다리",
+        "img": "keeper_07_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.1,
+      "bytes": 88140,
+      "sha256": "d59d20e7cd958a99a9d65ef4947496a9e6512b7fae94859739eece3456a97abc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.0,
+        "opaque_pct": 34.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          96,
+          119,
+          923,
+          944
+        ],
+        "placed": [
+          46,
+          47,
+          676,
+          674
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.1,
+          6.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.1,
+        6.1
+      ]
+    },
+    {
+      "file": "keeper_07_08.webp",
+      "key": "keeper_07_08",
+      "group": "keeper",
+      "gate": "07-08 하늘 정거장",
+      "title": "교통캡슐 포드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-08 하늘 정거장 「교통캡슐 포드(포드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_08.png",
+      "keeper": {
+        "name": "교통캡슐 포드",
+        "short": "포드",
+        "place": "하늘 정거장",
+        "img": "keeper_07_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89188,
+      "sha256": "ac68e6a9444bcbbd6dc5a2931a418382a8b14344e18265795ddbb914f7f70f0f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.8,
+        "opaque_pct": 39.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          101,
+          151,
+          916,
+          877
+        ],
+        "placed": [
+          46,
+          83,
+          676,
+          602
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          10.8,
+          10.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        10.8,
+        10.8
+      ]
+    },
+    {
+      "file": "keeper_07_09.webp",
+      "key": "keeper_07_09",
+      "group": "keeper",
+      "gate": "07-09 충전 카페",
+      "title": "충전고양이 와트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-09 충전 카페 「충전고양이 와트(와트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_09.png",
+      "keeper": {
+        "name": "충전고양이 와트",
+        "short": "와트",
+        "place": "충전 카페",
+        "img": "keeper_07_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89546,
+      "sha256": "86540de6c85ef7ca2b806b294af043ab6e41ddd47b72db329e36c8d8c56215e4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 53.1,
+        "opaque_pct": 36.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          117,
+          152,
+          914,
+          899
+        ],
+        "placed": [
+          46,
+          67,
+          676,
+          633
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.7,
+          8.9
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.7,
+        8.9
+      ]
+    },
+    {
+      "file": "keeper_07_10.webp",
+      "key": "keeper_07_10",
+      "group": "keeper",
+      "gate": "07-10 중앙 인공지능 코어",
+      "title": "중앙코어 액시스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 07-10 중앙 인공지능 코어 「중앙코어 액시스(액시스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme23_img/src/keeper_07_10.png",
+      "keeper": {
+        "name": "중앙코어 액시스",
+        "short": "액시스",
+        "place": "중앙 인공지능 코어",
+        "img": "keeper_07_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89808,
+      "sha256": "aadfd5bb99162ad4ec889256114f59bb13b929141247c5f9f25a2a4a284cffff",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 50.3,
+        "opaque_pct": 26.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          135,
+          63,
+          926,
+          880
+        ],
+        "placed": [
+          57,
+          46,
+          654,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.4,
+          7.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.4,
+        7.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_07_01.webp",
+      "key": "souv_07_01",
+      "group": "souv",
+      "gate": "07-01",
+      "title": "네온 승차 팔찌",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-01 「네온 승차 팔찌」 (adv_07_01_neon_boarding_bracelet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_01.png",
+      "item_id": "adv_07_01_neon_boarding_bracelet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32748,
+      "sha256": "9b1f2b6d129debfb52bff79400ce54bf358dd16b5ce827b489ce68d7d49ac761",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_02.webp",
+      "key": "souv_07_02",
+      "group": "souv",
+      "gate": "07-02",
+      "title": "구름 타이어 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-02 「구름 타이어 장식」 (adv_07_02_cloud_tire_charm) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_02.png",
+      "item_id": "adv_07_02_cloud_tire_charm",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.5,
+      "bytes": 31264,
+      "sha256": "4445a1f8464e07e05c1a6c9718c32404d99c64cbb970a6ab471cf52c7aa6fc0d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_03.webp",
+      "key": "souv_07_03",
+      "group": "souv",
+      "gate": "07-03",
+      "title": "육각 수리 안경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-03 「육각 수리 안경」 (adv_07_03_hex_repair_glasses) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_03.png",
+      "item_id": "adv_07_03_hex_repair_glasses",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33336,
+      "sha256": "c8148de7449f1d4342b5d5af6aff39392f88e9113178c254bd8038e3269c9450",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_04.webp",
+      "key": "souv_07_04",
+      "group": "souv",
+      "gate": "07-04",
+      "title": "막차 기념 승차권",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-04 「막차 기념 승차권」 (adv_07_04_last_bus_ticket) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_04.png",
+      "item_id": "adv_07_04_last_bus_ticket",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33310,
+      "sha256": "1d364ddb02af164876142c8aecc2f57e88c8db08603f6e81173281b787ad33d2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_05.webp",
+      "key": "souv_07_05",
+      "group": "souv",
+      "gate": "07-05",
+      "title": "빛 조각 고글",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-05 「빛 조각 고글」 (adv_07_05_light_shard_goggles) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_05.png",
+      "item_id": "adv_07_05_light_shard_goggles",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33368,
+      "sha256": "bcafbfe5e4344df0628ab9fd6872e0f5e35e9f6c58ea6fac2be3028bf7faa2e8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          981
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_06.webp",
+      "key": "souv_07_06",
+      "group": "souv",
+      "gate": "07-06",
+      "title": "번개 표시등",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-06 「번개 표시등」 (adv_07_06_lightning_indicator) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_06.png",
+      "item_id": "adv_07_06_lightning_indicator",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.9,
+      "bytes": 32628,
+      "sha256": "565bd47e6e7402466b00e841b71e3d9fd90b686f7239ad0bfb9e6c0c3d420627",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_07.webp",
+      "key": "souv_07_07",
+      "group": "souv",
+      "gate": "07-07",
+      "title": "무지개 길 조각",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-07 「무지개 길 조각」 (adv_07_07_rainbow_road_piece) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_07.png",
+      "item_id": "adv_07_07_rainbow_road_piece",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 29.7,
+      "bytes": 30462,
+      "sha256": "12b95aa101d1efc48dac795f3b1a761a32945ff994922f1f5fe862dcf81b0d6c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_08.webp",
+      "key": "souv_07_08",
+      "group": "souv",
+      "gate": "07-08",
+      "title": "하늘역 제복 모자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-08 「하늘역 제복 모자」 (adv_07_08_sky_station_cap) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_08.png",
+      "item_id": "adv_07_08_sky_station_cap",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32548,
+      "sha256": "dfb902875c9e7285b38d049d871e89436ae347862ea95616a51c514163e2a1ac",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_09.webp",
+      "key": "souv_07_09",
+      "group": "souv",
+      "gate": "07-09",
+      "title": "충전 컵 조명",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-09 「충전 컵 조명」 (adv_07_09_charging_cup_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_09.png",
+      "item_id": "adv_07_09_charging_cup_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.6,
+      "bytes": 32354,
+      "sha256": "a4c9c1130f5df5d538f33875d1358b35460e3ffc6837c3ca583e39be07c3cb1e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_07_10.webp",
+      "key": "souv_07_10",
+      "group": "souv",
+      "gate": "07-10",
+      "title": "도시 심장 오르골",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 07-10 「도시 심장 오르골」 (adv_07_10_city_heart_musicbox) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme23_img/src/souv_07_10.png",
+      "item_id": "adv_07_10_city_heart_musicbox",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33772,
+      "sha256": "a8e39a1a8c7173be9ad868ecfcf27039e0156a54c184d861b16c4b24595b34b9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 97,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          981
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_07_10.webp",
+      "key": "climax_07_10",
+      "group": "climax",
+      "gate": "07-10",
+      "title": "「도시에서 사라진 0번 버스」 — 중앙 인공지능 코어·'0' 궤도 완성·달 뒤편 도는 0번 버스·금 간 두 번째 달 신호·열 친구와 은퇴 로봇의 창가 자리·4장 우주 탐험 연결",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "07-10 클라이맥스 — 중앙 인공지능 코어·'0' 궤도 완성·달 뒤편 0번 버스·금 간 두 번째 달 신호·4장 우주 탐험 연결(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme23_img/src/climax_07_10.png",
+      "world_key": "arc5_key_moonlight_bus_ticket",
+      "world_key_name": "달빛 버스 승차권 (대륙 열쇠 19)",
+      "constellation": "constellation_05_gear",
+      "constellation_on_clear": null,
+      "next_slot": "24",
+      "next_theme": "02 우주 탐험 《두 번째 달이 부화한다》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 388.5,
+      "bytes": 397826,
+      "sha256": "e5ac3d663addc5826ca6b41811fb048600067d8c330468bf14b552442528a8f0",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 92,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

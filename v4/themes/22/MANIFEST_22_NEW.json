@@ -1,0 +1,1575 @@
+{
+  "theme": "안개바람 제5성좌 〈톱니의 별〉 슬롯 22 · 20 로봇 도시 《로봇들의 첫 쉬는 시간》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 영구 화풍 앵커 themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) + 자체 배경 bg_22_robot_city(클라이맥스 참조) — 직전 성좌(20·19) 참조 0",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/22/img/",
+  "source_dir": "work/beta_adventure_theme22_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_20_01.webp ~ keeper_20_10.webp (theme22.js gates[n].keeper.img)",
+    "souvenir": "souv_20_01.webp ~ souv_20_10.webp (theme22.js gates[n].souvenir.img)",
+    "climax": "climax_20_10.webp (20-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_22_robot_city 수채화 배경)·isle_*.webp(관문 표식 10장, robot_city/unit_01..10.png 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1575.1,
+  "files": [
+    {
+      "file": "keeper_20_01.webp",
+      "key": "keeper_20_01",
+      "group": "keeper",
+      "gate": "20-01 조립 공장 입구",
+      "title": "조립거미 메카스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-01 조립 공장 입구 「조립거미 메카스(메카스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_01.png",
+      "keeper": {
+        "name": "조립거미 메카스",
+        "short": "메카스",
+        "place": "조립 공장 입구",
+        "img": "keeper_20_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89636,
+      "sha256": "85141aa049f3d9bf16d12929584d7f9f1aa48a37ae5c1ac0f73a1eefeb866ecc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.5,
+        "opaque_pct": 34.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          153,
+          106,
+          881,
+          936
+        ],
+        "placed": [
+          87,
+          46,
+          593,
+          676
+        ],
+        "margin_lrtb_pct": [
+          11.3,
+          11.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.3,
+        11.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_02.webp",
+      "key": "keeper_20_02",
+      "group": "keeper",
+      "gate": "20-02 컨베이어 거리",
+      "title": "컨베이어벌레 벨트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-02 컨베이어 거리 「컨베이어벌레 벨트(벨트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_02.png",
+      "keeper": {
+        "name": "컨베이어벌레 벨트",
+        "short": "벨트",
+        "place": "컨베이어 거리",
+        "img": "keeper_20_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.0,
+      "bytes": 88014,
+      "sha256": "db5deb850711330bcb7192ba040108ac1ab52401011a4f651a0a970db6a81bf1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 69.4,
+        "opaque_pct": 27.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          88,
+          156,
+          949,
+          871
+        ],
+        "placed": [
+          46,
+          103,
+          676,
+          561
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          13.4,
+          13.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        13.4,
+        13.5
+      ]
+    },
+    {
+      "file": "keeper_20_03.webp",
+      "key": "keeper_20_03",
+      "group": "keeper",
+      "gate": "20-03 배터리 충전탑",
+      "title": "충전뱀 볼트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-03 배터리 충전탑 「충전뱀 볼트(볼트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_03.png",
+      "keeper": {
+        "name": "충전뱀 볼트",
+        "short": "볼트",
+        "place": "배터리 충전탑",
+        "img": "keeper_20_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89818,
+      "sha256": "57792008193d60d87b84d1bbc4993b04aace9e0ac029ef3751cad3e51b8180b1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.8,
+        "opaque_pct": 35.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 62,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          123,
+          906,
+          909
+        ],
+        "placed": [
+          47,
+          46,
+          674,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.1,
+          6.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.1,
+        6.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_04.webp",
+      "key": "keeper_20_04",
+      "group": "keeper",
+      "gate": "20-04 자동화 물류 창고",
+      "title": "지게차봇 포크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-04 자동화 물류 창고 「지게차봇 포크(포크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_04.png",
+      "keeper": {
+        "name": "지게차봇 포크",
+        "short": "포크",
+        "place": "자동화 물류 창고",
+        "img": "keeper_20_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88896,
+      "sha256": "995d1f0f5954452e3099106fffd9d520a9cd173aa741b142a31a339b655dbf43",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.2,
+        "opaque_pct": 38.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          85,
+          129,
+          946,
+          921
+        ],
+        "placed": [
+          46,
+          73,
+          676,
+          622
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.5,
+          9.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.5,
+        9.5
+      ]
+    },
+    {
+      "file": "keeper_20_05.webp",
+      "key": "keeper_20_05",
+      "group": "keeper",
+      "gate": "20-05 회로 설계실",
+      "title": "회로사마귀 칩",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-05 회로 설계실 「회로사마귀 칩(칩)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_05.png",
+      "keeper": {
+        "name": "회로사마귀 칩",
+        "short": "칩",
+        "place": "회로 설계실",
+        "img": "keeper_20_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.2,
+      "bytes": 88292,
+      "sha256": "6ea78e3713dea10579500bf3491e09fb683932d9da9a4d83ed13a091b8e8d700",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.4,
+        "opaque_pct": 23.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          148,
+          79,
+          891,
+          952
+        ],
+        "placed": [
+          96,
+          46,
+          575,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.5,
+          12.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.5,
+        12.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_06.webp",
+      "key": "keeper_20_06",
+      "group": "keeper",
+      "gate": "20-06 드론 비행 구역",
+      "title": "드론대장 스웜",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-06 드론 비행 구역 「드론대장 스웜(스웜)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_06.png",
+      "keeper": {
+        "name": "드론대장 스웜",
+        "short": "스웜",
+        "place": "드론 비행 구역",
+        "img": "keeper_20_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89920,
+      "sha256": "83f83408af83b32165db97d2f287cabcfc28418c4405b6bf7951762d6a882038",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.6,
+        "opaque_pct": 28.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 32,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          96,
+          100,
+          931,
+          917
+        ],
+        "placed": [
+          46,
+          53,
+          676,
+          661
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.9,
+          7.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.9,
+        7.0
+      ]
+    },
+    {
+      "file": "keeper_20_07.webp",
+      "key": "keeper_20_07",
+      "group": "keeper",
+      "gate": "20-07 AI 시험 경기장",
+      "title": "구형시험봇 롤",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-07 AI 시험 경기장 「구형시험봇 롤(롤)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_07.png",
+      "keeper": {
+        "name": "구형시험봇 롤",
+        "short": "롤",
+        "place": "AI 시험 경기장",
+        "img": "keeper_20_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89948,
+      "sha256": "24aa724db01b34fa1aef2e3b7ed0058c5152a661f9704f883601c074a48987f7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.8,
+        "opaque_pct": 30.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          138,
+          75,
+          884,
+          950
+        ],
+        "placed": [
+          96,
+          46,
+          576,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.5,
+          12.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.5,
+        12.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_08.webp",
+      "key": "keeper_20_08",
+      "group": "keeper",
+      "gate": "20-08 중앙 제어탑",
+      "title": "안테나기중기 크레인",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-08 중앙 제어탑 「안테나기중기 크레인(크레인)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_08.png",
+      "keeper": {
+        "name": "안테나기중기 크레인",
+        "short": "크레인",
+        "place": "중앙 제어탑",
+        "img": "keeper_20_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89930,
+      "sha256": "681c536c6cf8bc5911858063f5f17498e5274e384c7ebcdfc8adb9925f294766",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.0,
+        "opaque_pct": 26.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 52,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          134,
+          98,
+          902,
+          936
+        ],
+        "placed": [
+          74,
+          46,
+          619,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.6,
+          9.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.6,
+        9.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_09.webp",
+      "key": "keeper_20_09",
+      "group": "keeper",
+      "gate": "20-09 로봇 정비 휴게실",
+      "title": "정비봇 픽스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-09 로봇 정비 휴게실 「정비봇 픽스(픽스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_09.png",
+      "keeper": {
+        "name": "정비봇 픽스",
+        "short": "픽스",
+        "place": "로봇 정비 휴게실",
+        "img": "keeper_20_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.4,
+      "bytes": 88438,
+      "sha256": "53a74b18a4972bf8a19d3203d936cfe3b3bd6428b502d4ad7c6d6a2bab67e2b4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.6,
+        "opaque_pct": 32.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 75,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          107,
+          72,
+          897,
+          953
+        ],
+        "placed": [
+          81,
+          46,
+          606,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.5,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.5,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_20_10.webp",
+      "key": "keeper_20_10",
+      "group": "keeper",
+      "gate": "20-10 미래 로봇 중앙 코어",
+      "title": "중앙코어 노드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 20-10 미래 로봇 중앙 코어 「중앙코어 노드(노드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme22_img/src/keeper_20_10.png",
+      "keeper": {
+        "name": "중앙코어 노드",
+        "short": "노드",
+        "place": "미래 로봇 중앙 코어",
+        "img": "keeper_20_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89418,
+      "sha256": "747773b1d91d4a19b4cd854dc539e85ab6b64544b8c95c46acb35c7fdc0ac1d3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.7,
+        "opaque_pct": 32.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          124,
+          190,
+          893,
+          867
+        ],
+        "placed": [
+          46,
+          86,
+          676,
+          595
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          11.2,
+          11.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        11.2,
+        11.3
+      ]
+    },
+    {
+      "file": "souv_20_01.webp",
+      "key": "souv_20_01",
+      "group": "souv",
+      "gate": "20-01",
+      "title": "세 팔 로봇 인형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-01 「세 팔 로봇 인형」 (adv_20_01_three_arm_robot_doll) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_01.png",
+      "item_id": "adv_20_01_three_arm_robot_doll",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33160,
+      "sha256": "c22eaef93cbe2c161873d70d6a195dd8b1469f6035c8fa9cb8a2fe69e7416d7b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_02.webp",
+      "key": "souv_20_02",
+      "group": "souv",
+      "gate": "20-02",
+      "title": "무지개 구슬 레일",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-02 「무지개 구슬 레일」 (adv_20_02_rainbow_marble_rail) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_02.png",
+      "item_id": "adv_20_02_rainbow_marble_rail",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33540,
+      "sha256": "80fe17d55566aae5089a678f8983fb7a84d75cd5a184039f97013f73ad9a2cf3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 97,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_03.webp",
+      "key": "souv_20_03",
+      "group": "souv",
+      "gate": "20-03",
+      "title": "번개 헤드폰",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-03 「번개 헤드폰」 (adv_20_03_lightning_headphones) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_03.png",
+      "item_id": "adv_20_03_lightning_headphones",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33640,
+      "sha256": "fb18f0d2f2b233a38797b210341ea292ccaab77d9698ad3216ea2dd4716bd81a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_04.webp",
+      "key": "souv_20_04",
+      "group": "souv",
+      "gate": "20-04",
+      "title": "상자 성 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-04 「상자 성 모형」 (adv_20_04_box_castle_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_04.png",
+      "item_id": "adv_20_04_box_castle_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33214,
+      "sha256": "f03a1629ad86ee4b6e489c563cb557af5176ef3cd77ead0816597be4072f464c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.2,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_05.webp",
+      "key": "souv_20_05",
+      "group": "souv",
+      "gate": "20-05",
+      "title": "웃는 회로 액자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-05 「웃는 회로 액자」 (adv_20_05_smiling_circuit_frame) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_05.png",
+      "item_id": "adv_20_05_smiling_circuit_frame",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.6,
+      "bytes": 34404,
+      "sha256": "3f6b32ab6dfae090c8d06d9dcfa4786dc0241fa4cfb795e145446853090f0c1b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.7,
+        "opaque_pct": 65.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          39,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          11,
+          236,
+          234
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          4.3,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        4.3,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_06.webp",
+      "key": "souv_20_06",
+      "group": "souv",
+      "gate": "20-06",
+      "title": "하트 비행 리본",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-06 「하트 비행 리본」 (adv_20_06_heart_flight_ribbon) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_06.png",
+      "item_id": "adv_20_06_heart_flight_ribbon",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33420,
+      "sha256": "cfa09cb7a60471e40629a11350f0bd1f16852b9f70a39a4eaa9bd41c521de181",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_07.webp",
+      "key": "souv_20_07",
+      "group": "souv",
+      "gate": "20-07",
+      "title": "나란히 금메달",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-07 「나란히 금메달」 (adv_20_07_twin_gold_medals) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_07.png",
+      "item_id": "adv_20_07_twin_gold_medals",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.2,
+      "bytes": 33018,
+      "sha256": "33a16f6e3b4f03c67e4e08f5eedb2dab0beb50470b9467fa26f6f18d102354ae",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_08.webp",
+      "key": "souv_20_08",
+      "group": "souv",
+      "gate": "20-08",
+      "title": "보라 신호등",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-08 「보라 신호등」 (adv_20_08_purple_signal_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_08.png",
+      "item_id": "adv_20_08_purple_signal_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.1,
+      "bytes": 31832,
+      "sha256": "1aaefde8fb1bdf3421ec59578657fa66dcd9a957483ccf6b7932c1915768ce5f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_09.webp",
+      "key": "souv_20_09",
+      "group": "souv",
+      "gate": "20-09",
+      "title": "웃음 톱니바퀴",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-09 「웃음 톱니바퀴」 (adv_20_09_smile_gear) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_09.png",
+      "item_id": "adv_20_09_smile_gear",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33594,
+      "sha256": "c30435535dada746991f0e372e264e1b8e7673a7aee7bfa44a440bed71d3c487",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_20_10.webp",
+      "key": "souv_20_10",
+      "group": "souv",
+      "gate": "20-10",
+      "title": "첫 휴식 시계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 20-10 「첫 휴식 시계」 (adv_20_10_first_rest_clock) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme22_img/src/souv_20_10.png",
+      "item_id": "adv_20_10_first_rest_clock",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33420,
+      "sha256": "37422bb55a52648fbd9156fc522e8f10232cc3336e3f3557073338996e26a767",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_20_10.webp",
+      "key": "climax_20_10",
+      "group": "climax",
+      "gate": "20-10",
+      "title": "「로봇들의 첫 쉬는 시간」 — 미래 로봇 중앙 코어 원형 홀·첫 휴식 시계 3시·도시 전체 로봇 놀이공원 변신·불꽃·열 친구 축제·톱니의 별 성좌·은퇴 운전 로봇의 0번 버스 알림",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "20-10 클라이맥스 — 미래 로봇 중앙 코어 원형 홀·첫 휴식 시계 3시·로봇 놀이공원 변신·은퇴 운전 로봇의 0번 버스 알림(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme22_img/src/climax_20_10.png",
+      "world_key": "arc5_key_first_rest_clock",
+      "world_key_name": "첫 휴식 시계 (대륙 열쇠 18)",
+      "constellation": "constellation_05_gear",
+      "constellation_on_clear": null,
+      "next_slot": "23",
+      "next_theme": "07 사이버 미래 《도시에서 사라진 0번 버스》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 378.2,
+      "bytes": 387304,
+      "sha256": "3fa0861df64af18bec65b3d9bf3838b1a20ade596080a5445a0f0b492b08608e",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 90,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

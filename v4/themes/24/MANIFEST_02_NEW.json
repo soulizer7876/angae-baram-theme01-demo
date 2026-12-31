@@ -1,0 +1,1575 @@
+{
+  "theme": "안개바람 제5성좌 〈톱니의 별〉 슬롯 24 · 02 우주 탐험 《두 번째 달이 부화한다》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — 영구 화풍 앵커 themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) + 자체 배경 bg_24_space_2027(클라이맥스 참조) — 직전 성좌(20·19) 참조 0",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/24/img/",
+  "source_dir": "work/beta_adventure_theme24_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_02_01.webp ~ keeper_02_10.webp (theme24.js gates[n].keeper.img)",
+    "souvenir": "souv_02_01.webp ~ souv_02_10.webp (theme24.js gates[n].souvenir.img)",
+    "climax": "climax_02_10.webp (02-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_24_space_2027 수채화 배경)·isle_*.webp(관문 표식 10장, space_2027/unit_01..10.png 컷아웃 재사용)·bg_mapshop(슬롯 24는 거점 의뢰소 없음)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        400
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1561.5,
+  "files": [
+    {
+      "file": "keeper_02_01.webp",
+      "key": "keeper_02_01",
+      "group": "keeper",
+      "gate": "02-01 달 기지",
+      "title": "월면 채굴게 코르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-01 달 기지 「월면 채굴게 코르(코르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_01.png",
+      "keeper": {
+        "name": "월면 채굴게 코르",
+        "short": "코르",
+        "place": "달 기지",
+        "img": "keeper_02_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89508,
+      "sha256": "5f151c19cab5889758b2fbd89ec7cfa150ac5e914f338ba0e6c66fb230e93d81",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 39.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          98,
+          94,
+          921,
+          941
+        ],
+        "placed": [
+          55,
+          46,
+          657,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.2,
+          7.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.2,
+        7.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_02.webp",
+      "key": "keeper_02_02",
+      "group": "keeper",
+      "gate": "02-02 소행성 벨트",
+      "title": "암석 정찰기 피코",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-02 소행성 벨트 「암석 정찰기 피코(피코)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_02.png",
+      "keeper": {
+        "name": "암석 정찰기 피코",
+        "short": "피코",
+        "place": "소행성 벨트",
+        "img": "keeper_02_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89400,
+      "sha256": "dda45d511f63f56032a43cd272a7de99d2d5d220cdc1ee9a2874bbfb7576ebe2",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.9,
+        "opaque_pct": 33.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          100,
+          917,
+          907
+        ],
+        "placed": [
+          51,
+          46,
+          666,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.6,
+          6.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.6,
+        6.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_03.webp",
+      "key": "keeper_02_03",
+      "group": "keeper",
+      "gate": "02-03 화성 전초기지",
+      "title": "화성여우 루비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-03 화성 전초기지 「화성여우 루비(루비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_03.png",
+      "keeper": {
+        "name": "화성여우 루비",
+        "short": "루비",
+        "place": "화성 전초기지",
+        "img": "keeper_02_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88422,
+      "sha256": "3c7f47c70959bb31d4313ae7ffdbbea7715be15aaebf55e8495f2f4051b264f5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.2,
+        "opaque_pct": 33.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          161,
+          83,
+          872,
+          956
+        ],
+        "placed": [
+          109,
+          46,
+          550,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.2,
+          14.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.2,
+        14.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_04.webp",
+      "key": "keeper_02_04",
+      "group": "keeper",
+      "gate": "02-04 얼음 위성",
+      "title": "빙월 감시자 니브",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-04 얼음 위성 「빙월 감시자 니브(니브)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_04.png",
+      "keeper": {
+        "name": "빙월 감시자 니브",
+        "short": "니브",
+        "place": "얼음 위성",
+        "img": "keeper_02_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89682,
+      "sha256": "65fbca0cfb2ca3fc81370deac0b5c5ba1bd1adeeeb46e442a73837c49a61d3f0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 55.2,
+        "opaque_pct": 35.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 65,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          146,
+          147,
+          922,
+          939
+        ],
+        "placed": [
+          53,
+          46,
+          662,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.9,
+          6.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.9,
+        6.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_05.webp",
+      "key": "keeper_02_05",
+      "group": "keeper",
+      "gate": "02-05 성운 관측소",
+      "title": "성운 망원충 아스트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-05 성운 관측소 「성운 망원충 아스트(아스트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_05.png",
+      "keeper": {
+        "name": "성운 망원충 아스트",
+        "short": "아스트",
+        "place": "성운 관측소",
+        "img": "keeper_02_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89920,
+      "sha256": "0df7867cdd86291305fba19f2cca54b52746d5c93e4fc48502eb93d019a14237",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 50.0,
+        "opaque_pct": 45.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          105,
+          104,
+          917,
+          924
+        ],
+        "placed": [
+          49,
+          46,
+          669,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.4,
+          6.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.4,
+        6.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_06.webp",
+      "key": "keeper_02_06",
+      "group": "keeper",
+      "gate": "02-06 외계 정거장",
+      "title": "외계 해파리 이오",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-06 외계 정거장 「외계 해파리 이오(이오)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_06.png",
+      "keeper": {
+        "name": "외계 해파리 이오",
+        "short": "이오",
+        "place": "외계 정거장",
+        "img": "keeper_02_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.2,
+      "bytes": 87242,
+      "sha256": "20f2404cf97967cf23e6b89881d06a72d2bb5baa4b2354c89e14646b512f80b0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.7,
+        "opaque_pct": 33.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          90,
+          101,
+          881,
+          933
+        ],
+        "placed": [
+          62,
+          46,
+          643,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.1,
+          8.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.1,
+        8.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_07.webp",
+      "key": "keeper_02_07",
+      "group": "keeper",
+      "gate": "02-07 블랙홀 항로",
+      "title": "암흑항로 나방 베일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-07 블랙홀 항로 「암흑항로 나방 베일(베일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_07.png",
+      "keeper": {
+        "name": "암흑항로 나방 베일",
+        "short": "베일",
+        "place": "블랙홀 항로",
+        "img": "keeper_02_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89882,
+      "sha256": "571ae12d0a248880c95d280a9f661cb2251d4d4f3b1b3a859f2aa18772dc5edb",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 35.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          73,
+          133,
+          951,
+          896
+        ],
+        "placed": [
+          46,
+          90,
+          676,
+          587
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          11.7,
+          11.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        11.7,
+        11.8
+      ]
+    },
+    {
+      "file": "keeper_02_08.webp",
+      "key": "keeper_02_08",
+      "group": "keeper",
+      "gate": "02-08 은하 중심",
+      "title": "은하 가오리 세라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-08 은하 중심 「은하 가오리 세라(세라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_08.png",
+      "keeper": {
+        "name": "은하 가오리 세라",
+        "short": "세라",
+        "place": "은하 중심",
+        "img": "keeper_02_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89362,
+      "sha256": "67d8169048f5df72d539af556bb9208adb851e78173cf791eccb80cc368644c1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.7,
+        "opaque_pct": 21.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          90,
+          71,
+          951,
+          956
+        ],
+        "placed": [
+          55,
+          46,
+          658,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.2,
+          7.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.2,
+        7.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_09.webp",
+      "key": "keeper_02_09",
+      "group": "keeper",
+      "gate": "02-09 우주선 정비 도크",
+      "title": "추진기 수리공 볼트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-09 우주선 정비 도크 「추진기 수리공 볼트(볼트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_09.png",
+      "keeper": {
+        "name": "추진기 수리공 볼트",
+        "short": "볼트",
+        "place": "우주선 정비 도크",
+        "img": "keeper_02_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89788,
+      "sha256": "a26eaa5a2b4e2cf21cc0484f60a1a08c5a7c026f525078aa6552a02d24713b80",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.3,
+        "opaque_pct": 34.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 65,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          139,
+          96,
+          887,
+          961
+        ],
+        "placed": [
+          92,
+          46,
+          584,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.0,
+          12.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.0,
+        12.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_02_10.webp",
+      "key": "keeper_02_10",
+      "group": "keeper",
+      "gate": "02-10 본향 행성",
+      "title": "행성뱀 오르비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 02-10 본향 행성 「행성뱀 오르비(오르비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme24_img/src/keeper_02_10.png",
+      "keeper": {
+        "name": "행성뱀 오르비",
+        "short": "오르비",
+        "place": "본향 행성",
+        "img": "keeper_02_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.2,
+      "bytes": 87242,
+      "sha256": "4100d6e53ba6f21ca2e13401b64a0606b60e0cfc5043f6a46fbdba510143a703",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.1,
+        "opaque_pct": 31.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          172,
+          134,
+          917,
+          905
+        ],
+        "placed": [
+          57,
+          46,
+          653,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.4,
+          7.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.4,
+        7.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_02_01.webp",
+      "key": "souv_02_01",
+      "group": "souv",
+      "gate": "02-01",
+      "title": "토끼 발자국 월석",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-01 「토끼 발자국 월석」 (adv_02_01_rabbit_moonstone) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_01.png",
+      "item_id": "adv_02_01_rabbit_moonstone",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.3,
+      "bytes": 32044,
+      "sha256": "9410d93272b221cd6d2e765d94f3690182628b19c2a5e192b7b3919a5ee81b04",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_02.webp",
+      "key": "souv_02_02",
+      "group": "souv",
+      "gate": "02-02",
+      "title": "궤도 구슬 팔찌",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-02 「궤도 구슬 팔찌」 (adv_02_02_orbit_bead_bracelet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_02.png",
+      "item_id": "adv_02_02_orbit_bead_bracelet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32428,
+      "sha256": "c3b39071635e69d9d85be2bd394b5b991a718c2672fe53e18403bdc0604b3aae",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_03.webp",
+      "key": "souv_02_03",
+      "group": "souv",
+      "gate": "02-03",
+      "title": "붉은 초승달 병",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-03 「붉은 초승달 병」 (adv_02_03_red_crescent_bottle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_03.png",
+      "item_id": "adv_02_03_red_crescent_bottle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.2,
+      "bytes": 31948,
+      "sha256": "85686abaeb7e287d415592083ca8fce84dd6c5e983cef9bc8f2d9aa17383ec80",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_04.webp",
+      "key": "souv_02_04",
+      "group": "souv",
+      "gate": "02-04",
+      "title": "메아리 얼음 결정",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-04 「메아리 얼음 결정」 (adv_02_04_echo_ice_crystal) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_04.png",
+      "item_id": "adv_02_04_echo_ice_crystal",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.6,
+      "bytes": 31356,
+      "sha256": "13351d764eaec48cca0fe3c3797cd047234dd91f92b38857513e76fdff774064",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_05.webp",
+      "key": "souv_02_05",
+      "group": "souv",
+      "gate": "02-05",
+      "title": "성운 솜털 베개",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-05 「성운 솜털 베개」 (adv_02_05_nebula_fluff_pillow) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_05.png",
+      "item_id": "adv_02_05_nebula_fluff_pillow",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.1,
+      "bytes": 31844,
+      "sha256": "7d622e255f35fcb0097d38ee66e9248e7a73d70d9bd20cf8ed68969fb845951a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_06.webp",
+      "key": "souv_02_06",
+      "group": "souv",
+      "gate": "02-06",
+      "title": "우주 통역 귀걸이",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-06 「우주 통역 귀걸이」 (adv_02_06_space_translator_earring) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_06.png",
+      "item_id": "adv_02_06_space_translator_earring",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.7,
+      "bytes": 31464,
+      "sha256": "3b5cdf469c0539f35f2b4e4fa677b0456edaf109df6b47484d9ed87856348242",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_07.webp",
+      "key": "souv_02_07",
+      "group": "souv",
+      "gate": "02-07",
+      "title": "검은빛 항로 나침반",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-07 「검은빛 항로 나침반」 (adv_02_07_dark_lane_compass) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_07.png",
+      "item_id": "adv_02_07_dark_lane_compass",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33566,
+      "sha256": "5e1f9ebfeca8442dcdd3fbd11e936c5bbd102a284dcaaeb279c58e7fd2caa8ee",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_08.webp",
+      "key": "souv_02_08",
+      "group": "souv",
+      "gate": "02-08",
+      "title": "은하수 조명",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-08 「은하수 조명」 (adv_02_08_galaxy_light) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_08.png",
+      "item_id": "adv_02_08_galaxy_light",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32862,
+      "sha256": "849b8bcaf2f787824e25ebe2535a6dbab090b974fb501c220fa245ad9cc66d1b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_09.webp",
+      "key": "souv_02_09",
+      "group": "souv",
+      "gate": "02-09",
+      "title": "초소형 로켓 부츠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-09 「초소형 로켓 부츠」 (adv_02_09_micro_rocket_boots) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_09.png",
+      "item_id": "adv_02_09_micro_rocket_boots",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33620,
+      "sha256": "09c6a406a0df75e71777e8926b30163f31949078219d82a850ac942154ced1ce",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_02_10.webp",
+      "key": "souv_02_10",
+      "group": "souv",
+      "gate": "02-10",
+      "title": "별고래 귀환 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 02-10 「별고래 귀환 깃발」 (adv_02_10_starwhale_return_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme24_img/src/souv_02_10.png",
+      "item_id": "adv_02_10_starwhale_return_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.5,
+      "bytes": 32284,
+      "sha256": "ac753b93e2a83f64d82027f6d3d589c56438fcd283089659bb4b4de3cf297acb",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_02_10.webp",
+      "key": "climax_02_10",
+      "group": "climax",
+      "gate": "02-10",
+      "title": "「두 번째 달이 부화한다」 — 본향 행성 옥상 정원·은빛 지느러미 어미 별고래 강림·껍데기가 갈라져 은빛 날개 아기 별고래 부화·'반가워' 감동 상봉·행성뱀 오르비·열 문지기·구름 너머 천공 왕국 하늘 고래 정원 초대·톱니의 별 성좌",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        400
+      ],
+      "use": "02-10 클라이맥스 — 본향 행성 옥상 정원·어미 별고래 강림·아기 별고래 부화·감동 상봉·천공 왕국 초대·톱니의 별 성좌(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme24_img/src/climax_02_10.png",
+      "world_key": "arc5_key_starwhale_fluff",
+      "world_key_name": "아기 별고래의 솜털 (대륙 열쇠 20)",
+      "constellation": "constellation_05_gear",
+      "constellation_on_clear": null,
+      "next_slot": "25",
+      "next_theme": "32 천공 왕국 《거꾸로 내리는 비와 그 방의 창문》",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 376.1,
+      "bytes": 385116,
+      "sha256": "7a45be5878d5b00b0624fcc48a92a4574e0db7975a777bf678167635f442e875",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 91,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
