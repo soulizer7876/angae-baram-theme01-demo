@@ -70,10 +70,16 @@
     return '<span class="v4-av-ring" aria-hidden="true"></span>' +
       '<img class="v4-av-img' + (a.pix ? ' pix' : '') + '" src="' + esc(a.img) + '" alt="" draggable="false"' + st + '>' +
       '<img class="v4-av-act" id="v4-av-act" alt="" aria-hidden="true" hidden draggable="false">' +
-      '<span class="v4-av-name">' + esc(a.name) + '</span>';
+      '<span class="v4-av-name" aria-label="' + esc(a.name) + ' 탐험가">' + esc(a.name) + '</span>';
   };
   function tryHostAvatar() {
     try {
+      var A = window.ANGAE || {};
+      /* 본체 어댑터 훅(있으면 최우선): ANGAE.adapter.heroAvatar(size) → { img, name, sizePx, fullBody } */
+      if (A.adapter && typeof A.adapter.heroAvatar === 'function') {
+        var ai = A.adapter.heroAvatar(96);
+        if (ai && ai.img) { V4.renderHeroAvatar(ai); return; }
+      }
       if (window.parent && window.parent !== window) {
         var p = window.parent, info = null;
         if (typeof p.towerAvatarInfo === 'function') info = p.towerAvatarInfo();
