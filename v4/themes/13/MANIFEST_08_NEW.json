@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제3성좌 〈모래시계의 별〉 슬롯 13 · 08 중세 기사 《결투장에 핀 데이지》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_13_medieval_knights(중세 왕성 수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/11 climax_06_10 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/13/img/",
+  "source_dir": "work/beta_adventure_theme13_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_08_01.webp ~ keeper_08_10.webp (theme13.js gates[n].keeper.img)",
+    "souvenir": "souv_08_01.webp ~ souv_08_10.webp (theme13.js gates[n].souvenir.img)",
+    "climax": "climax_08_10.webp (08-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_13_medieval_knights)·isle_*.webp(관문 표식 10장, t10 게이트웨이 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1444.7,
+  "files": [
+    {
+      "file": "keeper_08_01.webp",
+      "key": "keeper_08_01",
+      "group": "keeper",
+      "gate": "08-01 기사 마을 입구",
+      "title": "마을 전령 로언",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-01 기사 마을 입구 「마을 전령 로언(로언)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_01.png",
+      "keeper": {
+        "name": "마을 전령 로언",
+        "short": "로언",
+        "place": "기사 마을 입구",
+        "img": "keeper_08_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89246,
+      "sha256": "20b3a319d5747137ca7f0283dfa0778876af601732780e3651c0b33d5b56bd65",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 72.4,
+        "opaque_pct": 25.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          184,
+          70,
+          837,
+          981
+        ],
+        "placed": [
+          142,
+          46,
+          484,
+          676
+        ],
+        "margin_lrtb_pct": [
+          18.5,
+          18.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        18.5,
+        18.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_02.webp",
+      "key": "keeper_08_02",
+      "group": "keeper",
+      "gate": "08-02 목검 훈련장",
+      "title": "과녁멧돼지 버치",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-02 목검 훈련장 「과녁멧돼지 버치(버치)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_02.png",
+      "keeper": {
+        "name": "과녁멧돼지 버치",
+        "short": "버치",
+        "place": "목검 훈련장",
+        "img": "keeper_08_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89704,
+      "sha256": "33cdd700072d628f1adaaec71429150988a98d735e42ee1cd8f4d6ddcde2e203",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.1,
+        "opaque_pct": 35.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          85,
+          150,
+          938,
+          946
+        ],
+        "placed": [
+          46,
+          68,
+          676,
+          631
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.9,
+          9.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.9,
+        9.0
+      ]
+    },
+    {
+      "file": "keeper_08_03.webp",
+      "key": "keeper_08_03",
+      "group": "keeper",
+      "gate": "08-03 대장장이 골목",
+      "title": "대장장이 브람",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-03 대장장이 골목 「대장장이 브람(브람)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_03.png",
+      "keeper": {
+        "name": "대장장이 브람",
+        "short": "브람",
+        "place": "대장장이 골목",
+        "img": "keeper_08_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.7,
+      "bytes": 86768,
+      "sha256": "f541477eb1e552fe2e336aa374088cfaaf867966c4bdfededfd9dc0b1e57c011",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.4,
+        "opaque_pct": 39.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          150,
+          68,
+          881,
+          970
+        ],
+        "placed": [
+          110,
+          46,
+          548,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.3,
+          14.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.3,
+        14.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_04.webp",
+      "key": "keeper_08_04",
+      "group": "keeper",
+      "gate": "08-04 속삭이는 숲길",
+      "title": "숲사슴 실반",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-04 속삭이는 숲길 「숲사슴 실반(실반)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_04.png",
+      "keeper": {
+        "name": "숲사슴 실반",
+        "short": "실반",
+        "place": "속삭이는 숲길",
+        "img": "keeper_08_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89446,
+      "sha256": "c71e435f3f8b92e6585d5faa31a646422df04a32a074a8d4e00e5e10986541d5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 74.4,
+        "opaque_pct": 21.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          163,
+          69,
+          851,
+          956
+        ],
+        "placed": [
+          122,
+          46,
+          524,
+          676
+        ],
+        "margin_lrtb_pct": [
+          15.9,
+          15.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        15.9,
+        15.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_05.webp",
+      "key": "keeper_08_05",
+      "group": "keeper",
+      "gate": "08-05 돌다리 성문",
+      "title": "도개거북 토르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-05 돌다리 성문 「도개거북 토르(토르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_05.png",
+      "keeper": {
+        "name": "도개거북 토르",
+        "short": "토르",
+        "place": "돌다리 성문",
+        "img": "keeper_08_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.9,
+      "bytes": 89998,
+      "sha256": "8e0731ac37b0ae44dddf680b53ac8f619d2d07b605ffeb33ff7a24838d66e728",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 52.7,
+        "opaque_pct": 44.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          56,
+          80,
+          967,
+          970
+        ],
+        "placed": [
+          50,
+          57,
+          668,
+          653
+        ],
+        "margin_lrtb_pct": [
+          6.5,
+          6.5,
+          7.4,
+          7.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.5,
+        6.5,
+        7.4,
+        7.6
+      ]
+    },
+    {
+      "file": "keeper_08_06.webp",
+      "key": "keeper_08_06",
+      "group": "keeper",
+      "gate": "08-06 왕실 도서관",
+      "title": "왕실부엉이 오스윈",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-06 왕실 도서관 「왕실부엉이 오스윈(오스윈)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_06.png",
+      "keeper": {
+        "name": "왕실부엉이 오스윈",
+        "short": "오스윈",
+        "place": "왕실 도서관",
+        "img": "keeper_08_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.8,
+      "bytes": 87846,
+      "sha256": "a2946938d835c7f68f72e52cbae70142dd4053ada91c9b7582ce81ebbdbecdb5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.0,
+        "opaque_pct": 35.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          108,
+          73,
+          864,
+          962
+        ],
+        "placed": [
+          103,
+          54,
+          562,
+          660
+        ],
+        "margin_lrtb_pct": [
+          13.4,
+          13.4,
+          7.0,
+          7.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.4,
+        13.4,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "file": "keeper_08_07.webp",
+      "key": "keeper_08_07",
+      "group": "keeper",
+      "gate": "08-07 안개 낀 망루",
+      "title": "망루까마귀 코르빈",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-07 안개 낀 망루 「망루까마귀 코르빈(코르빈)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_07.png",
+      "keeper": {
+        "name": "망루까마귀 코르빈",
+        "short": "코르빈",
+        "place": "안개 낀 망루",
+        "img": "keeper_08_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89496,
+      "sha256": "05f7a863825e562433448518cda5fdb186e1bb44bba9318874cec121f4290b1c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.9,
+        "opaque_pct": 33.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 71,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          91,
+          107,
+          892,
+          980
+        ],
+        "placed": [
+          74,
+          46,
+          620,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.6,
+          9.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.6,
+        9.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_08.webp",
+      "key": "keeper_08_08",
+      "group": "keeper",
+      "gate": "08-08 기사단 원탁의 방",
+      "title": "원탁기사 엘릭",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-08 기사단 원탁의 방 「원탁기사 엘릭(엘릭)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_08.png",
+      "keeper": {
+        "name": "원탁기사 엘릭",
+        "short": "엘릭",
+        "place": "기사단 원탁의 방",
+        "img": "keeper_08_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89038,
+      "sha256": "479875668c8ca947c2e2d55f187fe1807351f9de4d40f3678506e370fe3159b5",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.0,
+        "opaque_pct": 34.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          109,
+          74,
+          915,
+          973
+        ],
+        "placed": [
+          81,
+          46,
+          606,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.5,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.5,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_09.webp",
+      "key": "keeper_08_09",
+      "group": "keeper",
+      "gate": "08-09 여관 벽난로",
+      "title": "벽난로개 해스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-09 여관 벽난로 「벽난로개 해스(해스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_09.png",
+      "keeper": {
+        "name": "벽난로개 해스",
+        "short": "해스",
+        "place": "여관 벽난로",
+        "img": "keeper_08_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 88946,
+      "sha256": "159c31137620ade54b4fcb37e2ef0cff9a5aadcd14c3c53bff56ab4df19e9a39",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.2,
+        "opaque_pct": 29.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          177,
+          80,
+          825,
+          982
+        ],
+        "placed": [
+          141,
+          46,
+          486,
+          676
+        ],
+        "margin_lrtb_pct": [
+          18.4,
+          18.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        18.4,
+        18.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_08_10.webp",
+      "key": "keeper_08_10",
+      "group": "keeper",
+      "gate": "08-10 백은의 왕성",
+      "title": "은관사자 아르만",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 08-10 백은의 왕성 「은관사자 아르만(아르만)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme13_img/src/keeper_08_10.png",
+      "keeper": {
+        "name": "은관사자 아르만",
+        "short": "아르만",
+        "place": "백은의 왕성",
+        "img": "keeper_08_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89372,
+      "sha256": "bbd20fac3028b2c0273edc7ec4bbceae5807ac502a61d511bd85980a804fcc9f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.8,
+        "opaque_pct": 33.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          148,
+          72,
+          958,
+          956
+        ],
+        "placed": [
+          67,
+          38,
+          633,
+          691
+        ],
+        "margin_lrtb_pct": [
+          8.7,
+          8.9,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.7,
+        8.9,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_08_01.webp",
+      "key": "souv_08_01",
+      "group": "souv",
+      "gate": "08-01",
+      "title": "꽃잎 성문 열쇠",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-01 「꽃잎 성문 열쇠」 (adv_08_01_petal_gate_key) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_01.png",
+      "item_id": "adv_08_01_petal_gate_key",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32808,
+      "sha256": "56b7c67aada0d7ea99493143b0c77b42af1dd22ea463045e1a977a5f1a053222",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_02.webp",
+      "key": "souv_08_02",
+      "group": "souv",
+      "gate": "08-02",
+      "title": "꼬마 교관 목검",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-02 「꼬마 교관 목검」 (adv_08_02_little_instructor_sword) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_02.png",
+      "item_id": "adv_08_02_little_instructor_sword",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32560,
+      "sha256": "e5dda6c021e874dc88361c55f16fc468c78733e58d9e587520d194cedf9f6d81",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_03.webp",
+      "key": "souv_08_03",
+      "group": "souv",
+      "gate": "08-03",
+      "title": "은빛 골무 투구",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-03 「은빛 골무 투구」 (adv_08_03_silver_thimble_helmet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_03.png",
+      "item_id": "adv_08_03_silver_thimble_helmet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.1,
+      "bytes": 31840,
+      "sha256": "09860b6d83059ba3e7485f58536a91c78e31c2fabeb4e222cd8e829ca0c7ce6e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_04.webp",
+      "key": "souv_08_04",
+      "group": "souv",
+      "gate": "08-04",
+      "title": "솔방울 응원 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-04 「솔방울 응원 깃발」 (adv_08_04_pinecone_cheer_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_04.png",
+      "item_id": "adv_08_04_pinecone_cheer_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33164,
+      "sha256": "4b963d94b16e46874af39d967a73533f75e1909fdc9a830b47cd5d5de8261688",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_05.webp",
+      "key": "souv_08_05",
+      "group": "souv",
+      "gate": "08-05",
+      "title": "돌다리 말발굽 부적",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-05 「돌다리 말발굽 부적」 (adv_08_05_stonebridge_horseshoe_charm) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_05.png",
+      "item_id": "adv_08_05_stonebridge_horseshoe_charm",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33052,
+      "sha256": "dd475d37731e77a6cb4d66c4c1d7c9b024e303979fcaf813d0214c089ad3502a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_06.webp",
+      "key": "souv_08_06",
+      "group": "souv",
+      "gate": "08-06",
+      "title": "초대 기사단 명부",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-06 「초대 기사단 명부」 (adv_08_06_first_knights_roster) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_06.png",
+      "item_id": "adv_08_06_first_knights_roster",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.6,
+      "bytes": 34446,
+      "sha256": "73ceb9365a57177c98e22d32d8e28e13579373b29a4f77c5daa15484c6eadf5a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_07.webp",
+      "key": "souv_08_07",
+      "group": "souv",
+      "gate": "08-07",
+      "title": "안개 망루 망원경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-07 「안개 망루 망원경」 (adv_08_07_mist_tower_telescope) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_07.png",
+      "item_id": "adv_08_07_mist_tower_telescope",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.4,
+      "bytes": 32160,
+      "sha256": "1bd29d675ca679b6ad7f22cb0b82a7746626a2325b621e6aec98d0615581b406",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_08.webp",
+      "key": "souv_08_08",
+      "group": "souv",
+      "gate": "08-08",
+      "title": "두 겹 원탁 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-08 「두 겹 원탁 모형」 (adv_08_08_double_roundtable_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_08.png",
+      "item_id": "adv_08_08_double_roundtable_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32822,
+      "sha256": "846a35ba5cbc2517fd7a3db4a6e8f92049e8041a2b5b3325147c27e56ac3bdab",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_09.webp",
+      "key": "souv_08_09",
+      "group": "souv",
+      "gate": "08-09",
+      "title": "치즈 수프 단지",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-09 「치즈 수프 단지」 (adv_08_09_cheese_soup_jar) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_09.png",
+      "item_id": "adv_08_09_cheese_soup_jar",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 33970,
+      "sha256": "01c80592eafeedd2fd8391927fb61d8d5ad3a21d58e4c68ee424368d2c6cba4a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          39,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_08_10.webp",
+      "key": "souv_08_10",
+      "group": "souv",
+      "gate": "08-10",
+      "title": "백은 데이지 나팔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 08-10 「백은 데이지 나팔」 (adv_08_10_silver_daisy_bugle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme13_img/src/souv_08_10.png",
+      "item_id": "adv_08_10_silver_daisy_bugle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33680,
+      "sha256": "3b51e71ab2178054a1021c171dbcceaf4a160b858d0f453dee42948af66d71eb",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_08_10.webp",
+      "key": "climax_08_10",
+      "group": "climax",
+      "gate": "08-10",
+      "title": "「결투장에 핀 데이지」 — 백은의 왕성 결투장·은관사자 아르만의 나팔·꽃잎 마차 열 대·골무 투구 생쥐 기사·데이지 꽃비·동쪽으로 날아가는 검은 까치와 편지",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "08-10 클라이맥스 — 백은의 왕성 결투장·은관사자 아르만의 나팔·꽃잎 마차 열 대·골무 투구 생쥐 기사·데이지 꽃비·동쪽으로 날아가는 검은 까치와 편지(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme13_img/src/climax_08_10.png",
+      "world_key": "arc3_key_silver_daisy_crest",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 253.0,
+      "bytes": 259038,
+      "sha256": "584115e3af2a81825c5989d9d3c25fccd8de6d62c4480e82f7c4cab7769eb2a1",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

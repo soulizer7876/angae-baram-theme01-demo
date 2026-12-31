@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제3성좌 〈모래시계의 별〉 슬롯 14 · 09 조선시대 《그림 밖으로 나온 까치》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_14_joseon_era(조선 한옥·병풍 수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/11 climax_06_10 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/14/img/",
+  "source_dir": "work/beta_adventure_theme14_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_09_01.webp ~ keeper_09_10.webp (theme14.js gates[n].keeper.img)",
+    "souvenir": "souv_09_01.webp ~ souv_09_10.webp (theme14.js gates[n].souvenir.img)",
+    "climax": "climax_09_10.webp (09-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_14_joseon_era)·isle_*.webp(관문 표식 10장, t10 게이트웨이 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1440.2,
+  "files": [
+    {
+      "file": "keeper_09_01.webp",
+      "key": "keeper_09_01",
+      "group": "keeper",
+      "gate": "09-01 고을 서당",
+      "title": "서당훈장 묵헌",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-01 고을 서당 「서당훈장 묵헌(묵헌)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_01.png",
+      "keeper": {
+        "name": "서당훈장 묵헌",
+        "short": "묵헌",
+        "place": "고을 서당",
+        "img": "keeper_09_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.7,
+      "bytes": 88732,
+      "sha256": "9890e92ea0b17eeac0e17782e3666d35edf99ac39ba4d245f36b26666b331d31",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.6,
+        "opaque_pct": 32.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          104,
+          61,
+          915,
+          965
+        ],
+        "placed": [
+          81,
+          46,
+          606,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.5,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.5,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_02.webp",
+      "key": "keeper_09_02",
+      "group": "keeper",
+      "gate": "09-02 향교 마당",
+      "title": "향교두루미 백송",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-02 향교 마당 「향교두루미 백송(백송)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_02.png",
+      "keeper": {
+        "name": "향교두루미 백송",
+        "short": "백송",
+        "place": "향교 마당",
+        "img": "keeper_09_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.8,
+      "bytes": 87906,
+      "sha256": "51154a3a6cbf65291860a1b98e5bb233aa7bcab4b88388bee74a9349ec6ff70d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 77.4,
+        "opaque_pct": 19.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          140,
+          52,
+          900,
+          988
+        ],
+        "placed": [
+          109,
+          46,
+          549,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.2,
+          14.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.2,
+        14.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_03.webp",
+      "key": "keeper_09_03",
+      "group": "keeper",
+      "gate": "09-03 시끌벅적 장터",
+      "title": "장터짐꾼 당나귀 봇짐",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-03 시끌벅적 장터 「장터짐꾼 당나귀 봇짐(봇짐)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_03.png",
+      "keeper": {
+        "name": "장터짐꾼 당나귀 봇짐",
+        "short": "봇짐",
+        "place": "시끌벅적 장터",
+        "img": "keeper_09_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89612,
+      "sha256": "bcbab821b25a250a1a10c3830374254337560d99f75b5e6282d46358a9f18ebf",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.4,
+        "opaque_pct": 35.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          80,
+          71,
+          940,
+          956
+        ],
+        "placed": [
+          55,
+          46,
+          657,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.2,
+          7.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.2,
+        7.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_04.webp",
+      "key": "keeper_09_04",
+      "group": "keeper",
+      "gate": "09-04 관아 앞뜰",
+      "title": "관아 사또 윤겸",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-04 관아 앞뜰 「관아 사또 윤겸(윤겸)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_04.png",
+      "keeper": {
+        "name": "관아 사또 윤겸",
+        "short": "윤겸",
+        "place": "관아 앞뜰",
+        "img": "keeper_09_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89650,
+      "sha256": "831f11882dc8bc6c2dda270b0d8b9ae867853d094f4153d85ba46bf9cbd8ff35",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 67.5,
+        "opaque_pct": 30.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 89,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          194,
+          69,
+          826,
+          960
+        ],
+        "placed": [
+          144,
+          46,
+          479,
+          676
+        ],
+        "margin_lrtb_pct": [
+          18.8,
+          18.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        18.8,
+        18.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_05.webp",
+      "key": "keeper_09_05",
+      "group": "keeper",
+      "gate": "09-05 나루터 길",
+      "title": "나루터 길 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-05 나루터 길 「나루터 길 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_05.png",
+      "keeper": {
+        "name": "나루터 길 안내자",
+        "short": "안내자",
+        "place": "나루터 길",
+        "img": "keeper_09_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89604,
+      "sha256": "625e09eeabea64637932cc16d4e49b0e697518fb88c7a4f52c5030424bcc3c40",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.4,
+        "opaque_pct": 35.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 64,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          121,
+          98,
+          900,
+          968
+        ],
+        "placed": [
+          85,
+          50,
+          598,
+          668
+        ],
+        "margin_lrtb_pct": [
+          11.1,
+          11.1,
+          6.5,
+          6.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        11.1,
+        11.1,
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "file": "keeper_09_06.webp",
+      "key": "keeper_09_06",
+      "group": "keeper",
+      "gate": "09-06 옛 한옥 골목",
+      "title": "기와정령 지붕이",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-06 옛 한옥 골목 「기와정령 지붕이(지붕이)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_06.png",
+      "keeper": {
+        "name": "기와정령 지붕이",
+        "short": "지붕이",
+        "place": "옛 한옥 골목",
+        "img": "keeper_09_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89714,
+      "sha256": "d342eee0557c325dfe0dfd4d8816bbb13874142c7e416cde5f3365c885987b4e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 55.6,
+        "opaque_pct": 41.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          107,
+          66,
+          884,
+          951
+        ],
+        "placed": [
+          94,
+          54,
+          580,
+          660
+        ],
+        "margin_lrtb_pct": [
+          12.2,
+          12.2,
+          7.0,
+          7.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.2,
+        12.2,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "file": "keeper_09_07.webp",
+      "key": "keeper_09_07",
+      "group": "keeper",
+      "gate": "09-07 성곽 전망대",
+      "title": "장승지기 돌쇠",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-07 성곽 전망대 「장승지기 돌쇠(돌쇠)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_07.png",
+      "keeper": {
+        "name": "장승지기 돌쇠",
+        "short": "돌쇠",
+        "place": "성곽 전망대",
+        "img": "keeper_09_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89696,
+      "sha256": "d14cca3f062d44cdb2c08c11290aea6915bb94b77aff0a440b3be9a896b50408",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.6,
+        "opaque_pct": 31.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          151,
+          62,
+          892,
+          967
+        ],
+        "placed": [
+          110,
+          50,
+          547,
+          668
+        ],
+        "margin_lrtb_pct": [
+          14.3,
+          14.5,
+          6.5,
+          6.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.3,
+        14.5,
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "file": "keeper_09_08.webp",
+      "key": "keeper_09_08",
+      "group": "keeper",
+      "gate": "09-08 궁궐 후원",
+      "title": "후원사슴 설록",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-08 궁궐 후원 「후원사슴 설록(설록)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_08.png",
+      "keeper": {
+        "name": "후원사슴 설록",
+        "short": "설록",
+        "place": "궁궐 후원",
+        "img": "keeper_09_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89700,
+      "sha256": "80800b7db029436251073976824b77732e97cc916d090a0925c0f2243c3103d9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 75.2,
+        "opaque_pct": 21.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          173,
+          70,
+          797,
+          957
+        ],
+        "placed": [
+          146,
+          46,
+          475,
+          676
+        ],
+        "margin_lrtb_pct": [
+          19.0,
+          19.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        19.0,
+        19.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_09.webp",
+      "key": "keeper_09_09",
+      "group": "keeper",
+      "gate": "09-09 찻집 누마루",
+      "title": "찻주전자 다온",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-09 찻집 누마루 「찻주전자 다온(다온)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_09.png",
+      "keeper": {
+        "name": "찻주전자 다온",
+        "short": "다온",
+        "place": "찻집 누마루",
+        "img": "keeper_09_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.0,
+      "bytes": 87090,
+      "sha256": "b63ecc4409dfd18d0593401566b77085f6ddf51627a02d67b9f438b61164392c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.9,
+        "opaque_pct": 39.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          79,
+          79,
+          926,
+          940
+        ],
+        "placed": [
+          51,
+          46,
+          665,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.6,
+          6.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.6,
+        6.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_09_10.webp",
+      "key": "keeper_09_10",
+      "group": "keeper",
+      "gate": "09-10 경회루 대연회장",
+      "title": "경회루 대연회장 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 09-10 경회루 대연회장 「경회루 대연회장 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme14_img/src/keeper_09_10.png",
+      "keeper": {
+        "name": "경회루 대연회장 안내자",
+        "short": "안내자",
+        "place": "경회루 대연회장",
+        "img": "keeper_09_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 88940,
+      "sha256": "641ce850fb46a7cef59e0f8c222b0284bcb86919127ab1e5948bfb4076f6dfd7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 70.2,
+        "opaque_pct": 27.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 90,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          189,
+          68,
+          851,
+          966
+        ],
+        "placed": [
+          129,
+          38,
+          510,
+          691
+        ],
+        "margin_lrtb_pct": [
+          16.8,
+          16.8,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        16.8,
+        16.8,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_09_01.webp",
+      "key": "souv_09_01",
+      "group": "souv",
+      "gate": "09-01",
+      "title": "날개 달린 벼루",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-01 「날개 달린 벼루」 (adv_09_01_winged_inkstone) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_01.png",
+      "item_id": "adv_09_01_winged_inkstone",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33560,
+      "sha256": "2cfe7aab98cae3170465f421f3c45fc92d5ef311af0ae3a58fcf3c36f4472775",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_02.webp",
+      "key": "souv_09_02",
+      "group": "souv",
+      "gate": "09-02",
+      "title": "은행잎 책갈피",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-02 「은행잎 책갈피」 (adv_09_02_ginkgo_bookmark) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_02.png",
+      "item_id": "adv_09_02_ginkgo_bookmark",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32800,
+      "sha256": "9b3d48141b9839d809359004eca7c37010e4a5a8cfda11b1b67109cd98708406",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_03.webp",
+      "key": "souv_09_03",
+      "group": "souv",
+      "gate": "09-03",
+      "title": "복주머니 엿가위",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-03 「복주머니 엿가위」 (adv_09_03_lucky_bag_candy_scissors) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_03.png",
+      "item_id": "adv_09_03_lucky_bag_candy_scissors",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.3,
+      "bytes": 34086,
+      "sha256": "602acec9ea82f3642e8940d6fed01ac0238cb515de7dbf5b0c1426ca298befc9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_04.webp",
+      "key": "souv_09_04",
+      "group": "souv",
+      "gate": "09-04",
+      "title": "까치 사또 모자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-04 「까치 사또 모자」 (adv_09_04_magpie_magistrate_hat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_04.png",
+      "item_id": "adv_09_04_magpie_magistrate_hat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32612,
+      "sha256": "9ccdb889859d59677f1094f608affe75ede0446ef1784fdb1ec60b72fb019fbc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          39,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_05.webp",
+      "key": "souv_09_05",
+      "group": "souv",
+      "gate": "09-05",
+      "title": "물결 무늬 노",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-05 「물결 무늬 노」 (adv_09_05_wave_pattern_oar) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_05.png",
+      "item_id": "adv_09_05_wave_pattern_oar",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32726,
+      "sha256": "1744c4ed0818f7e7442c03e302f8773f31c79c87da09203acc71464cdc4967b3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_06.webp",
+      "key": "souv_09_06",
+      "group": "souv",
+      "gate": "09-06",
+      "title": "기와집 풍경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-06 「기와집 풍경」 (adv_09_06_tile_house_windchime) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_06.png",
+      "item_id": "adv_09_06_tile_house_windchime",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.9,
+      "bytes": 31612,
+      "sha256": "fcb1c27c6e2657ddf7cf940acf658d468fde4b111c761799d2e3fffcb8315a9f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_07.webp",
+      "key": "souv_09_07",
+      "group": "souv",
+      "gate": "09-07",
+      "title": "구름 문양 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-07 「구름 문양 깃발」 (adv_09_07_cloud_pattern_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_07.png",
+      "item_id": "adv_09_07_cloud_pattern_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.4,
+      "bytes": 34164,
+      "sha256": "f21b2c170c36392bfddf264d3d225e643104557148f5a495ce47a0fa5e78577d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_08.webp",
+      "key": "souv_09_08",
+      "group": "souv",
+      "gate": "09-08",
+      "title": "연꽃 먹물통",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-08 「연꽃 먹물통」 (adv_09_08_lotus_ink_well) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_08.png",
+      "item_id": "adv_09_08_lotus_ink_well",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.8,
+      "bytes": 33546,
+      "sha256": "ef2b9c023863dc46fb43691921a800c10a42ede6c3329c571a63e573ce6e6bda",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_09.webp",
+      "key": "souv_09_09",
+      "group": "souv",
+      "gate": "09-09",
+      "title": "청자 까치 잔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-09 「청자 까치 잔」 (adv_09_09_celadon_magpie_cup) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_09.png",
+      "item_id": "adv_09_09_celadon_magpie_cup",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32796,
+      "sha256": "6a9b220ea26fe7920ca43b62791d6aa23bf3185c9a0ff7fc185517784481f09c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_09_10.webp",
+      "key": "souv_09_10",
+      "group": "souv",
+      "gate": "09-10",
+      "title": "경회루 미니 병풍",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 09-10 「경회루 미니 병풍」 (adv_09_10_gyeonghoeru_mini_screen) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme14_img/src/souv_09_10.png",
+      "item_id": "adv_09_10_gyeonghoeru_mini_screen",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 34000,
+      "sha256": "43386bbccbd718ef9333350f9dac9a20fbdabb97cef87fee5d0f739297922d9b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          39,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_09_10.webp",
+      "key": "climax_09_10",
+      "group": "climax",
+      "gate": "09-10",
+      "title": "「그림 밖으로 나온 까치」 — 경회루 대연회장·민화 병풍에서 걸어 나온 호랑이와 까치 열 마리·온 고을 송편 잔치·장구·병풍 너머 황금 시계탑",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "09-10 클라이맥스 — 경회루 대연회장·민화 병풍에서 걸어 나온 호랑이와 까치 열 마리·온 고을 송편 잔치·장구·병풍 너머 황금 시계탑(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme14_img/src/climax_09_10.png",
+      "world_key": "arc3_key_town_ink_stamp",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 246.3,
+      "bytes": 252252,
+      "sha256": "63954a95bf180f3544153dc2d9f15adb0c0435e1fd9fcefe272cec75b5467192",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

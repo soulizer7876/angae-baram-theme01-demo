@@ -1,0 +1,1574 @@
+{
+  "theme": "안개바람 제3성좌 〈모래시계의 별〉 슬롯 15 · 22 시간 여행 《도망친 1분과 안개바람의 밤》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_15_time_travel(시계 회랑·모래시계 수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/11 climax_06_10 화풍 참조",
+  "date": "2026-12-28 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/15/img/",
+  "source_dir": "work/beta_adventure_theme15_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_22_01.webp ~ keeper_22_10.webp (theme15.js gates[n].keeper.img)",
+    "souvenir": "souv_22_01.webp ~ souv_22_10.webp (theme15.js gates[n].souvenir.img)",
+    "climax": "climax_22_10.webp (22-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_15_time_travel)·isle_*.webp(관문 표식 10장, time_travel/unit_01..10.png 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1445.7,
+  "files": [
+    {
+      "file": "keeper_22_01.webp",
+      "key": "keeper_22_01",
+      "group": "keeper",
+      "gate": "22-01 시간 관문 광장",
+      "title": "시간나방 크로노",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-01 시간 관문 광장 「시간나방 크로노(크로노)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_01.png",
+      "keeper": {
+        "name": "시간나방 크로노",
+        "short": "크로노",
+        "place": "시간 관문 광장",
+        "img": "keeper_22_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89802,
+      "sha256": "63b1ecfc4baed0ee030b74417102b6e5a093f234298b057f3433178125b5c1a0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 51.3,
+        "opaque_pct": 38.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 39,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          66,
+          92,
+          958,
+          940
+        ],
+        "placed": [
+          46,
+          62,
+          676,
+          643
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.1,
+          8.2
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.1,
+        8.2
+      ]
+    },
+    {
+      "file": "keeper_22_02.webp",
+      "key": "keeper_22_02",
+      "group": "keeper",
+      "gate": "22-02 태엽 시계탑",
+      "title": "태엽거북 스프링",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-02 태엽 시계탑 「태엽거북 스프링(스프링)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_02.png",
+      "keeper": {
+        "name": "태엽거북 스프링",
+        "short": "스프링",
+        "place": "태엽 시계탑",
+        "img": "keeper_22_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89618,
+      "sha256": "6c61becd7ab5f74839ba6cc0bf44fb0044420ea36f58294e9e1aaf0784ab58e7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.0,
+        "opaque_pct": 37.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 41,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          92,
+          125,
+          911,
+          947
+        ],
+        "placed": [
+          47,
+          46,
+          673,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.1,
+          6.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.1,
+        6.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_22_03.webp",
+      "key": "keeper_22_03",
+      "group": "keeper",
+      "gate": "22-03 옛날 장터 골목",
+      "title": "옛장터여우 레트로",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-03 옛날 장터 골목 「옛장터여우 레트로(레트로)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_03.png",
+      "keeper": {
+        "name": "옛장터여우 레트로",
+        "short": "레트로",
+        "place": "옛날 장터 골목",
+        "img": "keeper_22_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89920,
+      "sha256": "23b70d96ebbf7b0b786a16b8a33816656d4788b0bcb591b38a1422453c0e78eb",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 67.0,
+        "opaque_pct": 27.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 73,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          65,
+          946,
+          957
+        ],
+        "placed": [
+          72,
+          46,
+          624,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.4,
+          9.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.4,
+        9.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_22_04.webp",
+      "key": "keeper_22_04",
+      "group": "keeper",
+      "gate": "22-04 공룡 발자국 쉼터",
+      "title": "화석새끼 포슬",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-04 공룡 발자국 쉼터 「화석새끼 포슬(포슬)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_04.png",
+      "keeper": {
+        "name": "화석새끼 포슬",
+        "short": "포슬",
+        "place": "공룡 발자국 쉼터",
+        "img": "keeper_22_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.8,
+      "bytes": 86848,
+      "sha256": "0c09f5f1eda0c6c46996eb97059a29cd2169a87ca87e9f4731dd603797a14535",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.3,
+        "opaque_pct": 36.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          173,
+          125,
+          857,
+          927
+        ],
+        "placed": [
+          96,
+          46,
+          576,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.5,
+          12.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.5,
+        12.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_22_05.webp",
+      "key": "keeper_22_05",
+      "group": "keeper",
+      "gate": "22-05 증기선 부두",
+      "title": "증기선수달 보일",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-05 증기선 부두 「증기선수달 보일(보일)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_05.png",
+      "keeper": {
+        "name": "증기선수달 보일",
+        "short": "보일",
+        "place": "증기선 부두",
+        "img": "keeper_22_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.2,
+      "bytes": 88296,
+      "sha256": "2e8b91c1662fb200accb8f579267e698ac7b81bc0fead7c6b283af73c924531d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 69.3,
+        "opaque_pct": 27.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          163,
+          70,
+          845,
+          964
+        ],
+        "placed": [
+          129,
+          50,
+          510,
+          668
+        ],
+        "margin_lrtb_pct": [
+          16.8,
+          16.8,
+          6.5,
+          6.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        16.8,
+        16.8,
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "file": "keeper_22_06.webp",
+      "key": "keeper_22_06",
+      "group": "keeper",
+      "gate": "22-06 네온 미래 거리",
+      "title": "네온고양이 글리치",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-06 네온 미래 거리 「네온고양이 글리치(글리치)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_06.png",
+      "keeper": {
+        "name": "네온고양이 글리치",
+        "short": "글리치",
+        "place": "네온 미래 거리",
+        "img": "keeper_22_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89724,
+      "sha256": "87f696197fcef3f88d19d55c2d9cacd99286379fa8cacc02629a145d85a8f407",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.7,
+        "opaque_pct": 32.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 56,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          102,
+          160,
+          934,
+          903
+        ],
+        "placed": [
+          50,
+          85,
+          668,
+          597
+        ],
+        "margin_lrtb_pct": [
+          6.5,
+          6.5,
+          11.1,
+          11.2
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.5,
+        6.5,
+        11.1,
+        11.2
+      ]
+    },
+    {
+      "file": "keeper_22_07.webp",
+      "key": "keeper_22_07",
+      "group": "keeper",
+      "gate": "22-07 별빛 우주 역",
+      "title": "우주해파리 아스트로",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-07 별빛 우주 역 「우주해파리 아스트로(아스트로)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_07.png",
+      "keeper": {
+        "name": "우주해파리 아스트로",
+        "short": "아스트로",
+        "place": "별빛 우주 역",
+        "img": "keeper_22_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89778,
+      "sha256": "69751b19c9e583c6431e5f14a447ce508ff3aec52c13e02e4fe522d9be380af3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.9,
+        "opaque_pct": 30.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 51,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          126,
+          113,
+          896,
+          940
+        ],
+        "placed": [
+          73,
+          50,
+          622,
+          668
+        ],
+        "margin_lrtb_pct": [
+          9.5,
+          9.5,
+          6.5,
+          6.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.5,
+        9.5,
+        6.5,
+        6.5
+      ]
+    },
+    {
+      "file": "keeper_22_08.webp",
+      "key": "keeper_22_08",
+      "group": "keeper",
+      "gate": "22-08 기억의 모래시계",
+      "title": "모래뱀 글라스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-08 기억의 모래시계 「모래뱀 글라스(글라스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_08.png",
+      "keeper": {
+        "name": "모래뱀 글라스",
+        "short": "글라스",
+        "place": "기억의 모래시계",
+        "img": "keeper_22_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89956,
+      "sha256": "d2c04cc93f97e25fd2438ca7bd55aedb8c98063a13f8885a983451d41770b933",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.9,
+        "opaque_pct": 40.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          142,
+          132,
+          886,
+          918
+        ],
+        "placed": [
+          64,
+          46,
+          640,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.3,
+          8.3,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.3,
+        8.3,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_22_09.webp",
+      "key": "keeper_22_09",
+      "group": "keeper",
+      "gate": "22-09 시간의 찻집",
+      "title": "찻잔시계부엉이 아워",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-09 시간의 찻집 「찻잔시계부엉이 아워(아워)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_09.png",
+      "keeper": {
+        "name": "찻잔시계부엉이 아워",
+        "short": "아워",
+        "place": "시간의 찻집",
+        "img": "keeper_22_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.9,
+      "bytes": 87940,
+      "sha256": "d8b949fdebdef8cf1f25c65acfa050de2089764b92e0420aaa6e7b8c01947be0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.6,
+        "opaque_pct": 31.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          122,
+          66,
+          896,
+          963
+        ],
+        "placed": [
+          92,
+          46,
+          583,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.0,
+          12.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.0,
+        12.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_22_10.webp",
+      "key": "keeper_22_10",
+      "group": "keeper",
+      "gate": "22-10 영원의 시계 심장",
+      "title": "나선뱀 이온",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 22-10 영원의 시계 심장 「나선뱀 이온(이온)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme15_img/src/keeper_22_10.png",
+      "keeper": {
+        "name": "나선뱀 이온",
+        "short": "이온",
+        "place": "영원의 시계 심장",
+        "img": "keeper_22_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89516,
+      "sha256": "6df938fbdfeeae97944da4beb35a139e0cdb6d9b248c364b2e517c5b25d39c1e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.8,
+        "opaque_pct": 32.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 44,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          127,
+          63,
+          896,
+          964
+        ],
+        "placed": [
+          95,
+          46,
+          577,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.4,
+          12.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.4,
+        12.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "souv_22_01.webp",
+      "key": "souv_22_01",
+      "group": "souv",
+      "gate": "22-01",
+      "title": "내일 도착한 엽서",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-01 「내일 도착한 엽서」 (adv_22_01_tomorrow_postcard) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_01.png",
+      "item_id": "adv_22_01_tomorrow_postcard",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.1,
+      "bytes": 30804,
+      "sha256": "797f246fb9f008fd549bcc5e465201ed7c1288b8c0f889a956dcc25f2a3a6cc6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_02.webp",
+      "key": "souv_22_02",
+      "group": "souv",
+      "gate": "22-02",
+      "title": "빈 눈금 회중시계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-02 「빈 눈금 회중시계」 (adv_22_02_empty_dial_pocketwatch) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_02.png",
+      "item_id": "adv_22_02_empty_dial_pocketwatch",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.4,
+      "bytes": 34170,
+      "sha256": "74633937adf03b2b130a535f66f586d77224b00c55bbb6388a6c9a21a73a9fb0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_03.webp",
+      "key": "souv_22_03",
+      "group": "souv",
+      "gate": "22-03",
+      "title": "골목만큼 긴 엿",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-03 「골목만큼 긴 엿」 (adv_22_03_streetlong_candy) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_03.png",
+      "item_id": "adv_22_03_streetlong_candy",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33452,
+      "sha256": "b547193d34ce08a35a4d6567cecd607fa0d0590289b6faa436cd65da9eddcfbd",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_04.webp",
+      "key": "souv_22_04",
+      "group": "souv",
+      "gate": "22-04",
+      "title": "공룡 발바닥 슬리퍼",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-04 「공룡 발바닥 슬리퍼」 (adv_22_04_dino_footprint_slippers) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_04.png",
+      "item_id": "adv_22_04_dino_footprint_slippers",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.8,
+      "bytes": 34564,
+      "sha256": "6d38aa3af22c02447973ce0fa128a5fa9700d8bf70549ab1518aaee19cc65547",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          981
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_05.webp",
+      "key": "souv_22_05",
+      "group": "souv",
+      "gate": "22-05",
+      "title": "증기선 손수건",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-05 「증기선 손수건」 (adv_22_05_steamship_handkerchief) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_05.png",
+      "item_id": "adv_22_05_steamship_handkerchief",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.9,
+      "bytes": 32644,
+      "sha256": "972f19d722c176502b6005e12f0605499362849b015e28efe67b8b020be6b0a4",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          39,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_06.webp",
+      "key": "souv_22_06",
+      "group": "souv",
+      "gate": "22-06",
+      "title": "미래 신문 액자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-06 「미래 신문 액자」 (adv_22_06_future_newspaper_frame) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_06.png",
+      "item_id": "adv_22_06_future_newspaper_frame",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.4,
+      "bytes": 34244,
+      "sha256": "f098a48f407464c73c2fef50fdef842366eef6c9210fd4bcd20538ed76f7088b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.7,
+        "opaque_pct": 65.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          39,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          11,
+          236,
+          234
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          4.3,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        4.3,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_07.webp",
+      "key": "souv_22_07",
+      "group": "souv",
+      "gate": "22-07",
+      "title": "은하 승차권",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-07 「은하 승차권」 (adv_22_07_galaxy_ticket) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_07.png",
+      "item_id": "adv_22_07_galaxy_ticket",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.3,
+      "bytes": 34076,
+      "sha256": "7b517866f57fa470b4a55ec1006be5ea2a1379ef323664d8b1bb855949f9d138",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_08.webp",
+      "key": "souv_22_08",
+      "group": "souv",
+      "gate": "22-08",
+      "title": "기억 모래성",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-08 「기억 모래성」 (adv_22_08_memory_sandcastle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_08.png",
+      "item_id": "adv_22_08_memory_sandcastle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33664,
+      "sha256": "91c003f9788aef7037cdcef4db9d0cf12a2440bf0a827a60bcdb6b4ec8284857",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_09.webp",
+      "key": "souv_22_09",
+      "group": "souv",
+      "gate": "22-09",
+      "title": "멈춘 찻김 잔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-09 「멈춘 찻김 잔」 (adv_22_09_stopped_steam_cup) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_09.png",
+      "item_id": "adv_22_09_stopped_steam_cup",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32482,
+      "sha256": "385841fb311f80b61a63e1e2e4f7b4693700acdcf354822248cde7bfea685595",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_22_10.webp",
+      "key": "souv_22_10",
+      "group": "souv",
+      "gate": "22-10",
+      "title": "웃는 진자 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 22-10 「웃는 진자 장식」 (adv_22_10_smiling_pendulum_ornament) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme15_img/src/souv_22_10.png",
+      "item_id": "adv_22_10_smiling_pendulum_ornament",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33474,
+      "sha256": "fd57a4a330669cd32156113ff8e5634a0d02efce6a440a553b6d4e88273d3e53",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_22_10.webp",
+      "key": "climax_22_10",
+      "group": "climax",
+      "gate": "22-10",
+      "title": "「도망친 1분과 안개바람의 밤」 — 영원의 시계 심장·다섯 시대의 거대 황금 톱니·돌아온 4시 1분 아이와 두 번째 여행자·나선뱀 이온·모래시계의 별 점등·4성좌 호외 신문",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "22-10 클라이맥스 — 영원의 시계 심장·다섯 시대의 거대 황금 톱니·돌아온 4시 1분 아이와 두 번째 여행자·나선뱀 이온·모래시계의 별 점등·4성좌 호외 신문(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme15_img/src/climax_22_10.png",
+      "world_key": null,
+      "world_key_name": "모래시계의 별",
+      "constellation": "constellation_03_hourglass",
+      "next_slot": "16",
+      "next_theme": "04 탐정단",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 249.4,
+      "bytes": 255428,
+      "sha256": "84ad9805dcf550e14f9117ae8f55b9457e86b65f151c653e694e7dbe8c4596bc",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
