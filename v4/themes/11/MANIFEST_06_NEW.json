@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제3성좌 〈모래시계의 별〉 슬롯 11 · 06 고대유적 《하늘로 내리는 비》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_08_desert(사막 수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/11/img/",
+  "source_dir": "work/beta_adventure_theme11_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_06_01.webp ~ keeper_06_10.webp (theme11.js gates[n].keeper.img)",
+    "souvenir": "souv_06_01.webp ~ souv_06_10.webp (theme11.js gates[n].souvenir.img)",
+    "climax": "climax_06_10.webp (06-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_06_ancient_ruins)·isle_*.webp(관문 표식 10장, t10 게이트웨이 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1444.4,
+  "files": [
+    {
+      "file": "keeper_06_01.webp",
+      "key": "keeper_06_01",
+      "group": "keeper",
+      "gate": "06-01 탐험 캠프",
+      "title": "낙타 짐꾼 사하",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-01 탐험 캠프 「낙타 짐꾼 사하(사하)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_01.png",
+      "keeper": {
+        "name": "낙타 짐꾼 사하",
+        "short": "사하",
+        "place": "탐험 캠프",
+        "img": "keeper_06_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89504,
+      "sha256": "3299cc843e75c4e6f1fffff971bf34eb1cc8873bca7adab59c09f524ab8be5c1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.2,
+        "opaque_pct": 27.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 53,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          111,
+          92,
+          929,
+          959
+        ],
+        "placed": [
+          65,
+          46,
+          638,
+          676
+        ],
+        "margin_lrtb_pct": [
+          8.5,
+          8.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.5,
+        8.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_02.webp",
+      "key": "keeper_06_02",
+      "group": "keeper",
+      "gate": "06-02 이끼 낀 석문",
+      "title": "돌개구리 모스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-02 이끼 낀 석문 「돌개구리 모스(모스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_02.png",
+      "keeper": {
+        "name": "돌개구리 모스",
+        "short": "모스",
+        "place": "이끼 낀 석문",
+        "img": "keeper_06_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89546,
+      "sha256": "0ab1671621bf756dd676bb68bccc33f6a5fc95b7289473cde0c0fda15b5943ea",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.0,
+        "opaque_pct": 35.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          138,
+          76,
+          875,
+          969
+        ],
+        "placed": [
+          105,
+          46,
+          558,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.7,
+          13.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.7,
+        13.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_03.webp",
+      "key": "keeper_06_03",
+      "group": "keeper",
+      "gate": "06-03 모래 묻힌 계단",
+      "title": "모래딱정벌레 시프",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-03 모래 묻힌 계단 「모래딱정벌레 시프(시프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_03.png",
+      "keeper": {
+        "name": "모래딱정벌레 시프",
+        "short": "시프",
+        "place": "모래 묻힌 계단",
+        "img": "keeper_06_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89956,
+      "sha256": "fd770f7e8cc52a16f02bc2b918a153cff0a06eaf27fe662531b2fe6b666bbc70",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.4,
+        "opaque_pct": 30.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          129,
+          121,
+          914,
+          931
+        ],
+        "placed": [
+          56,
+          46,
+          655,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.3,
+          7.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.3,
+        7.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_04.webp",
+      "key": "keeper_06_04",
+      "group": "keeper",
+      "gate": "06-04 별자리 제단",
+      "title": "별무늬 쇠똥구리 스텔",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-04 별자리 제단 「별무늬 쇠똥구리 스텔(스텔)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_04.png",
+      "keeper": {
+        "name": "별무늬 쇠똥구리 스텔",
+        "short": "스텔",
+        "place": "별자리 제단",
+        "img": "keeper_06_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89734,
+      "sha256": "abcc21a5623508aaa5964a1ea800670d3088f6408e1aae8b581c54096da3b59d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.6,
+        "opaque_pct": 33.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 48,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          120,
+          102,
+          902,
+          942
+        ],
+        "placed": [
+          69,
+          46,
+          629,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.0,
+          9.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.0,
+        9.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_05.webp",
+      "key": "keeper_06_05",
+      "group": "keeper",
+      "gate": "06-05 그림자 회랑",
+      "title": "그림자자칼 셰드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-05 그림자 회랑 「그림자자칼 셰드(셰드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_05.png",
+      "keeper": {
+        "name": "그림자자칼 셰드",
+        "short": "셰드",
+        "place": "그림자 회랑",
+        "img": "keeper_06_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89930,
+      "sha256": "88b32435f040961adf58cade5ff3cb3d5a4a0c03a34659acb189cba2918e145e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.6,
+        "opaque_pct": 24.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 36,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          139,
+          63,
+          907,
+          958
+        ],
+        "placed": [
+          94,
+          46,
+          580,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.2,
+          12.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.2,
+        12.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_06.webp",
+      "key": "keeper_06_06",
+      "group": "keeper",
+      "gate": "06-06 지하 수로",
+      "title": "동굴등물고기 루크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-06 지하 수로 「동굴등물고기 루크(루크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_06.png",
+      "keeper": {
+        "name": "동굴등물고기 루크",
+        "short": "루크",
+        "place": "지하 수로",
+        "img": "keeper_06_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89544,
+      "sha256": "3e562ef0a512c95e947bf5922de4835e9a900262d085693c29636e7b0f5dd995",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.6,
+        "opaque_pct": 28.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 31,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          87,
+          131,
+          940,
+          932
+        ],
+        "placed": [
+          65,
+          84,
+          637,
+          599
+        ],
+        "margin_lrtb_pct": [
+          8.5,
+          8.6,
+          10.9,
+          11.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.5,
+        8.6,
+        10.9,
+        11.1
+      ]
+    },
+    {
+      "file": "keeper_06_07.webp",
+      "key": "keeper_06_07",
+      "group": "keeper",
+      "gate": "06-07 거인의 석상",
+      "title": "부서진 돌거인 바산",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-07 거인의 석상 「부서진 돌거인 바산(바산)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_07.png",
+      "keeper": {
+        "name": "부서진 돌거인 바산",
+        "short": "바산",
+        "place": "거인의 석상",
+        "img": "keeper_06_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.3,
+      "bytes": 88330,
+      "sha256": "11478ed688987f4598deb9b57de6574395d0c36b5ebf5ba3d8f662508c49e8ff",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 61.1,
+        "opaque_pct": 35.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          148,
+          66,
+          876,
+          965
+        ],
+        "placed": [
+          110,
+          46,
+          547,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.3,
+          14.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.3,
+        14.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_08.webp",
+      "key": "keeper_06_08",
+      "group": "keeper",
+      "gate": "06-08 태양의 신전",
+      "title": "태양사자 레오",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-08 태양의 신전 「태양사자 레오(레오)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_08.png",
+      "keeper": {
+        "name": "태양사자 레오",
+        "short": "레오",
+        "place": "태양의 신전",
+        "img": "keeper_06_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.9,
+      "bytes": 89004,
+      "sha256": "9845a33b6ff65625288c2c640b78601777bb0b226947940792dbf15f250e6e64",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.4,
+        "opaque_pct": 31.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          140,
+          114,
+          882,
+          978
+        ],
+        "placed": [
+          94,
+          46,
+          580,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.2,
+          12.2,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.2,
+        12.2,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_09.webp",
+      "key": "keeper_06_09",
+      "group": "keeper",
+      "gate": "06-09 모닥불 휴식터",
+      "title": "불도마뱀 엠버",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-09 모닥불 휴식터 「불도마뱀 엠버(엠버)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_09.png",
+      "keeper": {
+        "name": "불도마뱀 엠버",
+        "short": "엠버",
+        "place": "모닥불 휴식터",
+        "img": "keeper_06_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.1,
+      "bytes": 89176,
+      "sha256": "e1f670c5c2fa5bb39b91de433daaf98f1468369199b4e3177896a747f4d9d239",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.4,
+        "opaque_pct": 32.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          115,
+          120,
+          902,
+          936
+        ],
+        "placed": [
+          58,
+          46,
+          652,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.6,
+          7.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.6,
+        7.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_06_10.webp",
+      "key": "keeper_06_10",
+      "group": "keeper",
+      "gate": "06-10 잊힌 황금의 방",
+      "title": "황금따오기 이비스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 06-10 잊힌 황금의 방 「황금따오기 이비스(이비스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme11_img/src/keeper_06_10.png",
+      "keeper": {
+        "name": "황금따오기 이비스",
+        "short": "이비스",
+        "place": "잊힌 황금의 방",
+        "img": "keeper_06_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89332,
+      "sha256": "f3eace79404288e38b903566c41bcef0403b8d93caa1c60abad6e59a1e83d749",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.5,
+        "opaque_pct": 28.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          107,
+          74,
+          933,
+          967
+        ],
+        "placed": [
+          64,
+          38,
+          639,
+          691
+        ],
+        "margin_lrtb_pct": [
+          8.3,
+          8.5,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        8.3,
+        8.5,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_06_01.webp",
+      "key": "souv_06_01",
+      "group": "souv",
+      "gate": "06-01",
+      "title": "물길 천막 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-01 「물길 천막 모형」 (adv_06_01_waterway_tent_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_01.png",
+      "item_id": "adv_06_01_waterway_tent_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33710,
+      "sha256": "086911703cfb3e1a56464f2eb17af63c8ddb4b17a8812c7290ecb1969a75d438",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_02.webp",
+      "key": "souv_06_02",
+      "group": "souv",
+      "gate": "06-02",
+      "title": "이끼 수염 가면",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-02 「이끼 수염 가면」 (adv_06_02_moss_beard_mask) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_02.png",
+      "item_id": "adv_06_02_moss_beard_mask",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33148,
+      "sha256": "946c321db0a643c94daebac4b159ae427f72ceceeea149286762d0d484d4bc4e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 97,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_03.webp",
+      "key": "souv_06_03",
+      "group": "souv",
+      "gate": "06-03",
+      "title": "열 번째 돌계단",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-03 「열 번째 돌계단」 (adv_06_03_tenth_stone_step) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_03.png",
+      "item_id": "adv_06_03_tenth_stone_step",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33036,
+      "sha256": "0789644e058ee23e6230148a70e5bd1657994b592f99d0261381cf055bf7f8e3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_04.webp",
+      "key": "souv_06_04",
+      "group": "souv",
+      "gate": "06-04",
+      "title": "이슬 별자리판",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-04 「이슬 별자리판」 (adv_06_04_dew_constellation_board) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_04.png",
+      "item_id": "adv_06_04_dew_constellation_board",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33650,
+      "sha256": "769307ab74e610f428195263680a0d41a834efb4827216614d16042d53db5607",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 97,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_05.webp",
+      "key": "souv_06_05",
+      "group": "souv",
+      "gate": "06-05",
+      "title": "뒤집힌 그림자 등불",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-05 「뒤집힌 그림자 등불」 (adv_06_05_upside_shadow_lantern) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_05.png",
+      "item_id": "adv_06_05_upside_shadow_lantern",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32500,
+      "sha256": "bd312f017a0d0ad0ea369fa871cd4917dde2e2b2de1076bb3a3c32e09dbc6d90",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_06.webp",
+      "key": "souv_06_06",
+      "group": "souv",
+      "gate": "06-06",
+      "title": "황동 물고기 수문",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-06 「황동 물고기 수문」 (adv_06_06_brass_fish_sluice) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_06.png",
+      "item_id": "adv_06_06_brass_fish_sluice",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.7,
+      "bytes": 34482,
+      "sha256": "f0f6f57922186d61b6e81819529d2aea649c6872c0f9eb6eadfc3be4533ec198",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 97,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_07.webp",
+      "key": "souv_06_07",
+      "group": "souv",
+      "gate": "06-07",
+      "title": "거인의 눈물 보석",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-07 「거인의 눈물 보석」 (adv_06_07_giant_tear_gem) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_07.png",
+      "item_id": "adv_06_07_giant_tear_gem",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33458,
+      "sha256": "11db2e0e77af7732b57a23df3cf69c055838ddd23bb220c4da36a73cba6d16d8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_08.webp",
+      "key": "souv_06_08",
+      "group": "souv",
+      "gate": "06-08",
+      "title": "햇살 원반 목걸이",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-08 「햇살 원반 목걸이」 (adv_06_08_sunbeam_disc_necklace) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_08.png",
+      "item_id": "adv_06_08_sunbeam_disc_necklace",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32586,
+      "sha256": "99fc975a9a6132aa20e8b73219a272d0b8c39471d7f133bb0a1b996b0619282a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_09.webp",
+      "key": "souv_06_09",
+      "group": "souv",
+      "gate": "06-09",
+      "title": "구름 주전자",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-09 「구름 주전자」 (adv_06_09_cloud_kettle) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_09.png",
+      "item_id": "adv_06_09_cloud_kettle",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33034,
+      "sha256": "46d51bf7ab64ca2a0b8906f57870572021caed486b126526f359da1c81a342e9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_06_10.webp",
+      "key": "souv_06_10",
+      "group": "souv",
+      "gate": "06-10",
+      "title": "첫 소나기 금잔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 06-10 「첫 소나기 금잔」 (adv_06_10_first_shower_goblet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme11_img/src/souv_06_10.png",
+      "item_id": "adv_06_10_first_shower_goblet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32538,
+      "sha256": "52f796ceb219c6888c5956bb5ca183d6223ef299d41dfe1efe966029b02ccc93",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_06_10.webp",
+      "key": "climax_06_10",
+      "group": "climax",
+      "gate": "06-10",
+      "title": "「하늘로 내리는 비」 — 잊힌 황금의 방·하늘 물시계 뒤집기·백 년 만의 첫 소나기와 모래 위 연꽃·젖은 파피루스 지도",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "06-10 클라이맥스 — 잊힌 황금의 방·하늘 물시계 뒤집기·백 년 만의 첫 소나기와 모래 위 연꽃·젖은 파피루스 지도(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme11_img/src/climax_06_10.png",
+      "world_key": "arc3_key_first_rain_goblet",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 246.9,
+      "bytes": 252828,
+      "sha256": "152e43878b08bcb793f646f872db9b6261f9a1ad9e226d6104c11ee51df29cc9",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

@@ -1,0 +1,1570 @@
+{
+  "theme": "안개바람 제2성좌 〈씨앗의 별〉 슬롯 09 · 15 극지 탐험 《눈밭에 찍힌 별 발자국》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_09_polar(슬롯 09 완성 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/09/img/",
+  "source_dir": "work/beta_adventure_theme09_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_15_01.webp ~ keeper_15_10.webp (theme09.js gates[n].keeper.img)",
+    "souvenir": "souv_15_01.webp ~ souv_15_10.webp (theme09.js gates[n].souvenir.img)",
+    "climax": "climax_15_10.webp (15-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_09_polar 복사)·isle_*.webp(관문 표식 10장)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1445.3,
+  "files": [
+    {
+      "file": "keeper_15_01.webp",
+      "key": "keeper_15_01",
+      "group": "keeper",
+      "gate": "15-01 극지 전초기지",
+      "title": "극지탐사기 터크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-01 극지 전초기지 「극지탐사기 터크(터크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_01.png",
+      "keeper": {
+        "name": "극지탐사기 터크",
+        "short": "터크",
+        "place": "극지 전초기지",
+        "img": "keeper_15_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.2,
+      "bytes": 88256,
+      "sha256": "ca61eddf9b30f5b4d8aa42646cb0859e74428c84a33debdaafb6af32eef38eba",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 67.3,
+        "opaque_pct": 29.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 87,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          118,
+          74,
+          925,
+          943
+        ],
+        "placed": [
+          70,
+          46,
+          628,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.1,
+          9.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.1,
+        9.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_02.webp",
+      "key": "keeper_15_02",
+      "group": "keeper",
+      "gate": "15-02 얼음 동굴 입구",
+      "title": "빙굴물범 아이스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-02 얼음 동굴 입구 「빙굴물범 아이스(아이스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_02.png",
+      "keeper": {
+        "name": "빙굴물범 아이스",
+        "short": "아이스",
+        "place": "얼음 동굴 입구",
+        "img": "keeper_15_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.3,
+      "bytes": 87322,
+      "sha256": "92106f00fb190fb8f38bc6927e06068489bfb0ecfacaae570cab95508975dde0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 62.1,
+        "opaque_pct": 35.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 90,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          162,
+          100,
+          892,
+          963
+        ],
+        "placed": [
+          98,
+          46,
+          572,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.8,
+          12.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.8,
+        12.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_03.webp",
+      "key": "keeper_15_03",
+      "group": "keeper",
+      "gate": "15-03 눈보라 평원",
+      "title": "설원토끼 니비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-03 눈보라 평원 「설원토끼 니비(니비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_03.png",
+      "keeper": {
+        "name": "설원토끼 니비",
+        "short": "니비",
+        "place": "눈보라 평원",
+        "img": "keeper_15_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89634,
+      "sha256": "faf538ac1de61d40de77a5435925166d57de7522a6c7764c656f3d921dd23b7b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.3,
+        "opaque_pct": 27.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          149,
+          69,
+          902,
+          956
+        ],
+        "placed": [
+          97,
+          46,
+          574,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.6,
+          12.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.6,
+        12.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_04.webp",
+      "key": "keeper_15_04",
+      "group": "keeper",
+      "gate": "15-04 빙하 균열 지대",
+      "title": "빙하거미 크레바",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-04 빙하 균열 지대 「빙하거미 크레바(크레바)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_04.png",
+      "keeper": {
+        "name": "빙하거미 크레바",
+        "short": "크레바",
+        "place": "빙하 균열 지대",
+        "img": "keeper_15_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89894,
+      "sha256": "361ab3c16443f366b1003c63195865d7a5860ae2e0dda849bf57244436bd9b79",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.2,
+        "opaque_pct": 32.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 67,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          124,
+          97,
+          900,
+          947
+        ],
+        "placed": [
+          75,
+          46,
+          617,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.8,
+          9.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.8,
+        9.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_05.webp",
+      "key": "keeper_15_05",
+      "group": "keeper",
+      "gate": "15-05 펭귄 서식지",
+      "title": "돌둥지 펭귄 페블",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-05 펭귄 서식지 「돌둥지 펭귄 페블(페블)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_05.png",
+      "keeper": {
+        "name": "돌둥지 펭귄 페블",
+        "short": "페블",
+        "place": "펭귄 서식지",
+        "img": "keeper_15_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.9,
+      "bytes": 86914,
+      "sha256": "010179037712d712f1efd9cf2ea8865d03fe427c8b900a88a364fac0a70e452e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.3,
+        "opaque_pct": 39.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          189,
+          149,
+          901,
+          933
+        ],
+        "placed": [
+          77,
+          46,
+          614,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.0,
+          10.0,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.0,
+        10.0,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_06.webp",
+      "key": "keeper_15_06",
+      "group": "keeper",
+      "gate": "15-06 얼어붙은 호수",
+      "title": "얼음물고기 림",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-06 얼어붙은 호수 「얼음물고기 림(림)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_06.png",
+      "keeper": {
+        "name": "얼음물고기 림",
+        "short": "림",
+        "place": "얼어붙은 호수",
+        "img": "keeper_15_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89548,
+      "sha256": "1d09589b6699f4b4ec42888cc99dc3163877bbb8626eb861a34d109832133d6c",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 47.7,
+        "opaque_pct": 31.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 35,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          112,
+          127,
+          933,
+          876
+        ],
+        "placed": [
+          61,
+          89,
+          645,
+          589
+        ],
+        "margin_lrtb_pct": [
+          7.9,
+          8.1,
+          11.6,
+          11.7
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.9,
+        8.1,
+        11.6,
+        11.7
+      ]
+    },
+    {
+      "file": "keeper_15_07.webp",
+      "key": "keeper_15_07",
+      "group": "keeper",
+      "gate": "15-07 오로라 관측 돔",
+      "title": "오로라부엉이 폴라",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-07 오로라 관측 돔 「오로라부엉이 폴라(폴라)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_07.png",
+      "keeper": {
+        "name": "오로라부엉이 폴라",
+        "short": "폴라",
+        "place": "오로라 관측 돔",
+        "img": "keeper_15_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89390,
+      "sha256": "205c82258655f498d024f70c0fec24e90caef48964fe9cdecb00233742a1b4ef",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.5,
+        "opaque_pct": 40.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          124,
+          93,
+          898,
+          955
+        ],
+        "placed": [
+          80,
+          46,
+          607,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.4,
+          10.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.4,
+        10.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_08.webp",
+      "key": "keeper_15_08",
+      "group": "keeper",
+      "gate": "15-08 만년설 절벽",
+      "title": "사향소 툰드",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-08 만년설 절벽 「사향소 툰드(툰드)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_08.png",
+      "keeper": {
+        "name": "사향소 툰드",
+        "short": "툰드",
+        "place": "만년설 절벽",
+        "img": "keeper_15_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.6,
+      "bytes": 87702,
+      "sha256": "99f9b8c0674aa1e5d08ad9049068bd92615540fc2d4a973b3db11b2b36d8aaf1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.9,
+        "opaque_pct": 39.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 77,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          89,
+          98,
+          915,
+          952
+        ],
+        "placed": [
+          57,
+          46,
+          654,
+          676
+        ],
+        "margin_lrtb_pct": [
+          7.4,
+          7.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        7.4,
+        7.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_09.webp",
+      "key": "keeper_15_09",
+      "group": "keeper",
+      "gate": "15-09 극지 보온 텐트",
+      "title": "잠든 허스키 스노",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-09 극지 보온 텐트 「잠든 허스키 스노(스노)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_09.png",
+      "keeper": {
+        "name": "잠든 허스키 스노",
+        "short": "스노",
+        "place": "극지 보온 텐트",
+        "img": "keeper_15_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89500,
+      "sha256": "6688919f99c84dc7bb0b28f461740dc43fe706f5d9ea7afb86540d15baa226ee",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.7,
+        "opaque_pct": 41.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 88,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          150,
+          99,
+          854,
+          944
+        ],
+        "placed": [
+          102,
+          46,
+          563,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.3,
+          13.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.3,
+        13.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_15_10.webp",
+      "key": "keeper_15_10",
+      "group": "keeper",
+      "gate": "15-10 극점 종합 연구소",
+      "title": "안테나게 노스",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 15-10 극점 종합 연구소 「안테나게 노스(노스)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme09_img/src/keeper_15_10.png",
+      "keeper": {
+        "name": "안테나게 노스",
+        "short": "노스",
+        "place": "극점 종합 연구소",
+        "img": "keeper_15_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.5,
+      "bytes": 89572,
+      "sha256": "1c79ec419edccc16dccb27d6799e926ee90601045971f440ee81448f6f3c9a18",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.8,
+        "opaque_pct": 39.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 68,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          96,
+          128,
+          923,
+          944
+        ],
+        "placed": [
+          38,
+          43,
+          691,
+          682
+        ],
+        "margin_lrtb_pct": [
+          4.9,
+          5.1,
+          5.6,
+          5.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        4.9,
+        5.1,
+        5.6,
+        5.6
+      ]
+    },
+    {
+      "file": "souv_15_01.webp",
+      "key": "souv_15_01",
+      "group": "souv",
+      "gate": "15-01",
+      "title": "전초기지 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-01 「전초기지 깃발」 (adv_15_01_outpost_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_01.png",
+      "item_id": "adv_15_01_outpost_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.6,
+      "bytes": 32392,
+      "sha256": "9b606181d6c3d03b9bb90bf9c45ab0a15e673f100972a206b6062f2441117a94",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_02.webp",
+      "key": "souv_15_02",
+      "group": "souv",
+      "gate": "15-02",
+      "title": "고드름 왕관",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-02 「고드름 왕관」 (adv_15_02_icicle_crown) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_02.png",
+      "item_id": "adv_15_02_icicle_crown",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33810,
+      "sha256": "556b7a37e97f37d9c2f065291d887f4271f9bfb36c3e33fb2f2c3156636ed622",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_03.webp",
+      "key": "souv_15_03",
+      "group": "souv",
+      "gate": "15-03",
+      "title": "눈보라 고글",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-03 「눈보라 고글」 (adv_15_03_blizzard_goggles) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_03.png",
+      "item_id": "adv_15_03_blizzard_goggles",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33820,
+      "sha256": "74b610756474eb54a0fae7355b6a9d6bf6c1497ec58519de12386c1686f1b101",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          981
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_04.webp",
+      "key": "souv_15_04",
+      "group": "souv",
+      "gate": "15-04",
+      "title": "빙하 무늬 망원경",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-04 「빙하 무늬 망원경」 (adv_15_04_glacier_telescope) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_04.png",
+      "item_id": "adv_15_04_glacier_telescope",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.8,
+      "bytes": 32530,
+      "sha256": "833493b518dbdfbff7c43fb8ce6d4c62ab232634b94aab4ae7a50b6710c25976",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_05.webp",
+      "key": "souv_15_05",
+      "group": "souv",
+      "gate": "15-05",
+      "title": "펭귄 발 슬리퍼",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-05 「펭귄 발 슬리퍼」 (adv_15_05_penguin_slippers) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_05.png",
+      "item_id": "adv_15_05_penguin_slippers",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.5,
+      "bytes": 33240,
+      "sha256": "d47abb4c0a98ee0cc736da95e0cda1b02ef8b1c814c3fea379fd4925f42863d8",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_06.webp",
+      "key": "souv_15_06",
+      "group": "souv",
+      "gate": "15-06",
+      "title": "은빛 스케이트",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-06 「은빛 스케이트」 (adv_15_06_silver_skates) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_06.png",
+      "item_id": "adv_15_06_silver_skates",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33820,
+      "sha256": "4df52710df9bec37f7330ab0cfbd183ed4881fb01d103d7720fac35f968df103",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_07.webp",
+      "key": "souv_15_07",
+      "group": "souv",
+      "gate": "15-07",
+      "title": "오로라 유리돔",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-07 「오로라 유리돔」 (adv_15_07_aurora_glass_dome) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_07.png",
+      "item_id": "adv_15_07_aurora_glass_dome",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.9,
+      "bytes": 32704,
+      "sha256": "38225de2785d32163725f6d060aff2d865715695c014f7f29b341d1a6077a224",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_08.webp",
+      "key": "souv_15_08",
+      "group": "souv",
+      "gate": "15-08",
+      "title": "만년설 기념우표",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-08 「만년설 기념우표」 (adv_15_08_snowpeak_stamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_08.png",
+      "item_id": "adv_15_08_snowpeak_stamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.9,
+      "bytes": 33646,
+      "sha256": "64e2168f8a049f21701c90df0483ed3f7d13c1a289d5229bf3c69dab4e9ac902",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_09.webp",
+      "key": "souv_15_09",
+      "group": "souv",
+      "gate": "15-09",
+      "title": "별무늬 침낭",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-09 「별무늬 침낭」 (adv_15_09_starry_sleeping_bag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_09.png",
+      "item_id": "adv_15_09_starry_sleeping_bag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.5,
+      "bytes": 34274,
+      "sha256": "abd3d6dc8fe361008516ccfdd633ebf6c2ab065884fe5b6c1b95ec4c08a3255e",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_15_10.webp",
+      "key": "souv_15_10",
+      "group": "souv",
+      "gate": "15-10",
+      "title": "극점 안테나 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 15-10 「극점 안테나 모형」 (adv_15_10_pole_antenna_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme09_img/src/souv_15_10.png",
+      "item_id": "adv_15_10_pole_antenna_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.7,
+      "bytes": 32410,
+      "sha256": "b7f6ae863b3032d445124c5cc82d6b6dd43b08fa6ce0e2b619e11353d54fd955",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_15_10.webp",
+      "key": "climax_15_10",
+      "group": "climax",
+      "gate": "15-10",
+      "title": "「돌아간 막내 별」 — 극점 종합 연구소 안테나 상승과 꼬마 별 귀환, 빛의 악보가 남쪽 화산으로 울려 퍼지는 대단원 피날레",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "15-10 클라이맥스 — 극점 종합 연구소 안테나 상승·꼬마 별 귀환·빛의 악보가 남쪽 화산으로 울려 퍼지는 대단원 피날레(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme09_img/src/climax_15_10.png",
+      "world_key": "arc2_key_aurora_shard",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 253.5,
+      "bytes": 259584,
+      "sha256": "87ca28d7e847d58370a1821e3c659e71c8feef4d26dd421b8675d6ce4d2d603d",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 86,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

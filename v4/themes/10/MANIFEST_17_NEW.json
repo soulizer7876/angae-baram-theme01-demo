@@ -1,0 +1,1571 @@
+{
+  "theme": "안개바람 제2성좌 〈씨앗의 별〉 슬롯 10 · 17 화산 탐험 《산 아래에서 울린 앙코르!》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_10_volcano(슬롯 10 완성 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10·climax_38_10) 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/10/img/",
+  "source_dir": "work/beta_adventure_theme10_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_17_01.webp ~ keeper_17_10.webp (theme10.js gates[n].keeper.img)",
+    "souvenir": "souv_17_01.webp ~ souv_17_10.webp (theme10.js gates[n].souvenir.img)",
+    "climax": "climax_17_10.webp (17-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_10_volcano 복사)·isle_*.webp(관문 표식 10장)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1438.2,
+  "files": [
+    {
+      "file": "keeper_17_01.webp",
+      "key": "keeper_17_01",
+      "group": "keeper",
+      "gate": "17-01 화산 관측소",
+      "title": "화산학자 마그",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-01 화산 관측소 「화산학자 마그(마그)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_01.png",
+      "keeper": {
+        "name": "화산학자 마그",
+        "short": "마그",
+        "place": "화산 관측소",
+        "img": "keeper_17_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.0,
+      "bytes": 89090,
+      "sha256": "6de1752ad9cc554bf0d0ad04170204cea5fbf122bc7f7ebc99a5e7e820396853",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 57.8,
+        "opaque_pct": 39.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          101,
+          121,
+          932,
+          948
+        ],
+        "placed": [
+          46,
+          47,
+          676,
+          673
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.1,
+          6.2
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.1,
+        6.2
+      ]
+    },
+    {
+      "file": "keeper_17_02.webp",
+      "key": "keeper_17_02",
+      "group": "keeper",
+      "gate": "17-02 화산재 탐사로",
+      "title": "재도마뱀 신더",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-02 화산재 탐사로 「재도마뱀 신더(신더)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_02.png",
+      "keeper": {
+        "name": "재도마뱀 신더",
+        "short": "신더",
+        "place": "화산재 탐사로",
+        "img": "keeper_17_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.2,
+      "bytes": 89296,
+      "sha256": "19ddaf5cb77219aad3fca373265f3841337f923110ce2c4db0c72adca4be9f03",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 68.1,
+        "opaque_pct": 26.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 75,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          85,
+          80,
+          899,
+          969
+        ],
+        "placed": [
+          74,
+          46,
+          619,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.6,
+          9.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.6,
+        9.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_17_03.webp",
+      "key": "keeper_17_03",
+      "group": "keeper",
+      "gate": "17-03 지진계 설치 구역",
+      "title": "지진계게 시스모",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-03 지진계 설치 구역 「지진계게 시스모(시스모)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_03.png",
+      "keeper": {
+        "name": "지진계게 시스모",
+        "short": "시스모",
+        "place": "지진계 설치 구역",
+        "img": "keeper_17_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89840,
+      "sha256": "fb9539d1d996f33121580bff1fa22bfbf05c5f9da1e319510d59028f004ca6dc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.8,
+        "opaque_pct": 37.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 57,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          79,
+          112,
+          949,
+          947
+        ],
+        "placed": [
+          46,
+          59,
+          676,
+          649
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.7,
+          7.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.7,
+        7.8
+      ]
+    },
+    {
+      "file": "keeper_17_04.webp",
+      "key": "keeper_17_04",
+      "group": "keeper",
+      "gate": "17-04 유황 연기 골짜기",
+      "title": "유황나방 설피",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-04 유황 연기 골짜기 「유황나방 설피(설피)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_04.png",
+      "keeper": {
+        "name": "유황나방 설피",
+        "short": "설피",
+        "place": "유황 연기 골짜기",
+        "img": "keeper_17_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.4,
+      "bytes": 89502,
+      "sha256": "8d5824a58d44c8bfd47f742bedcfe36b43d119a07d97dcd761fbd80ddec3d3d3",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.9,
+        "opaque_pct": 38.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          77,
+          110,
+          953,
+          915
+        ],
+        "placed": [
+          46,
+          73,
+          676,
+          621
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.5,
+          9.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.5,
+        9.6
+      ]
+    },
+    {
+      "file": "keeper_17_05.webp",
+      "key": "keeper_17_05",
+      "group": "keeper",
+      "gate": "17-05 현무암 주상절리",
+      "title": "주상절리거북 바살",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-05 현무암 주상절리 「주상절리거북 바살(바살)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_05.png",
+      "keeper": {
+        "name": "주상절리거북 바살",
+        "short": "바살",
+        "place": "현무암 주상절리",
+        "img": "keeper_17_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.7,
+      "bytes": 86706,
+      "sha256": "6050e474727b054207258fc5d2611ef31f0463da763cd79ea746b472d90d8e6b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 54.5,
+        "opaque_pct": 42.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          114,
+          163,
+          915,
+          923
+        ],
+        "placed": [
+          46,
+          63,
+          676,
+          641
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          8.2,
+          8.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        8.2,
+        8.3
+      ]
+    },
+    {
+      "file": "keeper_17_06.webp",
+      "key": "keeper_17_06",
+      "group": "keeper",
+      "gate": "17-06 마그마 관찰 다리",
+      "title": "용암도롱뇽 멜트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-06 마그마 관찰 다리 「용암도롱뇽 멜트(멜트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_06.png",
+      "keeper": {
+        "name": "용암도롱뇽 멜트",
+        "short": "멜트",
+        "place": "마그마 관찰 다리",
+        "img": "keeper_17_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89422,
+      "sha256": "9f58ed689dfd3dd973e6cf02e097243d4377b891877659d3d7e42f5fbf757576",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.9,
+        "opaque_pct": 34.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 53,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          119,
+          106,
+          898,
+          952
+        ],
+        "placed": [
+          73,
+          46,
+          622,
+          676
+        ],
+        "margin_lrtb_pct": [
+          9.5,
+          9.5,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        9.5,
+        9.5,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_17_07.webp",
+      "key": "keeper_17_07",
+      "group": "keeper",
+      "gate": "17-07 고온 암석 실험장",
+      "title": "내열딱정벌레 테프",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-07 고온 암석 실험장 「내열딱정벌레 테프(테프)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_07.png",
+      "keeper": {
+        "name": "내열딱정벌레 테프",
+        "short": "테프",
+        "place": "고온 암석 실험장",
+        "img": "keeper_17_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88900,
+      "sha256": "02a444fe370a2678fc42afafa1536ab8391d33012c0c9f412875bdd5511e16ed",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.8,
+        "opaque_pct": 30.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 82,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          84,
+          82,
+          949,
+          946
+        ],
+        "placed": [
+          46,
+          46,
+          676,
+          675
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          6.0,
+          6.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        6.0,
+        6.1
+      ]
+    },
+    {
+      "file": "keeper_17_08.webp",
+      "key": "keeper_17_08",
+      "group": "keeper",
+      "gate": "17-08 화구 가장자리 캠프",
+      "title": "감시콘도르 코르도",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-08 화구 가장자리 캠프 「감시콘도르 코르도(코르도)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_08.png",
+      "keeper": {
+        "name": "감시콘도르 코르도",
+        "short": "코르도",
+        "place": "화구 가장자리 캠프",
+        "img": "keeper_17_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.9,
+      "bytes": 89962,
+      "sha256": "82f4596078704fe3d160d6774486c2354e08fd0c0aef742e3bc9f995ccee4f18",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.1,
+        "opaque_pct": 31.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 80,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          84,
+          158,
+          940,
+          947
+        ],
+        "placed": [
+          46,
+          72,
+          676,
+          623
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          9.4,
+          9.5
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        9.4,
+        9.5
+      ]
+    },
+    {
+      "file": "keeper_17_09.webp",
+      "key": "keeper_17_09",
+      "group": "keeper",
+      "gate": "17-09 내열 안전 벙커",
+      "title": "잠든 화산여우 스모크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-09 내열 안전 벙커 「잠든 화산여우 스모크(스모크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_09.png",
+      "keeper": {
+        "name": "잠든 화산여우 스모크",
+        "short": "스모크",
+        "place": "내열 안전 벙커",
+        "img": "keeper_17_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 85.9,
+      "bytes": 88004,
+      "sha256": "0f923b2b154dfc3dad3def6873093cfa6c4856955c1cc59d3c3881f239bc3427",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 58.8,
+        "opaque_pct": 38.1,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 81,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          136,
+          83,
+          901,
+          944
+        ],
+        "placed": [
+          84,
+          46,
+          600,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.9,
+          10.9,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.9,
+        10.9,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_17_10.webp",
+      "key": "keeper_17_10",
+      "group": "keeper",
+      "gate": "17-10 활화산 정상 관측탑",
+      "title": "정상독수리 크레스트",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 17-10 활화산 정상 관측탑 「정상독수리 크레스트(크레스트)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme10_img/src/keeper_17_10.png",
+      "keeper": {
+        "name": "정상독수리 크레스트",
+        "short": "크레스트",
+        "place": "활화산 정상 관측탑",
+        "img": "keeper_17_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89948,
+      "sha256": "1256136f711e847f7f505e92503e0672e861b34c9b7135acecfa10ca92a185a6",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 60.6,
+        "opaque_pct": 34.2,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 52,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          64,
+          61,
+          959,
+          974
+        ],
+        "placed": [
+          45,
+          38,
+          678,
+          691
+        ],
+        "margin_lrtb_pct": [
+          5.9,
+          5.9,
+          4.9,
+          5.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        5.9,
+        5.9,
+        4.9,
+        5.1
+      ]
+    },
+    {
+      "file": "souv_17_01.webp",
+      "key": "souv_17_01",
+      "group": "souv",
+      "gate": "17-01",
+      "title": "땅울림 악보",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-01 「땅울림 악보」 (adv_17_01_rumble_score) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_01.png",
+      "item_id": "adv_17_01_rumble_score",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.5,
+      "bytes": 34284,
+      "sha256": "f1ff1af880e04e5920ec611b9a054128a81054449bf42657dc2b2066a5470de1",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.2,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_02.webp",
+      "key": "souv_17_02",
+      "group": "souv",
+      "gate": "17-02",
+      "title": "잿빛 발자국 판화",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-02 「잿빛 발자국 판화」 (adv_17_02_ash_footprint_print) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_02.png",
+      "item_id": "adv_17_02_ash_footprint_print",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 30.4,
+      "bytes": 31156,
+      "sha256": "5de7eacfab7045890594c75f07ba610c0762563d0fb5a83a7e12389b9717b34b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_03.webp",
+      "key": "souv_17_03",
+      "group": "souv",
+      "gate": "17-03",
+      "title": "세 바늘 지진계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-03 「세 바늘 지진계」 (adv_17_03_triple_seismograph) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_03.png",
+      "item_id": "adv_17_03_triple_seismograph",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32814,
+      "sha256": "fc5cdf1b5815e1cc75c5c303494a9549b7370ad9bba984864acfcaff49a92e0b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_04.webp",
+      "key": "souv_17_04",
+      "group": "souv",
+      "gate": "17-04",
+      "title": "노랑 귀 모양 등",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-04 「노랑 귀 모양 등」 (adv_17_04_yellow_ear_lamp) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_04.png",
+      "item_id": "adv_17_04_yellow_ear_lamp",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 33986,
+      "sha256": "2b09197ce1ff1db71b3ead97c777b5c0b71d9463ecb4009f925b178e9ea0c68a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_05.webp",
+      "key": "souv_17_05",
+      "group": "souv",
+      "gate": "17-05",
+      "title": "여섯 기둥 돌피리",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-05 「여섯 기둥 돌피리」 (adv_17_05_six_pillar_flute) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_05.png",
+      "item_id": "adv_17_05_six_pillar_flute",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33192,
+      "sha256": "151dfdbc917c7cb89f0c1ebb26ebb0abf6a9979bdd85f6d78d46d433bee235b0",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_06.webp",
+      "key": "souv_17_06",
+      "group": "souv",
+      "gate": "17-06",
+      "title": "붉은 물결 스노볼",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-06 「붉은 물결 스노볼」 (adv_17_06_red_wave_snowglobe) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_06.png",
+      "item_id": "adv_17_06_red_wave_snowglobe",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33358,
+      "sha256": "86c7324e661a0165a97c0a581f90b214f60727f1f043eba50878da77b20fa7c9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_07.webp",
+      "key": "souv_17_07",
+      "group": "souv",
+      "gate": "17-07",
+      "title": "춤추는 돌 표본",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-07 「춤추는 돌 표본」 (adv_17_07_dancing_stone_sample) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_07.png",
+      "item_id": "adv_17_07_dancing_stone_sample",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.1,
+      "bytes": 33878,
+      "sha256": "547cae77b937a99eaecad3ff4c7ff1f458bd8fe28cc43b7d18e74245ebadf8cd",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_08.webp",
+      "key": "souv_17_08",
+      "group": "souv",
+      "gate": "17-08",
+      "title": "앙코르 깃발",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-08 「앙코르 깃발」 (adv_17_08_encore_flag) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_08.png",
+      "item_id": "adv_17_08_encore_flag",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33418,
+      "sha256": "d420379ccf6dd707ba9469207a4cf25216cb8b2aac3662661d5f31551d458786",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_09.webp",
+      "key": "souv_17_09",
+      "group": "souv",
+      "gate": "17-09",
+      "title": "벙커 초인종",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-09 「벙커 초인종」 (adv_17_09_bunker_doorbell) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_09.png",
+      "item_id": "adv_17_09_bunker_doorbell",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.6,
+      "bytes": 33404,
+      "sha256": "1f98d01a51d9d480ead5585908462226a84fdb4e396db66d03941ef422ee0947",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_17_10.webp",
+      "key": "souv_17_10",
+      "group": "souv",
+      "gate": "17-10",
+      "title": "화산 지휘봉",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 17-10 「화산 지휘봉」 (adv_17_10_volcano_baton) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme10_img/src/souv_17_10.png",
+      "item_id": "adv_17_10_volcano_baton",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33200,
+      "sha256": "2142ea3b2dbaba3d32ae571ff84f94b5da82b96ba8b1da8f147c7104685a6235",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_17_10.webp",
+      "key": "climax_17_10",
+      "group": "climax",
+      "gate": "17-10",
+      "title": "「씨앗의 별이 피는 산」 — 활화산 정상 관측탑·백 개의 돌피리 대앙코르·제2성좌 점등 피날레",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "17-10 클라이맥스 — 활화산 정상 관측탑·백 개의 돌피리 대앙코르·씨앗의 별이 피는 산(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme10_img/src/climax_17_10.png",
+      "world_key": null,
+      "constellation_on_clear": "constellation_02_seed",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 243.5,
+      "bytes": 249326,
+      "sha256": "41c45f8ceadb030dd0cc5beb5805372cad1079254d7518a6c9170c1310010bb2",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 84,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}

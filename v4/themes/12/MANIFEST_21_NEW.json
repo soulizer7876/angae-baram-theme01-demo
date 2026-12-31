@@ -1,0 +1,1580 @@
+{
+  "theme": "안개바람 제3성좌 〈모래시계의 별〉 슬롯 12 · 21 고대 이집트 《태양 고양이의 긴 그림자》 신규 이미지 21장",
+  "generated_by": "images CLI (media-generation 스킬) — bg_12_ancient_egypt(테마 수채화 배경) + themes/05 신규 수채화 동화풍(keeper_38_01·keeper_38_04·souv_38_01·souv_38_10) + themes/11 climax_06_10 화풍 참조",
+  "date": "2026-12-27 KST",
+  "dir": "work/beta_adventure_theme01_standalone/themes/12/img/",
+  "source_dir": "work/beta_adventure_theme12_img/src/ (생성 원본 PNG)",
+  "naming": {
+    "keeper": "keeper_21_01.webp ~ keeper_21_10.webp (theme12.js gates[n].keeper.img)",
+    "souvenir": "souv_21_01.webp ~ souv_21_10.webp (theme12.js gates[n].souvenir.img)",
+    "climax": "climax_21_10.webp (21-10 엔딩 카드 클라이맥스)",
+    "excluded": "cover.webp(bg_12_ancient_egypt)·isle_*.webp(관문 표식 10장, t10 게이트웨이 컷아웃 재사용)는 별도 작업 — 이 매니페스트 범위 밖"
+  },
+  "spec": {
+    "keeper": {
+      "size": [
+        768,
+        768
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        40,
+        90
+      ]
+    },
+    "souvenir": {
+      "size": [
+        256,
+        256
+      ],
+      "format": "WebP RGBA (transparent)",
+      "target_kb": [
+        15,
+        35
+      ]
+    },
+    "climax": {
+      "size": [
+        1536,
+        864
+      ],
+      "format": "WebP RGB (opaque, 16:9)",
+      "target_kb": [
+        180,
+        260
+      ]
+    }
+  },
+  "total": 21,
+  "done": 21,
+  "pending": 0,
+  "pending_keys": [],
+  "total_kb": 1447.7,
+  "files": [
+    {
+      "file": "keeper_21_01.webp",
+      "key": "keeper_21_01",
+      "group": "keeper",
+      "gate": "21-01",
+      "title": "나일악어 소벡",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-01 「나일악어 소벡(소벡)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_01.png",
+      "keeper": {
+        "name": "나일악어 소벡",
+        "short": "소벡",
+        "place": "나일강 나루터",
+        "visual": "나일악어 · 갈대배 뱃사공",
+        "img": "keeper_21_01.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89942,
+      "sha256": "342b1fded8edf4848d69454d1da143f726218e07da76aa900a040716acc920a7",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 56.4,
+        "opaque_pct": 39.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 61,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          75,
+          86,
+          947,
+          969
+        ],
+        "placed": [
+          50,
+          46,
+          667,
+          676
+        ],
+        "margin_lrtb_pct": [
+          6.5,
+          6.6,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.5,
+        6.6,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_02.webp",
+      "key": "keeper_21_02",
+      "group": "keeper",
+      "gate": "21-02",
+      "title": "파피루스 밭길 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-02 「파피루스 밭길 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_02.png",
+      "keeper": {
+        "name": "파피루스 밭길 안내자",
+        "short": "안내자",
+        "place": "파피루스 밭길",
+        "visual": "갈대귀 왜가리 · 황금 방울 안내자",
+        "img": "keeper_21_02.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.3,
+      "bytes": 89382,
+      "sha256": "024d257a68aa2db4c1a38e4cc9be82987653bf4e04662adc810e2c8867ad0b1d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 77.1,
+        "opaque_pct": 19.7,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 89,
+      "gen_info": {
+        "src_size": [
+          864,
+          1152
+        ],
+        "content_bbox": [
+          69,
+          72,
+          766,
+          1110
+        ],
+        "placed": [
+          157,
+          46,
+          454,
+          676
+        ],
+        "margin_lrtb_pct": [
+          20.4,
+          20.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        20.4,
+        20.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_03.webp",
+      "key": "keeper_21_03",
+      "group": "keeper",
+      "gate": "21-03",
+      "title": "스핑크스 셰셉",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-03 「스핑크스 셰셉(셰셉)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_03.png",
+      "keeper": {
+        "name": "스핑크스 셰셉",
+        "short": "셰셉",
+        "place": "스핑크스 앞뜰",
+        "visual": "돌사자 스핑크스 · 여섯 고양이 수염",
+        "img": "keeper_21_03.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88924,
+      "sha256": "6b4a2841b6e6c612b44fdd1004c2595b1cb6109903e65ae8e6391db30dbaa52b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 59.2,
+        "opaque_pct": 37.3,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          83,
+          153,
+          948,
+          920
+        ],
+        "placed": [
+          46,
+          84,
+          676,
+          599
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          10.9,
+          11.1
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        10.9,
+        11.1
+      ]
+    },
+    {
+      "file": "keeper_21_04.webp",
+      "key": "keeper_21_04",
+      "group": "keeper",
+      "gate": "21-04",
+      "title": "문자쇠똥구리 케페르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-04 「문자쇠똥구리 케페르(케페르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_04.png",
+      "keeper": {
+        "name": "문자쇠똥구리 케페르",
+        "short": "케페르",
+        "place": "상형문자 회랑",
+        "visual": "쇠똥구리 · 등에 황금 해·갈대 붓",
+        "img": "keeper_21_04.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89686,
+      "sha256": "d4d911b6a427e844cb608f56125f9251ec210d3313c6eb4aafe621f90863d6af",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 66.7,
+        "opaque_pct": 27.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 76,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          148,
+          99,
+          905,
+          948
+        ],
+        "placed": [
+          82,
+          46,
+          603,
+          676
+        ],
+        "margin_lrtb_pct": [
+          10.7,
+          10.8,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        10.7,
+        10.8,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_05.webp",
+      "key": "keeper_21_05",
+      "group": "keeper",
+      "gate": "21-05",
+      "title": "오벨리스크자칼 아누",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-05 「오벨리스크자칼 아누(아누)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_05.png",
+      "keeper": {
+        "name": "오벨리스크자칼 아누",
+        "short": "아누",
+        "place": "오벨리스크 광장",
+        "visual": "검은 자칼 · 황금 해시계·오벨리스크 펜던트",
+        "img": "keeper_21_05.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 84.9,
+      "bytes": 86922,
+      "sha256": "e14b0055b78a7122adcc7f89b25601548e96fd2d4a868fbfe7736e7792a0dbb9",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 69.4,
+        "opaque_pct": 25.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 85,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          144,
+          69,
+          883,
+          958
+        ],
+        "placed": [
+          103,
+          46,
+          562,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.4,
+          13.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.4,
+        13.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_06.webp",
+      "key": "keeper_21_06",
+      "group": "keeper",
+      "gate": "21-06",
+      "title": "붉은매 호르",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-06 「붉은매 호르(호르)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_06.png",
+      "keeper": {
+        "name": "붉은매 호르",
+        "short": "호르",
+        "place": "붉은 모래 신전",
+        "visual": "붉은매 · 접은 붉은 날개·태양 원반 관",
+        "img": "keeper_21_06.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.8,
+      "bytes": 88922,
+      "sha256": "dfa7112f938b187490e6fb9a66c063dd7d32c192579c200e7c6056e70b8d0377",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.0,
+        "opaque_pct": 30.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 78,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          144,
+          87,
+          883,
+          974
+        ],
+        "placed": [
+          102,
+          46,
+          563,
+          676
+        ],
+        "margin_lrtb_pct": [
+          13.3,
+          13.4,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        13.3,
+        13.4,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_07.webp",
+      "key": "keeper_21_07",
+      "group": "keeper",
+      "gate": "21-07",
+      "title": "계단식 피라미드 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-07 「계단식 피라미드 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_07.png",
+      "keeper": {
+        "name": "계단식 피라미드 안내자",
+        "short": "안내자",
+        "place": "계단식 피라미드",
+        "visual": "황금 전차 치타 · 햇살 고삐·전차 핸들",
+        "img": "keeper_21_07.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.6,
+      "bytes": 89704,
+      "sha256": "103e822135063dac081aab2f36a9c29ba400c4ad25c589571d1c637e29a4bcff",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 63.4,
+        "opaque_pct": 28.0,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 44,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          73,
+          114,
+          936,
+          947
+        ],
+        "placed": [
+          46,
+          58,
+          676,
+          652
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.6,
+          7.6
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.6,
+        7.6
+      ]
+    },
+    {
+      "file": "keeper_21_08.webp",
+      "key": "keeper_21_08",
+      "group": "keeper",
+      "gate": "21-08",
+      "title": "태양암사자 세크",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-08 「태양암사자 세크(세크)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_08.png",
+      "keeper": {
+        "name": "태양암사자 세크",
+        "short": "세크",
+        "place": "태양의 제단",
+        "visual": "태양 암사자 · 불꽃 갈기·태양 원반 관·털실 공",
+        "img": "keeper_21_08.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.7,
+      "bytes": 89814,
+      "sha256": "db02e9cc59eb26f81132af364ebc7c49536aa1275cfb379f982de32879bb882b",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 64.4,
+        "opaque_pct": 30.8,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 79,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          137,
+          81,
+          898,
+          963
+        ],
+        "placed": [
+          92,
+          46,
+          583,
+          676
+        ],
+        "margin_lrtb_pct": [
+          12.0,
+          12.1,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        12.0,
+        12.1,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_09.webp",
+      "key": "keeper_21_09",
+      "group": "keeper",
+      "gate": "21-09",
+      "title": "오아시스 그늘 휴식처 안내자",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-09 「오아시스 그늘 휴식처 안내자(안내자)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_09.png",
+      "keeper": {
+        "name": "오아시스 그늘 휴식처 안내자",
+        "short": "안내자",
+        "place": "오아시스 그늘 휴식처",
+        "visual": "대추야자 차 페넥여우 · 찻주전자·고양이 그늘 양산",
+        "img": "keeper_21_09.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 86.6,
+      "bytes": 88698,
+      "sha256": "333d5fb6e7b14ac017ab3adbd8df1754105e24474d6f233b77bba3ef300d4581",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 65.1,
+        "opaque_pct": 31.9,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          172,
+          65,
+          892,
+          961
+        ],
+        "placed": [
+          112,
+          46,
+          543,
+          676
+        ],
+        "margin_lrtb_pct": [
+          14.6,
+          14.7,
+          6.0,
+          6.0
+        ]
+      },
+      "margin_lrtb_pct": [
+        14.6,
+        14.7,
+        6.0,
+        6.0
+      ]
+    },
+    {
+      "file": "keeper_21_10.webp",
+      "key": "keeper_21_10",
+      "group": "keeper",
+      "gate": "21-10",
+      "title": "왕좌개코원숭이 바비",
+      "size": [
+        768,
+        768
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        40,
+        90
+      ],
+      "use": "문지기 초상 21-10 「왕좌개코원숭이 바비(바비)」 초상(투명 RGBA 768×768)",
+      "src": "work/beta_adventure_theme12_img/src/keeper_21_10.png",
+      "keeper": {
+        "name": "왕좌개코원숭이 바비",
+        "short": "바비",
+        "place": "황금 파라오의 대전",
+        "visual": "왕좌개코원숭이 · 빗·은실 묶인 데이지",
+        "img": "keeper_21_10.webp"
+      },
+      "exists": true,
+      "actual_size": [
+        768,
+        768
+      ],
+      "mode": "RGBA",
+      "kb": 87.8,
+      "bytes": 89952,
+      "sha256": "61d20bc6511ea73322f34fb712826a145443dd656601a4991cacc9fe4548863d",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 52.1,
+        "opaque_pct": 40.4,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 35,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          90,
+          121,
+          951,
+          946
+        ],
+        "placed": [
+          46,
+          60,
+          676,
+          648
+        ],
+        "margin_lrtb_pct": [
+          6.0,
+          6.0,
+          7.8,
+          7.8
+        ]
+      },
+      "margin_lrtb_pct": [
+        6.0,
+        6.0,
+        7.8,
+        7.8
+      ]
+    },
+    {
+      "file": "souv_21_01.webp",
+      "key": "souv_21_01",
+      "group": "souv",
+      "gate": "21-01",
+      "title": "나일강 미니 돛단배",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-01 「나일강 미니 돛단배」 (adv_21_01_nile_mini_sailboat) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_01.png",
+      "item_id": "adv_21_01_nile_mini_sailboat",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.4,
+      "bytes": 33226,
+      "sha256": "d873e67c22f8a8b8067ca8e2e53fa2f027aecf728bfe18769d138d202f9db8bc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_02.webp",
+      "key": "souv_21_02",
+      "group": "souv",
+      "gate": "21-02",
+      "title": "갈대 귀 장식",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-02 「갈대 귀 장식」 (adv_21_02_reed_ear_ornament) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_02.png",
+      "item_id": "adv_21_02_reed_ear_ornament",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.3,
+      "bytes": 33080,
+      "sha256": "abe7d4065cb45a725a60788ea592a319388b370d0ff6bb95215bb9ffde2752fc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_03.webp",
+      "key": "souv_21_03",
+      "group": "souv",
+      "gate": "21-03",
+      "title": "돌사자 수염 빗",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-03 「돌사자 수염 빗」 (adv_21_03_stone_lion_beard_comb) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_03.png",
+      "item_id": "adv_21_03_stone_lion_beard_comb",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.7,
+      "bytes": 33514,
+      "sha256": "a521b53498e4fc6674bede3bfb5fb331b24e4bca1283cbe0c0c409ee548e9818",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.4,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_04.webp",
+      "key": "souv_21_04",
+      "group": "souv",
+      "gate": "21-04",
+      "title": "날아간 새의 석판",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-04 「날아간 새의 석판」 (adv_21_04_flown_bird_tablet) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_04.png",
+      "item_id": "adv_21_04_flown_bird_tablet",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.4,
+      "bytes": 32174,
+      "sha256": "37d17d4c66f05ca0c1e2ad5d617a9e04a129235975b9e18dd0a94d498efded1a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_05.webp",
+      "key": "souv_21_05",
+      "group": "souv",
+      "gate": "21-05",
+      "title": "꼬리 해시계",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-05 「꼬리 해시계」 (adv_21_05_tail_sundial) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_05.png",
+      "item_id": "adv_21_05_tail_sundial",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.0,
+      "bytes": 33774,
+      "sha256": "60091e90cdd649695f1f174725816885cb6de55bd1ae7f8ea8de4381a850971f",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_06.webp",
+      "key": "souv_21_06",
+      "group": "souv",
+      "gate": "21-06",
+      "title": "별 발자국 인장",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-06 「별 발자국 인장」 (adv_21_06_star_pawprint_seal) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_06.png",
+      "item_id": "adv_21_06_star_pawprint_seal",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 31.9,
+      "bytes": 32694,
+      "sha256": "980be1fbcdef3d3c7683d0c0c9a09bafa650b8706e05a2bbb0a2619b7c2d8a35",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_07.webp",
+      "key": "souv_21_07",
+      "group": "souv",
+      "gate": "21-07",
+      "title": "끝없는 계단 모형",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-07 「끝없는 계단 모형」 (adv_21_07_endless_stairs_model) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_07.png",
+      "item_id": "adv_21_07_endless_stairs_model",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.0,
+      "bytes": 32742,
+      "sha256": "b8aa28dd9566538efb1173b3bfee6a4a58d6356dafbc4752b2df684d3e4d6fca",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_08.webp",
+      "key": "souv_21_08",
+      "group": "souv",
+      "gate": "21-08",
+      "title": "태양 털실 공",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-08 「태양 털실 공」 (adv_21_08_sun_yarn_ball) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_08.png",
+      "item_id": "adv_21_08_sun_yarn_ball",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 33.2,
+      "bytes": 33980,
+      "sha256": "d2236b7f9c615c4de9580440a0c526ae9e11abf259a3f1c3fd02e435e1a92abc",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.6,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          983,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_09.webp",
+      "key": "souv_21_09",
+      "group": "souv",
+      "gate": "21-09",
+      "title": "고양이 그늘 양산",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-09 「고양이 그늘 양산」 (adv_21_09_cat_shade_parasol) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_09.png",
+      "item_id": "adv_21_09_cat_shade_parasol",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32872,
+      "sha256": "5f76a8df4ac4c1f2dbbaa92333dc9d3285964146af5db5da5e9808f7a994b618",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "souv_21_10.webp",
+      "key": "souv_21_10",
+      "group": "souv",
+      "gate": "21-10",
+      "title": "황금 발바닥 왕관",
+      "size": [
+        256,
+        256
+      ],
+      "kind": "alpha",
+      "alpha": true,
+      "target_kb": [
+        15,
+        35
+      ],
+      "use": "기념품 배지 21-10 「황금 발바닥 왕관」 (adv_21_10_golden_paw_crown) (투명 RGBA 256×256)",
+      "src": "work/beta_adventure_theme12_img/src/souv_21_10.png",
+      "item_id": "adv_21_10_golden_paw_crown",
+      "exists": true,
+      "actual_size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "kb": 32.1,
+      "bytes": 32892,
+      "sha256": "1954270463cd553f7b1690d7c57170ef7cd0ee20baa1a2b9ab72b0a54b0bac8a",
+      "status": "done",
+      "alpha_stats": {
+        "transparent_pct": 32.3,
+        "opaque_pct": 65.5,
+        "corners_alpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "quality": 98,
+      "gen_info": {
+        "src_size": [
+          1024,
+          1024
+        ],
+        "content_bbox": [
+          40,
+          40,
+          984,
+          980
+        ],
+        "placed": [
+          10,
+          10,
+          236,
+          235
+        ],
+        "margin_lrtb_pct": [
+          3.9,
+          3.9,
+          3.9,
+          4.3
+        ]
+      },
+      "margin_lrtb_pct": [
+        3.9,
+        3.9,
+        3.9,
+        4.3
+      ]
+    },
+    {
+      "file": "climax_21_10.webp",
+      "key": "climax_21_10",
+      "group": "climax",
+      "gate": "21-10",
+      "title": "「태양 고양이의 긴 그림자」 — 황금 파라오의 대전·가르랑거리는 황금 왕좌·엄마 태양 고양이와 아기 고양이 열 마리·밤의 나일강 첫 나룻배·발바닥 별자리·은실 묶인 데이지 편지",
+      "size": [
+        1536,
+        864
+      ],
+      "kind": "opaque",
+      "alpha": false,
+      "target_kb": [
+        180,
+        260
+      ],
+      "use": "21-10 클라이맥스 — 황금 파라오의 대전·가르랑거리는 황금 왕좌·엄마 태양 고양이와 아기 고양이 열 마리·밤의 나일강 첫 나룻배·발바닥 별자리·은실 묶인 데이지 편지(16:9 불투명 1536×864)",
+      "src": "work/beta_adventure_theme12_img/src/climax_21_10.png",
+      "world_key": "arc3_key_sun_cat_seal",
+      "exists": true,
+      "actual_size": [
+        1536,
+        864
+      ],
+      "mode": "RGB",
+      "kb": 253.4,
+      "bytes": 259500,
+      "sha256": "4a3780bf50f5a5b970171aba3401ca4ba5a0b2e44e67450b4650ab3658caac29",
+      "status": "done",
+      "alpha_stats": null,
+      "quality": 83,
+      "gen_info": {
+        "src_size": [
+          1344,
+          756
+        ],
+        "crop_box": [
+          0,
+          0,
+          1344,
+          756
+        ]
+      },
+      "margin_lrtb_pct": null
+    }
+  ]
+}
